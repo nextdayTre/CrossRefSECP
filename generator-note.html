@@ -1,0 +1,408 @@
+<title>153 Shared Bits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root {
+    --paper:#fbfaf6; --card:#f3f2ec; --rule:#ddddd2; --rule-lt:#eaeae0;
+    --ink:#1d211c; --ink-mid:#555d52; --ink-dim:#7c8478;
+    --accent:#2f7d34; --hit:#b2521f;
+    --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:#0e120f; --card:#161b17; --rule:#262e27; --rule-lt:#1d241e;
+      --ink:#dfe6dd; --ink-mid:#a3aea1; --ink-dim:#788376;
+      --accent:#77ff54; --hit:#ff9b62;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:#0e120f; --card:#161b17; --rule:#262e27; --rule-lt:#1d241e;
+    --ink:#dfe6dd; --ink-mid:#a3aea1; --ink-dim:#788376;
+    --accent:#77ff54; --hit:#ff9b62;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+    font-size:18px;line-height:1.66;-webkit-font-smoothing:antialiased}
+  .page{max-width:44rem;margin:0 auto;padding:52px 24px 96px}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+  h1{font-size:clamp(30px,5vw,42px);font-weight:600;line-height:1.15;
+    letter-spacing:-.015em;margin:0 0 16px;text-wrap:balance}
+  .standfirst{font-size:20px;line-height:1.55;color:var(--ink-mid);margin:0 0 10px}
+  .byline{font-family:var(--mono);font-size:12px;color:var(--ink-dim);margin:0;
+    padding-bottom:30px;border-bottom:1px solid var(--rule)}
+  h2{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--accent);margin:46px 0 14px}
+  p{margin:0 0 17px}
+  strong{font-weight:600}
+  code{font-family:var(--mono);font-size:.83em;background:var(--card);
+    border:1px solid var(--rule-lt);border-radius:3px;padding:1px 5px}
+  pre{font-family:var(--mono);font-size:13px;line-height:1.65;background:var(--card);
+    border:1px solid var(--rule);border-radius:4px;padding:15px 17px;
+    overflow-x:auto;margin:0 0 17px}
+  pre code{background:none;border:0;padding:0;font-size:inherit}
+  .table-scroll{overflow-x:auto;margin:0 0 17px}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{padding:8px 12px 8px 0;text-align:left;border-bottom:1px solid var(--rule-lt);
+    font-variant-numeric:tabular-nums}
+  th{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ink-dim);border-bottom-color:var(--rule)}
+  td.num,th.num{text-align:right;padding-right:0}
+  tr:last-child td{border-bottom:0}
+  .hit{color:var(--hit);font-weight:600}
+  .callout{background:var(--card);border-left:3px solid var(--accent);
+    border-radius:0 4px 4px 0;padding:16px 20px;margin:0 0 17px}
+  .callout p:last-child{margin-bottom:0}
+  ul{margin:0 0 17px;padding-left:22px}
+  li{margin-bottom:10px}
+  li::marker{color:var(--ink-dim)}
+  .foot{margin-top:46px;padding-top:22px;border-top:1px solid var(--rule);
+    font-size:15px;color:var(--ink-mid)}
+</style>
+
+<div class="page">
+
+  <p class="kicker">Working note · verified, with controls</p>
+  <h1>153 Shared Bits</h1>
+  <p class="standfirst">
+    Halve the generator point of each secp*k1 curve and the four results are the same 153-bit
+    string at four different lengths, shifted by a power of two. Their pseudorandom siblings share
+    ten bits, which is what four unrelated numbers share by luck. The four curves are pairwise
+    coprime, which closes the obvious route by which arithmetic in one could carry bits into
+    another.
+  </p>
+  <p class="byline">22 August 2026 · reruns from published SEC 2 parameters in about a second</p>
+
+  <h2>The finding</h2>
+
+  <p>
+    <code>G</code> is the base point of a curve — the fixed thing every public key is a multiple
+    of. For the four Koblitz curves in SEC 2, every other parameter has a documented derivation
+    rule. <code>G</code> does not.
+  </p>
+
+  <p>
+    Halving it exposes something. <code>G/2</code> is the point <code>H</code> with
+    <code>H + H = G</code>, computed as <code>((n+1)/2)·G</code>. Written in binary, all four
+    <code>(G/2).x</code> values contain the same 153 bits:
+  </p>
+
+  <pre><code>0x119cac7f1341db2829eb54515a1b2dacf2bf38c</code></pre>
+
+  <p>
+    Found by exhaustive search over every alignment, not by assuming a frame. Note what halving is
+    and is not: <code>G/2</code> sits at step <code>(n+1)/2</code> along the curve, a number you
+    write down rather than search for. Nothing is hidden in it and no discrete logarithm is being
+    solved. It is a change of <em>writing</em> — which is exactly why it can expose how
+    <code>G</code> was written in the first place.
+  </p>
+
+  <h2>The control</h2>
+
+  <p>
+    The obvious objection is that halving manufactures this. The <code>r</code> curves test it
+    directly: same document, same era, same halving procedure, but parameters generated by a
+    published pseudorandom rule instead.
+  </p>
+
+  <div class="callout">
+    <p>
+      <strong>k family — 153 bits shared.</strong><br>
+      <strong>r family — 10 bits shared.</strong><br>
+      <strong>Four random values of matched sizes — 9.3 typical, 13 the largest in 400 trials.</strong>
+    </p>
+  </div>
+
+  <p>
+    The <code>r</code> curves sit exactly on the chance floor. The <code>k</code> curves are
+    <strong>140 bits past anything 400 random trials produced.</strong> Four strings sharing a
+    specific 153-bit substring is somewhere around a 2⁻⁴⁰⁰ event; there is no reading of that as
+    coincidence, and the procedure is not creating it.
+  </p>
+
+  <p>
+    A second tell in the same run. The <code>r</code> curves' halved coordinates fill their fields
+    as random values should — 157, 191, 224, 254 bits. The <code>k</code> curves' do not: 159, 187,
+    <strong>166, 166</strong>. Two of them land on exactly the same length in fields 32 bits apart,
+    leaving 90 unused bits on secp256k1. Two independent signatures, same family.
+  </p>
+
+  <h2>One string at four lengths</h2>
+
+  <p>
+    Each value reads <strong>head, then the shared core, then tail</strong>, and the decomposition
+    rebuilds every one of them exactly:
+  </p>
+
+  <div class="table-scroll">
+    <table>
+      <tr><th>curve</th><th class="num">head</th><th class="num">core</th>
+        <th class="num">tail</th><th class="num">total</th><th class="num">rebuilds?</th></tr>
+      <tr><td>secp160k1</td><td class="num">3</td><td class="num">153</td>
+        <td class="num">3</td><td class="num">159</td><td class="num">yes</td></tr>
+      <tr><td>secp192k1</td><td class="num">31</td><td class="num">153</td>
+        <td class="num">3</td><td class="num">187</td><td class="num">yes</td></tr>
+      <tr><td>secp224k1</td><td class="num">10</td><td class="num">153</td>
+        <td class="num">3</td><td class="num">166</td><td class="num">yes</td></tr>
+      <tr><td>secp256k1</td><td class="num">10</td><td class="num">153</td>
+        <td class="num">3</td><td class="num">166</td><td class="num">yes</td></tr>
+    </table>
+  </div>
+
+  <p>
+    <strong>The tail is 3 bits in all four.</strong> So the factor relating them is exactly
+    <code>2³</code> — a shift, not an arbitrary multiplier. These are not four numbers that happen
+    to overlap; they are one string, relocated, with heads prepended to fill each field. That also
+    explains the phase: because the core ends a fixed distance from the end every time, its offset
+    from the front lands at <strong>≡ 4 mod 8 in all four</strong> — 4, 36, 68, 100 — across fields
+    that differ by 96 bits.
+  </p>
+
+  <p>
+    <strong>secp224k1 and secp256k1 have identical <code>(G/2).x</code></strong>, in fields 32 bits
+    apart: same head, same core, same tail.
+  </p>
+
+  <p>
+    And the heads nest. Written out, they are:
+  </p>
+
+  <pre><code>secp160k1                                 100
+secp192k1   1010101010000010010001110110111
+secp224k1                        1110110111
+secp256k1                        1110110111</code></pre>
+
+  <p>
+    secp192k1's 31-bit head <strong>ends with exactly the 10 bits that are the entire head of the
+    other two</strong>. So the nesting runs the full width of the value, not just the core: 10 bits
+    of head are shared by three curves, all 153 core bits by four, and secp192k1 simply carries 21
+    more in front. One string at four lengths, read from the right.
+  </p>
+
+  <h2>Where they disagree</h2>
+
+  <p>
+    Laying all four on top of each other, aligned on the core, gives 166 overlapping positions.
+  </p>
+
+  <pre><code>places where two or more overlap   166
+places where they agree            162
+places where they disagree           4
+
+  position    160k1    192k1    224k1    256k1
+        -2        0        1        1        1   <- head
+        -1        0        1        1        1   <- head
+       153        0        1        0        0   <- tail
+       155        0        0        1        1   <- tail</code></pre>
+
+  <p>
+    <strong>Both head disagreements are secp160k1 alone against the other three.</strong> Everywhere
+    else in the head — all ten positions where secp192k1, secp224k1 and secp256k1 overlap — they
+    agree perfectly. Those three sit on top of each other across 163 positions with no conflict at
+    all, exactly as three windows onto one string would.
+  </p>
+
+  <p>
+    The middle bit of the three-bit tail is <code>1</code> in all four. So the entire remaining
+    mystery is <strong>four bits</strong>: two where secp160k1 departs, and two in the tails.
+  </p>
+
+  <h2>The curves are not related to each other</h2>
+
+  <p>
+    The natural next thought is that some identity links these curves and the sharing is a
+    consequence of it. One version of that is checkable in a line.
+  </p>
+
+  <div class="callout">
+    <p>
+      All four field primes and all four group orders are <strong>pairwise coprime</strong> —
+      every <code>gcd</code> across all six pairs is 1.
+    </p>
+  </div>
+
+  <p>
+    So there is no structure-preserving map between these groups, and no direct route by which
+    arithmetic in one could carry values into another. That closes the most obvious explanation.
+    It does not close every explanation: a shared <em>procedure</em> applied to each curve
+    separately would leave correlated outputs without any map between the curves at all, and this
+    result says nothing against that.
+  </p>
+
+  <p>
+    What it does is change the shape of the open question. Rather than "what identity links these
+    curves," the live version becomes "what common input or common procedure did these four
+    generators pass through" — reuse of material by a person, a tool, or a step nobody wrote
+    down. That is an inference from what we could not find, and it should be held as one.
+  </p>
+
+  <h2>A second free choice, made the same way</h2>
+
+  <p>
+    If a person put the material there, other free choices they made should also line up. There is
+    exactly one other free choice in publishing a generator: <strong>which of the two <code>y</code>
+    values to write down.</strong> <code>(gx, −gy)</code> is an equally valid generator, and
+    negating <code>G</code> negates <code>G/2</code>, which flips the parity of its <code>y</code>.
+    So parity is a record of that pick.
+  </p>
+
+  <div class="table-scroll">
+    <table>
+      <tr><th>curve</th><th class="num">G.y even</th><th class="num">(G/2).y even</th></tr>
+      <tr><td>secp160k1</td><td class="num">yes</td><td class="num">yes</td></tr>
+      <tr><td>secp192k1</td><td class="num">no</td><td class="num">yes</td></tr>
+      <tr><td>secp224k1</td><td class="num">no</td><td class="num">yes</td></tr>
+      <tr><td>secp256k1</td><td class="num">yes</td><td class="num">yes</td></tr>
+      <tr><td>secp160r1</td><td class="num">yes</td><td class="num">no</td></tr>
+      <tr><td>secp192r1</td><td class="num">no</td><td class="num">no</td></tr>
+      <tr><td>secp224r1</td><td class="num">yes</td><td class="num">no</td></tr>
+      <tr><td>secp256r1</td><td class="num">no</td><td class="num">no</td></tr>
+    </table>
+  </div>
+
+  <p>
+    <code>G</code>'s own parity reads as noise. <strong>After halving, all four k curves are even
+    and all four r curves are odd</strong> — consistent within each family, opposite between them.
+    Measured base rate over 200 random points per curve: 46–52%, a coin flip.
+  </p>
+
+  <div class="callout">
+    <p>
+      <strong>Stated carefully, because this one is easy to overclaim.</strong> Scanning
+      <code>m = 2</code> to <code>60</code>, both families agree internally at 3 divisors against
+      0.9 expected by chance — that sweep is <em>not</em> significant, and picking the best divisor
+      after the fact would prove nothing. What makes <code>m = 2</code> different is that it was
+      not picked from that list. It was fixed in advance by the 153 bits, which live in
+      <code>G/2</code> and nowhere else. As a single pre-registered question, both families
+      internally consistent and opposite is a 1-in-128 answer. <strong>Corroboration on the same
+      axis, not a second independent finding</strong> — and it does not explain the four
+      disagreeing bits.
+    </p>
+  </div>
+
+  <p>
+    It is also notable that <code>m = 2</code> is the only divisor in the sweep where the two
+    families come out <em>opposite</em>. The other two hits have all eight curves agreeing, which
+    is a weaker and less structured pattern.
+  </p>
+
+  <h2>Ruled out, with scope</h2>
+
+  <p>
+    Each item below is a search that came back empty, and each one is worth exactly its stated
+    scope and no more. A procedure finding nothing is evidence about the procedure as much as
+    about the object: it narrows where <em>we</em> looked, it does not establish that nothing is
+    there. They are listed so the next person can see which ground has been walked and at what
+    resolution — not to discourage walking it again, and certainly not to suggest the question is
+    settled. Anyone who thinks one of these deserves a wider net is probably right.
+  </p>
+
+  <ul>
+    <li><strong>The tail is not forced by the curve condition.</strong> Three to five of the eight
+      values land on each curve. It was picked, not compelled.</li>
+    <li><strong>It is not the first valid option.</strong> Ranks 3rd of 5, 3rd of 4, 2nd of 3, 2nd
+      of 3. So it is not a count-up-until-it-works counter, tested at the correct granularity.</li>
+    <li><strong>It is not a simple multiple-plus-offset of anything those curves carry.</strong>
+      2,176 hypotheses over every quantity and every coefficient. Chance predicts 4.2 accidents;
+      three fit, of which one is a tautology and two are the same relationship counted twice.</li>
+    <li><strong>There is no compact single number reduced into each field.</strong> Such a value
+      always exists by arithmetic; this one fills 831 of the available 832 bits, which is what a
+      number looks like when it was solved backwards from the answers.</li>
+    <li><strong>The core has no arithmetic role.</strong> It factors as
+      <code>2²·3·7·43·13217·147227</code> times a 110-bit composite — an unremarkable
+      factorisation — and its <code>gcd</code> with every field prime and every group order is 1.
+      It is not a divisor, multiple, or factor of anything these curves publish.</li>
+    <li><strong>It appears in none of the published constants.</strong> Every <code>p</code>,
+      <code>n</code>, <code>b</code>, <code>gx</code> and <code>gy</code> of all eight curves,
+      searched both zero-padded and not, at every alignment: 80 strings, zero hits.</li>
+    <li><strong>It is not the plain hash of anything obvious.</strong> SHA-1 and SHA-256 of the
+      integers 0–4095 and of the eight curve names: 8,208 digests, zero hits. Scope stated
+      honestly — this does not touch a hash of a seed nobody published, which is exactly the case
+      that cannot be searched from outside.</li>
+    <li><strong>The low bits are not a counter.</strong> The tails disagree in all four curves
+      while the core agrees perfectly, so the tail is an adjustment rather than inherited material
+      — which suggests holding the high bits fixed and counting the bottom up until the point
+      lands. Tested at <em>every</em> counter width from 1 to 16 bits in one pass: there is no
+      width at which all four are the first valid value. Whatever fixed the low end did not count
+      upward.</li>
+    <li><strong>Two wrapping motions, both finding nothing extra.</strong> Substring search finds
+      material moved sideways but is blind to material rolled around the end — a rotation splits
+      the run at the seam and the search sees only the longer half. Testing the frame itself in
+      rotation, and in the field-native form <code>v·2^j mod p</code>, both return
+      <strong>exactly 153 bits, zero gained</strong>, and the run found is the same one. Under
+      these two motions the shared material sits in one piece. Non-uniform or position-dependent
+      wrapping, or wrapping applied before the value reached its field, are not covered by this
+      test.</li>
+    <li><strong>The core is not text.</strong> Longest run of printable bytes at any of the eight
+      byte alignments: 4, against 2–10 (median 4) for 300 random strings of the same length. It
+      reads as bytes the way any random string does.</li>
+    <li><strong>The core is not patterned material.</strong> Mean run 1.82 against 1.99 ± 0.17 for
+      200 random strings of its length — indistinguishable from ordinary. It has the texture of
+      output, not of a rule. What is anomalous is the sharing, not the substance.</li>
+  </ul>
+
+  <h2>What this is and is not</h2>
+
+  <p>
+    <strong>It is</strong> a reproducible observation that the four <code>k</code>-curve generators
+    are one string at four lengths, verified from published parameters with every curve checked
+    on-curve and order-correct before use, and controlled against both the sibling family and
+    chance.
+  </p>
+
+  <p>
+    <strong>It is not</strong> evidence of any weakness. Nothing here bears on whether elliptic
+    curve discrete logarithms are hard, and <code>G/2</code> is a point whose position is known by
+    construction. A generator with visible internal structure is a question about how numbers were
+    produced in 2000 — provenance, not security. There is no evidence of concealment either; the
+    doubling step that hid this appears to have obscured it incidentally.
+  </p>
+
+  <h2>What is left</h2>
+
+  <ul>
+    <li><strong>secp160k1's two departing bits.</strong> It carries the least material, totals
+      exactly 159 bits in a 160-bit field with nothing spare, and is the odd one out in the
+      overlay. Best candidate for being the thing the others were stretched from.</li>
+    <li><strong>The two free tail bits</strong>, after the rules above are excluded.</li>
+    <li><strong>The 21 bits only secp192k1 prepends</strong>,
+      <code>101010101000001001000</code> — the only material in the family that appears exactly
+      once. Its 10-bit alternating opening looks regular, and is worth exactly what a measurement
+      says it is: runs that long occur in 1.3% of random 21-bit strings. Noticed after the fact
+      rather than predicted, so it is a lead to check, not evidence.</li>
+  </ul>
+
+  <h2>Reproduce it</h2>
+
+  <pre><code>python ghalf.py     the halving, re-verified across the family from scratch
+python anomaly.py   the finding, the r-curve control, the chance floor
+python inherit.py   the power-of-two stretch, coprimality, and the nulls
+python origin.py    the heads, the counter test, and the sign of y
+python wrapping.py  rotated and field-native frames, each against its own null
+python parent.py    the overlay, and exactly where the four disagree
+python valve.py     whether the tail is forced, and the single-number test
+python tail.py      2,176 rules for the tail, with the chance rate stated
+python heads.py     the core and heads measured against random controls</code></pre>
+
+  <p>
+    Plain Python, standard library plus NumPy. Parameters are verified before use — on curve,
+    correct order, and <code>2·(G/2) = G</code> — so a mis-transcribed constant fails loudly rather
+    than quietly.
+  </p>
+
+  <div class="foot">
+    <p>
+      The <code>G/2</code> observation and the head/core/tail decomposition are Trevor's, from an
+      earlier investigation; reading the relationship as a stretch — one string relocated rather
+      than four numbers overlapping — is his framing too, and it is the clearer one. The
+      <code>r</code>-curve control, the chance floor, the positional overlay, the coprimality
+      check and the exclusions above were added here. Published because the controls are what turn
+      a pattern into a finding, and because the remaining question is four bits wide — small enough
+      that somebody should finish it.
+    </p>
+  </div>
+
+</div>
