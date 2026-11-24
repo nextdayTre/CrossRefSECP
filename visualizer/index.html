@@ -129,10 +129,13 @@
       </div>
     </main>
 
-    <!-- Arkham-inspired floating DETAILS card on the right -->
+    <!-- Arkham-inspired floating DETAILS / NONCE DELTA card on the right -->
     <aside class="details-card" id="details-card" aria-label="Node and key inspection panel">
       <div class="details-tabs">
-        <div class="details-tab active" id="details-tab-title">DETAILS</div>
+        <div class="details-tab-group">
+          <button class="details-tab active" id="tab-details" data-tab="details">DETAILS</button>
+          <button class="details-tab" id="tab-delta" data-tab="delta" title="Simulate Cross-Chain ECDSA Nonce Delta (Parallel Send Phase Cancellation)">NONCE DELTA</button>
+        </div>
         <button class="details-clear-btn" id="btn-clear-selection" title="Return to overview" hidden>Reset</button>
       </div>
       <div class="details-body" id="details-body">

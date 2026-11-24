@@ -30,6 +30,11 @@
     playing: false,
     playTimer: null,
     mode: 'cap', // 'cap' | 'vol' | 'equal'
+    activeTab: 'details', // 'details' | 'delta'
+    deltaMode: 'shared', // 'shared' | 'rfc6979'
+    deltaNonce: Crypto.randomScalar256(),
+    deltaTxSeq: 1,
+    deltaRevealed: false,
     selectedIds: [], // [] = overview, [id] = single inspect, [idA, idB] = dual compare
     boardOpen: false,
     boardPinned: false,
@@ -43,6 +48,7 @@
     dragStart: null,
     dragMoved: false,
     pulses: [],
+    waves: [],
     lastSyncTimer: null,
     lastRefreshClick: 0,
   };
@@ -66,7 +72,8 @@
     readoutDec: document.getElementById('readout-dec'),
     bitHoverInfo: document.getElementById('bit-hover-info'),
     btnPin: document.getElementById('btn-pin-board'),
-    detailsTabTitle: document.getElementById('details-tab-title'),
+    tabDetails: document.getElementById('tab-details'),
+    tabDelta: document.getElementById('tab-delta'),
     detailsBody: document.getElementById('details-body'),
     btnClearSelection: document.getElementById('btn-clear-selection'),
     btnCompareEthZec: document.getElementById('btn-compare-eth-zec'),
@@ -674,25 +681,94 @@
     };
   }
 
-  function emitKeyPulses(targetIds = null) {
+  function emitKeyPulses(targetIds = null, opts = {}) {
     const now = performance.now();
+    const {
+      direction = 'out', // 'out' | 'in'
+      colorOverride = null,
+      radius = 3.8,
+      duration = 380,
+      onArrive = null,
+    } = opts;
+
+    let firedCallback = false;
     NODES.forEach((n) => {
       if (!state.proportions?.byId[n.id]?.active) return;
       if (targetIds && !targetIds.includes(n.id)) return;
       const dot = elSvg('circle', {
-        r: '3.8',
-        fill: n.color,
+        r: String(radius),
+        fill: colorOverride || n.color,
         filter: 'url(#glow-pulse)',
-        opacity: '0.95',
+        opacity: '0.96',
       });
       dom.layerPulses.appendChild(dot);
       state.pulses.push({
         id: n.id,
         el: dot,
+        direction,
         startTime: now,
-        duration: 380,
+        duration,
+        onArrive: (!firedCallback && onArrive) ? (firedCallback = true, onArrive) : null,
       });
     });
+  }
+
+  function emitShockwave(color, maxRadius = 260, duration = 680) {
+    const ring = elSvg('circle', {
+      cx: state.center.x,
+      cy: state.center.y,
+      r: '26',
+      fill: 'none',
+      stroke: color,
+      'stroke-width': '2.8',
+      filter: 'url(#glow-pulse)',
+      opacity: '0.9',
+    });
+    dom.layerPulses.appendChild(ring);
+    state.waves.push({
+      el: ring,
+      startTime: performance.now(),
+      duration,
+      maxRadius,
+    });
+  }
+
+  function flashBreachAllNodes() {
+    dom.epicenterCompact.classList.remove('breach-flash', 'shield-flash');
+    void dom.epicenterCompact.getBoundingClientRect();
+    dom.epicenterCompact.classList.add('breach-flash');
+    clearTimeout(flashBreachAllNodes._epiT);
+    flashBreachAllNodes._epiT = setTimeout(() => {
+      dom.epicenterCompact.classList.remove('breach-flash');
+    }, 820);
+
+    NODES.forEach((n) => {
+      if (!state.proportions?.byId[n.id]?.active) return;
+      const ref = svgRefs.nodes[n.id];
+      ref.flashRing.classList.remove('flashing', 'breaching');
+      ref.pillBg.classList.remove('breach');
+      ref.addrText.classList.remove('breach');
+      void ref.flashRing.getBoundingClientRect();
+      ref.flashRing.classList.add('breaching');
+      ref.pillBg.classList.add('breach');
+      ref.addrText.classList.add('breach');
+      clearTimeout(ref._breachT);
+      ref._breachT = setTimeout(() => {
+        ref.flashRing.classList.remove('breaching');
+        ref.pillBg.classList.remove('breach');
+        ref.addrText.classList.remove('breach');
+      }, 880);
+    });
+  }
+
+  function flashShieldEpicenter() {
+    dom.epicenterCompact.classList.remove('breach-flash', 'shield-flash');
+    void dom.epicenterCompact.getBoundingClientRect();
+    dom.epicenterCompact.classList.add('shield-flash');
+    clearTimeout(flashShieldEpicenter._t);
+    flashShieldEpicenter._t = setTimeout(() => {
+      dom.epicenterCompact.classList.remove('shield-flash');
+    }, 760);
   }
 
   // =========================================================================
@@ -797,22 +873,44 @@
 
     for (let i = state.pulses.length - 1; i >= 0; i--) {
       const pulse = state.pulses[i];
-      const elapsed = now - pulse.startTime;
-      const rawT = elapsed / pulse.duration;
+      const rawT = Math.max(0, (now - pulse.startTime) / pulse.duration);
       if (rawT >= 1) {
         pulse.el.remove();
         state.pulses.splice(i, 1);
+        if (typeof pulse.onArrive === 'function') {
+          pulse.onArrive();
+        }
         continue;
       }
-      const easeT = 1 - Math.pow(1 - rawT, 2.2);
+      const easeT = pulse.direction === 'in'
+        ? Math.pow(rawT, 1.55)
+        : 1 - Math.pow(1 - rawT, 2.2);
+      const tCurve = pulse.direction === 'in' ? (1 - easeT) : easeT;
       const idx = NODES.findIndex((n) => n.id === pulse.id);
       const pos = state.nodePos[pulse.id];
       const bend = (idx % 2 === 0 ? 1 : -1) * 0.12;
       const bMain = bezierCurveParams(state.center.x, state.center.y, pos.x, pos.y, bend);
-      const pt = evalQuadBezier(bMain, easeT);
+      const pt = evalQuadBezier(bMain, tCurve);
       pulse.el.setAttribute('cx', pt.x.toFixed(1));
       pulse.el.setAttribute('cy', pt.y.toFixed(1));
-      pulse.el.setAttribute('opacity', (1 - rawT * 0.45).toFixed(2));
+      pulse.el.setAttribute('opacity', (1 - rawT * 0.35).toFixed(2));
+    }
+
+    for (let i = state.waves.length - 1; i >= 0; i--) {
+      const wv = state.waves[i];
+      const rawT = Math.max(0, (now - wv.startTime) / wv.duration);
+      if (rawT >= 1) {
+        wv.el.remove();
+        state.waves.splice(i, 1);
+        continue;
+      }
+      const easeT = 1 - Math.pow(1 - rawT, 2.4);
+      const curR = 26 + (wv.maxRadius - 26) * easeT;
+      wv.el.setAttribute('cx', state.center.x);
+      wv.el.setAttribute('cy', state.center.y);
+      wv.el.setAttribute('r', curR.toFixed(1));
+      wv.el.setAttribute('stroke-width', (2.8 * (1 - rawT * 0.72)).toFixed(2));
+      wv.el.setAttribute('opacity', (0.88 * (1 - rawT)).toFixed(2));
     }
 
     requestAnimationFrame(tick);
@@ -957,14 +1055,16 @@
   // 7. Selection & Arkham-Style DETAILS Drawer
   // =========================================================================
   function handleNodeClick(id, shiftKey) {
-    if (shiftKey) {
+    if (shiftKey || state.activeTab === 'delta') {
       if (state.selectedIds.includes(id)) {
+        if (state.activeTab === 'delta') return; // keep a valid pair in Nonce Delta mode
         setSelection(state.selectedIds.filter((x) => x !== id));
       } else if (state.selectedIds.length === 0) {
         setSelection([id]);
       } else if (state.selectedIds.length === 1) {
         setSelection([state.selectedIds[0], id]);
       } else {
+        state.deltaRevealed = false;
         setSelection([state.selectedIds[1], id]);
       }
     } else {
@@ -980,12 +1080,218 @@
     state.selectedIds = ids;
     const isEthZec = ids.length === 2 && ids.includes('eth') && ids.includes('zec');
     dom.btnCompareEthZec.classList.toggle('active', isEthZec);
-    dom.btnClearSelection.hidden = ids.length === 0;
+    dom.btnClearSelection.hidden = ids.length === 0 && state.activeTab === 'details';
     renderDetailsPanel();
+  }
+
+  function setActiveTab(tab) {
+    state.activeTab = tab;
+    dom.tabDetails.classList.toggle('active', tab === 'details');
+    dom.tabDelta.classList.toggle('active', tab === 'delta');
+
+    if (tab === 'delta') {
+      // Ensure we have two chains spotlighted (defaulting to ETH <-> ZEC)
+      if (state.selectedIds.length < 2) {
+        const defaultPair = state.selectedIds.length === 1
+          ? [state.selectedIds[0], state.selectedIds[0] === 'eth' ? 'zec' : 'eth']
+          : ['eth', 'zec'];
+        state.selectedIds = defaultPair;
+      }
+      // Make sure both selected nodes exist in the active timeline year
+      const [idA, idB] = state.selectedIds;
+      if (!state.proportions?.byId[idA]?.active || !state.proportions?.byId[idB]?.active) {
+        stopPlayback();
+        setYear(LIVE_YEAR, { silent: true });
+      }
+      const isEthZec = state.selectedIds.includes('eth') && state.selectedIds.includes('zec');
+      dom.btnCompareEthZec.classList.toggle('active', isEthZec);
+      dom.btnClearSelection.hidden = false;
+    } else {
+      dom.btnClearSelection.hidden = state.selectedIds.length === 0;
+    }
+    renderDetailsPanel();
+  }
+
+  function computeCurrentDeltaPair() {
+    const [idA, idB] = state.selectedIds.length === 2 ? state.selectedIds : ['eth', 'zec'];
+    const nA = NODES.find((n) => n.id === idA);
+    const nB = NODES.find((n) => n.id === idB);
+
+    const txA = Crypto.hashTxForChain(idA, `${nA.symbol}:tx:${state.deltaTxSeq}:${state.derived.addresses[idA]}`);
+    const txB = Crypto.hashTxForChain(idB, `${nB.symbol}:tx:${state.deltaTxSeq}:${state.derived.addresses[idB]}`);
+
+    const nonceA = state.deltaMode === 'shared'
+      ? state.deltaNonce
+      : Crypto.deriveUniqueNonce(state.k, txA.z, `${idA}:${state.deltaTxSeq}`);
+    const nonceB = state.deltaMode === 'shared'
+      ? state.deltaNonce
+      : Crypto.deriveUniqueNonce(state.k, txB.z, `${idB}:${state.deltaTxSeq}`);
+
+    const sigA = Crypto.ecdsaSign(state.k, txA.z, nonceA);
+    const sigB = Crypto.ecdsaSign(state.k, txB.z, nonceB);
+    const pubX = BigInt('0x' + state.derived.xHex);
+    const recovery = Crypto.recoverCrossChainKey(sigA, txA.z, sigB, txB.z, pubX);
+
+    return { nA, nB, txA, txB, sigA, sigB, recovery };
+  }
+
+  function triggerDeltaSum() {
+    const pair = computeCurrentDeltaPair();
+    const pairIds = [pair.nA.id, pair.nB.id];
+
+    // Phase 1: Send glowing signature pulses INWARD from both outer nodes into [SECP256K1]
+    emitKeyPulses(pairIds, {
+      direction: 'in',
+      colorOverride: state.deltaMode === 'shared' ? '#fbbf24' : '#38bdf8',
+      radius: 4.5,
+      duration: 460,
+      onArrive: () => {
+        state.deltaRevealed = true;
+        if (pair.recovery.verified) {
+          // Phase 2A: Phase-cancellation breach! Shockwave + crimson cascade to ALL active chains
+          emitShockwave('#f43f5e', 290, 720);
+          flashBreachAllNodes();
+          emitKeyPulses(null, {
+            direction: 'out',
+            colorOverride: '#f43f5e',
+            radius: 4.4,
+            duration: 520,
+          });
+          showToast('Phase cancellation matched K — all active chains unlocked');
+        } else {
+          // Phase 2B: RFC 6979 defense holds — calm green/cyan shield wave
+          emitShockwave('#22c55e', 175, 620);
+          flashShieldEpicenter();
+          showToast('Distinct nonces (rA ≠ rB) — key K remains sealed');
+        }
+        renderDetailsPanel();
+      },
+    });
+  }
+
+  function renderNonceDeltaPanel() {
+    const pair = computeCurrentDeltaPair();
+    const { nA, nB, txA, txB, sigA, sigB, recovery } = pair;
+    const isShared = state.deltaMode === 'shared';
+
+    dom.tabDetails.textContent = 'DETAILS';
+
+    let resultHtml = '';
+    if (state.deltaRevealed) {
+      if (recovery.verified) {
+        resultHtml = `
+          <div class="nd-result breach">
+            <div class="nd-result-head">
+              <span>KEY EXTRACTED</span>
+              <span>256 / 256 BITS MATCH</span>
+            </div>
+            <div class="nd-formula">k = (zA − zB) · (sA − sB)⁻¹ mod n<br/>K = r⁻¹ · (sA · k − zA) mod n</div>
+            <div class="nd-recovered-k" data-copy="${recovery.recoveredKeyHex}" data-label="Recovered private key K" title="Click to copy recovered key K">
+              <b>K</b> ${recovery.recoveredKeyHex}
+            </div>
+            <div class="nd-summary">
+              Neither <strong>${nA.symbol}</strong> nor <strong>${nB.symbol}</strong> reused a nonce on its own chain—yet summing their delta at <strong>[SECP256K1]</strong> extracted <strong>K</strong> across all ${state.proportions.activeCount} chains.
+            </div>
+          </div>
+        `;
+      } else {
+        resultHtml = `
+          <div class="nd-result sealed">
+            <div class="nd-result-head">
+              <span>NO CANCELLATION</span>
+              <span>KEY SEALED</span>
+            </div>
+            <div class="nd-formula">rA ≠ rB &nbsp;⇒&nbsp; kA ≠ kB (RFC 6979)</div>
+            <div class="nd-summary">
+              Because each chain derived its nonce from both <strong>K</strong> and its unique tx digest <strong>z</strong>, the two signatures cannot phase-cancel at the epicenter.
+            </div>
+          </div>
+        `;
+      }
+    } else {
+      resultHtml = `
+        <div class="d-callout">
+          Like two parallel DAW sends with different FX chains, both ledgers look <strong>safe in isolation</strong>. Click <strong>Sum Delta</strong> to combine both return signals at <strong>[SECP256K1]</strong>.
+        </div>
+      `;
+    }
+
+    dom.detailsBody.innerHTML = `
+      <div class="d-section">
+        <div class="nd-mode-bar" role="group" aria-label="Nonce mode">
+          <button class="nd-mode-btn ${isShared ? 'active vuln' : ''}" data-nd-mode="shared">Shared k (kA = kB)</button>
+          <button class="nd-mode-btn ${!isShared ? 'active safe' : ''}" data-nd-mode="rfc6979">RFC 6979 (kA ≠ kB)</button>
+        </div>
+      </div>
+
+      <div class="d-section">
+        <div class="nd-track">
+          <div class="nd-track-head">
+            <span class="nd-track-title" style="color:${nA.color}">${nA.symbol} <span class="nd-fx-tag">· ${txA.hashName} FX</span></span>
+            <span class="nd-safe-pill">1 TX · SAFE ALONE</span>
+          </div>
+          <div class="nd-kv"><span class="k">zA</span><span class="v">${truncateAddr(txA.zHex, 12, 8)}</span></div>
+          <div class="nd-kv"><span class="k">rA</span><span class="v ${isShared ? 'collide' : ''}">${truncateAddr(sigA.rHex, 12, 8)}</span></div>
+          <div class="nd-kv"><span class="k">sA</span><span class="v">${truncateAddr(sigA.sHex, 12, 8)}</span></div>
+        </div>
+
+        <div class="nd-track">
+          <div class="nd-track-head">
+            <span class="nd-track-title" style="color:${nB.color}">${nB.symbol} <span class="nd-fx-tag">· ${txB.hashName} FX</span></span>
+            <span class="nd-safe-pill">1 TX · SAFE ALONE</span>
+          </div>
+          <div class="nd-kv"><span class="k">zB</span><span class="v">${truncateAddr(txB.zHex, 12, 8)}</span></div>
+          <div class="nd-kv"><span class="k">rB</span><span class="v ${isShared ? 'collide' : ''}">${truncateAddr(sigB.rHex, 12, 8)}</span></div>
+          <div class="nd-kv"><span class="k">sB</span><span class="v">${truncateAddr(sigB.sHex, 12, 8)}</span></div>
+        </div>
+      </div>
+
+      <div class="d-section">
+        <div class="nd-actions">
+          <button id="btn-sum-delta" class="nd-sum-btn ${isShared ? '' : 'safe-mode'}">
+            ${isShared ? 'SUM DELTA AT EPICENTER' : 'TEST DELTA AT EPICENTER'}
+          </button>
+          <button id="btn-reroll-nonce" class="nd-reroll-btn" title="Generate fresh transaction digests and nonce">New Tx</button>
+        </div>
+      </div>
+
+      <div class="d-section">
+        ${resultHtml}
+      </div>
+    `;
+
+    wireCopyBoxes();
+
+    dom.detailsBody.querySelectorAll('[data-nd-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextMode = btn.dataset.ndMode;
+        if (nextMode === state.deltaMode) return;
+        state.deltaMode = nextMode;
+        state.deltaRevealed = false;
+        renderDetailsPanel();
+      });
+    });
+
+    document.getElementById('btn-sum-delta')?.addEventListener('click', () => {
+      triggerDeltaSum();
+    });
+
+    document.getElementById('btn-reroll-nonce')?.addEventListener('click', () => {
+      state.deltaNonce = Crypto.randomScalar256();
+      state.deltaTxSeq += 1;
+      state.deltaRevealed = false;
+      renderDetailsPanel();
+      showToast(`Signed fresh ${nA.symbol} & ${nB.symbol} tx #${state.deltaTxSeq}`);
+    });
   }
 
   function renderDetailsPanel() {
     if (!state.derived || !state.proportions) return;
+    if (state.activeTab === 'delta') {
+      renderNonceDeltaPanel();
+      return;
+    }
+
     const prop = state.proportions;
     const d = state.derived;
     const periodTag = prop.isLive ? '2026 · LIVE' : `${prop.year} EOY`;
@@ -1002,7 +1308,7 @@
       const addrB = d.addresses[idB];
       const bothLive = pA.active && pB.active;
 
-      dom.detailsTabTitle.textContent = `COMPARE · ${nA.symbol} ↔ ${nB.symbol}`;
+      dom.tabDetails.textContent = `${nA.symbol} ↔ ${nB.symbol}`;
       dom.detailsBody.innerHTML = `
         <div class="d-section">
           <div class="d-callout">
@@ -1077,7 +1383,7 @@
         `;
       }).join('');
 
-      dom.detailsTabTitle.textContent = `NODE · ${n.symbol}`;
+      dom.tabDetails.textContent = `NODE · ${n.symbol}`;
       dom.detailsBody.innerHTML = `
         <div class="d-section">
           <div class="d-chain-header">
@@ -1129,7 +1435,7 @@
     }
 
     // CASE C: Overview (Epicenter Focus)
-    dom.detailsTabTitle.textContent = prop.isLive ? 'DETAILS' : `DETAILS · ${prop.year} EOY`;
+    dom.tabDetails.textContent = prop.isLive ? 'DETAILS' : `${prop.year} EOY`;
     const activeNodes = NODES.filter((n) => prop.byId[n.id].active);
     const sortedActive = [...activeNodes].sort((a, b) => {
       const k = state.mode === 'vol' ? 'volume24h' : 'marketCap';
@@ -1274,7 +1580,16 @@
       setSelection(already ? [] : ['eth', 'zec']);
     });
 
-    dom.btnClearSelection.addEventListener('click', () => setSelection([]));
+    dom.btnClearSelection.addEventListener('click', () => {
+      state.deltaRevealed = false;
+      state.activeTab = 'details';
+      dom.tabDetails.classList.add('active');
+      dom.tabDelta.classList.remove('active');
+      setSelection([]);
+    });
+
+    dom.tabDetails.addEventListener('click', () => setActiveTab('details'));
+    dom.tabDelta.addEventListener('click', () => setActiveTab('delta'));
 
     dom.syncPill.addEventListener('click', (e) => {
       if (e.target.closest('#btn-refresh')) return;

@@ -569,6 +569,140 @@
     return v;
   }
 
+  // =========================================================================
+  // 8. Real ECDSA Signing & Cross-Chain Nonce-Reuse Delta Recovery
+  // =========================================================================
+  function bytesToBigInt(bytes) {
+    let v = 0n;
+    for (let i = 0; i < bytes.length; i++) v = (v << 8n) | BigInt(bytes[i]);
+    return v;
+  }
+
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== 'undefined') {
+      return new TextEncoder().encode(str);
+    }
+    const out = new Uint8Array(str.length);
+    for (let i = 0; i < str.length; i++) out[i] = str.charCodeAt(i) & 0xFF;
+    return out;
+  }
+
+  /**
+   * Hash a transaction payload through each chain's native hash "FX chain":
+   *  - EVM / TRON chains -> Keccak-256
+   *  - Bitcoin / Zcash / Cosmos / XRP -> Double SHA-256
+   */
+  function hashTxForChain(chainId, payloadText) {
+    const raw = utf8Bytes(payloadText);
+    const isKeccak = chainId === 'eth' || chainId === 'bnb' || chainId === 'hype' || chainId === 'trx';
+    const digest = isKeccak ? keccak256(raw) : sha256(sha256(raw));
+    const z = mod(bytesToBigInt(digest), N);
+    return {
+      hashName: isKeccak ? 'Keccak-256' : 'SHA-256²',
+      digestBytes: digest,
+      z,
+      zHex: '0x' + bytesToHex(digest),
+    };
+  }
+
+  /**
+   * Deterministic RFC-6979-style nonce derived from BOTH private key K and message hash z.
+   * Guarantees distinct nonces for distinct messages across chains.
+   */
+  function deriveUniqueNonce(kPriv, zBig, domainTag = '') {
+    const material = concatBytes(
+      bigIntToBytes32(mod(kPriv, N)),
+      bigIntToBytes32(mod(zBig, N)),
+      utf8Bytes(domainTag)
+    );
+    const digest = sha256(material);
+    let nonce = bytesToBigInt(digest) % (N - 1n) + 1n;
+    return nonce;
+  }
+
+  /**
+   * Canonical low-S ECDSA signature over secp256k1:
+   *  R = kNonce * G, r = R.x mod N
+   *  s = kNonce^-1 * (z + r * kPriv) mod N  (normalized to low-S per BIP-62 / EIP-2)
+   */
+  function ecdsaSign(kPriv, zBig, kNonce) {
+    const k = mod(kPriv, N);
+    const kn = mod(kNonce, N) || 1n;
+    const R = scalarMultG(kn);
+    const r = mod(R.x, N);
+    const knInv = modInv(kn, N);
+    let s = mod(knInv * mod(zBig + mod(r * k, N), N), N);
+    const halfN = N >> 1n;
+    if (s > halfN) {
+      s = N - s; // canonical low-S
+    }
+    return {
+      r,
+      s,
+      rHex: '0x' + r.toString(16).padStart(64, '0'),
+      sHex: '0x' + s.toString(16).padStart(64, '0'),
+    };
+  }
+
+  /**
+   * Cross-Chain Phase-Cancellation Delta Recovery:
+   * Given two signatures (r, s1) on z1 (Chain A) and (r, s2) on z2 (Chain B)
+   * sharing the same public r = (k*G)_x, checks canonical +/- s pairs to solve:
+   *   k = (z1 - z2) * (s1 - s2)^-1 mod N
+   *   K = r^-1 * (s1 * k - z1) mod N
+   * and verifies K * G matches the expected public key X coordinate.
+   */
+  function recoverCrossChainKey(sigA, zA, sigB, zB, expectedPubX) {
+    if (sigA.r !== sigB.r) {
+      return {
+        collided: false,
+        reason: 'r_mismatch',
+        recoveredNonce: null,
+        recoveredKey: null,
+        verified: false,
+      };
+    }
+
+    const r = sigA.r;
+    const rInv = modInv(r, N);
+    const sCandidates = [
+      [sigA.s, sigB.s],
+      [sigA.s, N - sigB.s],
+      [N - sigA.s, sigB.s],
+      [N - sigA.s, N - sigB.s],
+    ];
+
+    for (const [sa, sb] of sCandidates) {
+      const ds = mod(sa - sb, N);
+      if (ds === 0n) continue;
+      const dz = mod(zA - zB, N);
+      const kRec = mod(dz * modInv(ds, N), N);
+      if (kRec === 0n) continue;
+      const privRec = mod(rInv * mod(mod(sa * kRec, N) - zA, N), N);
+      if (privRec === 0n) continue;
+      const checkPt = scalarMultG(privRec);
+      if (checkPt.x === expectedPubX) {
+        return {
+          collided: true,
+          recoveredNonce: kRec,
+          recoveredNonceHex: '0x' + kRec.toString(16).padStart(64, '0'),
+          recoveredKey: privRec,
+          recoveredKeyHex: '0x' + privRec.toString(16).padStart(64, '0'),
+          deltaS: ds,
+          deltaZ: dz,
+          verified: true,
+        };
+      }
+    }
+
+    return {
+      collided: true,
+      recoveredNonce: null,
+      recoveredKey: null,
+      verified: false,
+    };
+  }
+
   const api = {
     P,
     N,
@@ -581,6 +715,10 @@
     keccak256,
     deriveAll,
     randomScalar256,
+    hashTxForChain,
+    deriveUniqueNonce,
+    ecdsaSign,
+    recoverCrossChainKey,
   };
 
   if (typeof module !== 'undefined' && module.exports) {
