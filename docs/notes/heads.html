@@ -1,4 +1,9 @@
-<title>What the Heads Are Made Of</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What the Heads Are Made Of — SEC 2 Halved Generators</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
@@ -12,11 +17,16 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--serif);
   font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1000px;margin:0 auto;padding:44px 22px 80px;
+.wrap{max-width:1000px;margin:0 auto;padding:32px 22px 80px;
   display:flex;flex-direction:column;gap:24px}
+.topnav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-family:var(--mono);
+  font-size:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.topnav a{color:var(--phos);text-decoration:none}
+.topnav a:hover{text-decoration:underline}
+.topnav .sep{color:var(--faint)}
 h1{font-family:var(--mono);font-weight:500;font-size:clamp(19px,3.2vw,26px);
   letter-spacing:.15em;text-transform:uppercase;color:var(--phos);margin:0}
-.lede{margin:0;color:var(--dim);font-size:15.5px;max-width:64ch}
+.lede{margin:0;color:var(--dim);font-size:15.5px;max-width:68ch}
 h2{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.2em;
   text-transform:uppercase;color:var(--phos);margin:16px 0 0}
 p{margin:0;max-width:68ch}
@@ -41,12 +51,21 @@ tr:last-child td{border-bottom:0}
 .cold{color:var(--cool)}
 .scroll{overflow-x:auto}
 </style>
-
+</head>
+<body>
 <div class="wrap">
+  <nav class="topnav" aria-label="Showcase navigation">
+    <a href="../../index.html">&larr; CrossRefSECP Showcase</a>
+    <span class="sep">&middot;</span>
+    <a href="generator-note.html">&larr; 153 Shared Bits (Main Note)</a>
+  </nav>
+
   <h1>What the Heads Are Made Of</h1>
-  <p class="lede">Four halved points from the same family. Each is some material,
-    then a core all four share exactly, then three bits. The question is whether the
-    material in front is the same kind of stuff as the core.</p>
+  <p class="lede">Four halved points <code>(G/2).x</code> from the SEC 2 Koblitz family
+    (first publicly observed in 2013&ndash;2014; see the main note for prior-art attribution).
+    Each consists of leading head bits, a 153-bit shared core, and 3 trailing bits. Here we test
+    whether the leading head bits differ statistically in bit-level texture from the shared core
+    or from matched random bitstrings.</p>
 
   <h2>Aligned on the shared core</h2>
   <p>Every row positioned so the cores sit in the same place. The green is
@@ -58,12 +77,16 @@ tr:last-child td{border-bottom:0}
     <span><i style="background:#1fa3b5"></i>last three</span>
   </div>
 
-  <h2>The same four, coarsened into waves</h2>
-  <p>Read through the instrument at grain 6 — the follicle view. The middles
-    trace the same path because they are the same material; the fronts do not.</p>
+  <h2>The same four, smoothed into sliding-window density waves</h2>
+  <p>Each bitstring is smoothed with a 6-bit sliding-window moving average (local bit density centered
+    around 0.5). The middle regions trace the identical waveform because the 153-bit core is
+    bit-for-bit identical; the leading head segments diverge.</p>
   <div class="rows"><div class="row"><span class="name">secp160k1</span><svg class="wave" viewBox="0 0 187 60" preserveAspectRatio="none"><line x1="0" y1="30.0" x2="187" y2="30.0" stroke="#1e2d26" stroke-width="0.6"/><polyline points="28,33.77142857142857 29,32.93333333333333 30,37.2 31,43.2 32,43.2 33,34.4 34,34.4 35,38.8 36,34.4 37,25.6 38,21.2 39,25.6 40,30.0 41,25.6 42,25.6 43,30.0 44,34.4 45,34.4 46,25.6 47,25.6 48,30.0 49,34.4 50,34.4 51,30.0 52,30.0 53,25.6 54,16.8 55,8.0 56,3.6000000000000014 57,8.0 58,16.8 59,25.6 60,30.0 61,34.4 62,43.2 63,43.2 64,34.4 65,30.0 66,30.0 67,30.0 68,30.0 69,34.4 70,43.2 71,47.6 72,47.6 73,43.2 74,34.4 75,30.0 76,25.6 77,16.8 78,16.8 79,21.2 80,21.2 81,21.2 82,25.6 83,30.0 84,30.0 85,30.0 86,34.4 87,38.8 88,38.8 89,43.2 90,47.6 91,47.6 92,47.6 93,43.2 94,38.8 95,38.8 96,34.4 97,30.0 98,25.6 99,21.2 100,21.2 101,16.8 102,16.8 103,21.2 104,21.2 105,25.6 106,25.6 107,25.6 108,25.6 109,25.6 110,30.0 111,30.0 112,34.4 113,38.8 114,38.8 115,38.8 116,38.8 117,38.8 118,38.8 119,38.8 120,38.8 121,38.8 122,38.8 123,38.8 124,34.4 125,25.6 126,25.6 127,25.6 128,25.6 129,30.0 130,34.4 131,43.2 132,43.2 133,38.8 134,38.8 135,34.4 136,25.6 137,21.2 138,25.6 139,30.0 140,30.0 141,30.0 142,30.0 143,30.0 144,25.6 145,21.2 146,21.2 147,21.2 148,25.6 149,25.6 150,21.2 151,25.6 152,30.0 153,30.0 154,25.6 155,21.2 156,21.2 157,21.2 158,21.2 159,21.2 160,25.6 161,30.0 162,34.4 163,34.4 164,25.6 165,21.2 166,16.8 167,12.399999999999999 168,8.0 169,8.0 170,16.8 171,21.2 172,21.2 173,21.2 174,25.6 175,30.0 176,30.0 177,30.0 178,30.0 179,34.4 180,38.8 181,38.8 182,34.4 183,34.4 184,42.0 185,44.66666666666667 186,41.31428571428572" fill="none" stroke="#77ff54" stroke-width="1.1"/></svg></div><div class="row"><span class="name">secp192k1</span><svg class="wave" viewBox="0 0 187 60" preserveAspectRatio="none"><line x1="0" y1="30.0" x2="187" y2="30.0" stroke="#1e2d26" stroke-width="0.6"/><polyline points="0,26.228571428571428 1,27.066666666666666 2,27.6 3,30.0 4,30.0 5,30.0 6,30.0 7,34.4 8,38.8 9,43.2 10,47.6 11,47.6 12,47.6 13,47.6 14,43.2 15,38.8 16,38.8 17,43.2 18,43.2 19,34.4 20,30.0 21,30.0 22,25.6 23,16.8 24,16.8 25,21.2 26,21.2 27,16.8 28,12.399999999999999 29,16.8 30,21.2 31,25.6 32,30.0 33,30.0 34,34.4 35,38.8 36,34.4 37,25.6 38,21.2 39,25.6 40,30.0 41,25.6 42,25.6 43,30.0 44,34.4 45,34.4 46,25.6 47,25.6 48,30.0 49,34.4 50,34.4 51,30.0 52,30.0 53,25.6 54,16.8 55,8.0 56,3.6000000000000014 57,8.0 58,16.8 59,25.6 60,30.0 61,34.4 62,43.2 63,43.2 64,34.4 65,30.0 66,30.0 67,30.0 68,30.0 69,34.4 70,43.2 71,47.6 72,47.6 73,43.2 74,34.4 75,30.0 76,25.6 77,16.8 78,16.8 79,21.2 80,21.2 81,21.2 82,25.6 83,30.0 84,30.0 85,30.0 86,34.4 87,38.8 88,38.8 89,43.2 90,47.6 91,47.6 92,47.6 93,43.2 94,38.8 95,38.8 96,34.4 97,30.0 98,25.6 99,21.2 100,21.2 101,16.8 102,16.8 103,21.2 104,21.2 105,25.6 106,25.6 107,25.6 108,25.6 109,25.6 110,30.0 111,30.0 112,34.4 113,38.8 114,38.8 115,38.8 116,38.8 117,38.8 118,38.8 119,38.8 120,38.8 121,38.8 122,38.8 123,38.8 124,34.4 125,25.6 126,25.6 127,25.6 128,25.6 129,30.0 130,34.4 131,43.2 132,43.2 133,38.8 134,38.8 135,34.4 136,25.6 137,21.2 138,25.6 139,30.0 140,30.0 141,30.0 142,30.0 143,30.0 144,25.6 145,21.2 146,21.2 147,21.2 148,25.6 149,25.6 150,21.2 151,25.6 152,30.0 153,30.0 154,25.6 155,21.2 156,21.2 157,21.2 158,21.2 159,21.2 160,25.6 161,30.0 162,34.4 163,34.4 164,25.6 165,21.2 166,16.8 167,12.399999999999999 168,8.0 169,8.0 170,16.8 171,21.2 172,21.2 173,21.2 174,25.6 175,30.0 176,30.0 177,30.0 178,30.0 179,34.4 180,38.8 181,34.4 182,25.6 183,25.6 184,32.4 185,32.93333333333333 186,26.228571428571428" fill="none" stroke="#77ff54" stroke-width="1.1"/></svg></div><div class="row"><span class="name">secp224k1</span><svg class="wave" viewBox="0 0 187 60" preserveAspectRatio="none"><line x1="0" y1="30.0" x2="187" y2="30.0" stroke="#1e2d26" stroke-width="0.6"/><polyline points="21,11.142857142857142 22,15.333333333333332 23,13.2 24,16.8 25,21.2 26,21.2 27,16.8 28,12.399999999999999 29,16.8 30,21.2 31,25.6 32,30.0 33,30.0 34,34.4 35,38.8 36,34.4 37,25.6 38,21.2 39,25.6 40,30.0 41,25.6 42,25.6 43,30.0 44,34.4 45,34.4 46,25.6 47,25.6 48,30.0 49,34.4 50,34.4 51,30.0 52,30.0 53,25.6 54,16.8 55,8.0 56,3.6000000000000014 57,8.0 58,16.8 59,25.6 60,30.0 61,34.4 62,43.2 63,43.2 64,34.4 65,30.0 66,30.0 67,30.0 68,30.0 69,34.4 70,43.2 71,47.6 72,47.6 73,43.2 74,34.4 75,30.0 76,25.6 77,16.8 78,16.8 79,21.2 80,21.2 81,21.2 82,25.6 83,30.0 84,30.0 85,30.0 86,34.4 87,38.8 88,38.8 89,43.2 90,47.6 91,47.6 92,47.6 93,43.2 94,38.8 95,38.8 96,34.4 97,30.0 98,25.6 99,21.2 100,21.2 101,16.8 102,16.8 103,21.2 104,21.2 105,25.6 106,25.6 107,25.6 108,25.6 109,25.6 110,30.0 111,30.0 112,34.4 113,38.8 114,38.8 115,38.8 116,38.8 117,38.8 118,38.8 119,38.8 120,38.8 121,38.8 122,38.8 123,38.8 124,34.4 125,25.6 126,25.6 127,25.6 128,25.6 129,30.0 130,34.4 131,43.2 132,43.2 133,38.8 134,38.8 135,34.4 136,25.6 137,21.2 138,25.6 139,30.0 140,30.0 141,30.0 142,30.0 143,30.0 144,25.6 145,21.2 146,21.2 147,21.2 148,25.6 149,25.6 150,21.2 151,25.6 152,30.0 153,30.0 154,25.6 155,21.2 156,21.2 157,21.2 158,21.2 159,21.2 160,25.6 161,30.0 162,34.4 163,34.4 164,25.6 165,21.2 166,16.8 167,12.399999999999999 168,8.0 169,8.0 170,16.8 171,21.2 172,21.2 173,21.2 174,25.6 175,30.0 176,30.0 177,30.0 178,30.0 179,34.4 180,38.8 181,38.8 182,34.4 183,30.0 184,32.4 185,32.93333333333333 186,26.228571428571428" fill="none" stroke="#77ff54" stroke-width="1.1"/></svg></div><div class="row"><span class="name">secp256k1</span><svg class="wave" viewBox="0 0 187 60" preserveAspectRatio="none"><line x1="0" y1="30.0" x2="187" y2="30.0" stroke="#1e2d26" stroke-width="0.6"/><polyline points="21,11.142857142857142 22,15.333333333333332 23,13.2 24,16.8 25,21.2 26,21.2 27,16.8 28,12.399999999999999 29,16.8 30,21.2 31,25.6 32,30.0 33,30.0 34,34.4 35,38.8 36,34.4 37,25.6 38,21.2 39,25.6 40,30.0 41,25.6 42,25.6 43,30.0 44,34.4 45,34.4 46,25.6 47,25.6 48,30.0 49,34.4 50,34.4 51,30.0 52,30.0 53,25.6 54,16.8 55,8.0 56,3.6000000000000014 57,8.0 58,16.8 59,25.6 60,30.0 61,34.4 62,43.2 63,43.2 64,34.4 65,30.0 66,30.0 67,30.0 68,30.0 69,34.4 70,43.2 71,47.6 72,47.6 73,43.2 74,34.4 75,30.0 76,25.6 77,16.8 78,16.8 79,21.2 80,21.2 81,21.2 82,25.6 83,30.0 84,30.0 85,30.0 86,34.4 87,38.8 88,38.8 89,43.2 90,47.6 91,47.6 92,47.6 93,43.2 94,38.8 95,38.8 96,34.4 97,30.0 98,25.6 99,21.2 100,21.2 101,16.8 102,16.8 103,21.2 104,21.2 105,25.6 106,25.6 107,25.6 108,25.6 109,25.6 110,30.0 111,30.0 112,34.4 113,38.8 114,38.8 115,38.8 116,38.8 117,38.8 118,38.8 119,38.8 120,38.8 121,38.8 122,38.8 123,38.8 124,34.4 125,25.6 126,25.6 127,25.6 128,25.6 129,30.0 130,34.4 131,43.2 132,43.2 133,38.8 134,38.8 135,34.4 136,25.6 137,21.2 138,25.6 139,30.0 140,30.0 141,30.0 142,30.0 143,30.0 144,25.6 145,21.2 146,21.2 147,21.2 148,25.6 149,25.6 150,21.2 151,25.6 152,30.0 153,30.0 154,25.6 155,21.2 156,21.2 157,21.2 158,21.2 159,21.2 160,25.6 161,30.0 162,34.4 163,34.4 164,25.6 165,21.2 166,16.8 167,12.399999999999999 168,8.0 169,8.0 170,16.8 171,21.2 172,21.2 173,21.2 174,25.6 175,30.0 176,30.0 177,30.0 178,30.0 179,34.4 180,38.8 181,38.8 182,34.4 183,30.0 184,32.4 185,32.93333333333333 186,26.228571428571428" fill="none" stroke="#77ff54" stroke-width="1.1"/></svg></div></div>
 
-  <h2>Is the front the same stuff as the core?</h2>
+  <h2>Is the front statistically different from the core?</h2>
+  <p style="color:var(--dim);font-size:14.5px">Metrics: <strong>mean run</strong> = average length of consecutive identical bits (expected &approx; 2.0 for uniform random bits); <strong>flatness</strong> = spectral flatness (Wiener entropy, 1 = white noise); <strong>held</strong> = fraction of adjacent 6-bit windows with unchanged density.</p>
   <div class="scroll"><table><tr><th>material</th><th>mean run</th><th>flatness</th><th>held</th><th>random of same length</th></tr><tr><td>core (153 bits)</td><td>1.82</td><td>0.586</td><td>0.110</td><td>run 1.99 ± 0.16</td></tr><tr><td>secp192k1 front (31 bits)</td><td>1.63</td><td>0.366</td><td>0.175</td><td>run 1.94 ± 0.34</td></tr><tr><td>secp224k1 front (10 bits)</td><td>2.00</td><td>0.003</td><td>0.317</td><td>run 2.02 ± 0.87</td></tr><tr><td>secp256k1 front (10 bits)</td><td>2.00</td><td>0.003</td><td>0.317</td><td>run 2.02 ± 0.87</td></tr></table></div>
   <p>Every piece long enough to characterise sits inside its own random control — the front material is ordinary-looking stuff, not a different substance. The fronts on secp160k1 are too short to measure; three and ten bits carry no texture. So whatever put the core there, the material in front of it does not announce a separate origin by texture alone.</p>
 </div>
+</body>
+</html>

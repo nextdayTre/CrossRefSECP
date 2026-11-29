@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base58Check — dual rail</title>
+<style>
+  :root{
+    --bg:#0a0d12; --panel:#0f141b; --panel2:#0c1117; --line:#1b2330; --line2:#26333f;
+    --ink:#e6edf3; --dim:#7d8b9c; --dimmer:#4d5a69;
+    --pay:#d9cf9e; --pay-ink:#141208;
+    --chk:#7ee787; --chk-ink:#04170a;
+    --ver:#f87171; --mark:#a78bfa;
+    --a:#38bdf8; --b:#fbbf24;
+    --digit:#64748b; --upper:#60a5fa; --lower:#fb923c;
+    --mono: ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
+    --sans: ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+  body{padding:20px 26px 55px;max-width:1560px;margin:0 auto}
+
+  header{display:flex;align-items:flex-start;gap:24px;justify-content:space-between}
+  h1{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:600;margin:0}
+  h1 b{color:var(--ink);font-weight:650;letter-spacing:.06em}
+  .sub{color:var(--dimmer);font-size:12.5px;margin:6px 0 0;font-family:var(--mono)}
+  .sub em{color:var(--pay);font-style:normal}
+  .sub i{color:var(--chk);font-style:normal}
+  .sub s{color:var(--ver);text-decoration:none}
+  .hdr-controls{display:flex;align-items:center;gap:10px;flex-shrink:0;padding-top:2px}
+
+  .picker{display:flex;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:2px}
+  .picker button{background:none;border:0;color:var(--dim);padding:5px 9px;font-size:13px;border-radius:3px}
+  .picker button:hover{background:#1b2632;color:var(--ink)}
+  .picker span{font-family:var(--mono);font-size:10.5px;color:var(--dimmer);min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+
+  .switch{display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;
+          font-family:var(--sans);font-size:10px;letter-spacing:.12em;font-weight:700;color:var(--dim);
+          background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:6px 11px}
+  .switch input{appearance:none;width:26px;height:14px;border-radius:7px;background:#1d2937;position:relative;cursor:pointer;transition:background .15s;margin:0}
+  .switch input::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:var(--dim);transition:transform .15s,background .15s}
+  .switch input:checked{background:#173247}
+  .switch input:checked::after{transform:translateX(12px);background:var(--a)}
+  .switch.on{color:var(--ink);border-color:var(--line2)}
+
+  /* ---------- machine ---------- */
+  .machine{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:18px 30px;margin-top:16px;align-items:start;
+           grid-template-areas:"rails dial" "strs dial"}
+  body.wif .machine{grid-template-areas:"rails dial" "strs strs"}
+  .rails{grid-area:rails;display:flex;flex-direction:column;gap:14px;min-width:0}
+  .dialcell{grid-area:dial;align-self:center;justify-self:center}
+  .strings{grid-area:strs;display:flex;flex-direction:column;gap:12px;min-width:0}
+
+  .group{display:flex;flex-direction:column;gap:11px;min-width:0}
+  .group[hidden]{display:none}
+  .grouphdr{display:flex;align-items:baseline;gap:10px;font-family:var(--mono);font-size:10px;color:var(--dimmer);
+            letter-spacing:.06em;border-bottom:1px solid var(--line);padding-bottom:5px;margin-top:2px;white-space:nowrap;overflow:hidden}
+  .grouphdr b{color:var(--dim);font-weight:600;letter-spacing:.14em;font-family:var(--sans);font-size:9.5px}
+  .grouphdr .bytes{color:var(--dimmer);overflow:hidden;text-overflow:ellipsis}
+  .grouphdr .spacer{flex:1}
+
+  .rail{min-width:0}
+  .rail-head{display:flex;align-items:center;gap:9px;margin-bottom:6px;font-family:var(--mono);font-size:11px}
+  .tag{font-family:var(--sans);font-weight:700;font-size:10px;letter-spacing:.13em;padding:3px 7px;border-radius:3px;color:#08121a;background:var(--c)}
+  .rail[data-form="uncompressed"] .tag{color:#1a1204}
+  .meta{color:var(--dimmer);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+  .meta b{color:var(--dim);font-weight:500}
+  .chip{font-family:var(--mono);font-size:13px;font-weight:700;width:22px;height:22px;display:flex;align-items:center;justify-content:center;
+        border-radius:3px;background:#141d27;border:1px solid var(--line2);color:var(--ink);flex-shrink:0}
+  .rail.done .chip{opacity:.35}
+  .count{color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:10.5px;flex-shrink:0}
+  .count b{color:var(--ink)}
+
+  .bar{position:relative;height:38px;border:1px solid var(--line);border-radius:5px;background:var(--panel2);overflow:hidden}
+  .bar-inner{position:absolute;inset:0;will-change:clip-path}
+  .band{position:absolute;top:0;bottom:0}
+  .band::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 1px,transparent 1px 100%)}
+  .band[data-k="version"]{background:linear-gradient(180deg,#fb8b8b,#e05f5f)}
+  .band[data-k="payload"]{background:linear-gradient(180deg,#e6dcaa,#cfc390)}
+  .band[data-k="marker"]{background:linear-gradient(180deg,#b9a6fb,#9a83f0)}
+  .band[data-k="checksum"]{background:linear-gradient(180deg,#8ff09a,#6ed67a)}
+  .tickbyte{position:absolute;top:0;height:5px;width:1px;background:rgba(0,0,0,.16)}
+  .cut{position:absolute;top:-2px;bottom:-2px;width:0;pointer-events:none}
+  .cut::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;
+               box-shadow:0 0 9px 2px rgba(255,255,255,.55);opacity:.9;transition:opacity .2s}
+  .bar.done .bar-inner{opacity:0}
+  .bar.done .cut::before{opacity:0}
+
+  /* ---------- strings ---------- */
+  .row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
+  .rowlab{font-family:var(--sans);font-size:10px;letter-spacing:.13em;font-weight:700;color:var(--c);text-align:right;line-height:1.35;white-space:nowrap}
+  .rowlab span{display:block;font-family:var(--mono);letter-spacing:0;font-weight:400;color:var(--dimmer);font-size:9px}
+  .cells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:2px}
+  .cell{position:relative;height:var(--cellh,44px);border-radius:3px;background:#0d141c;display:flex;align-items:center;justify-content:center;
+        font-family:var(--mono);font-size:var(--cellfs,20px);font-weight:600;color:var(--dimmer);transition:transform .12s ease}
+  .cell.ghost{visibility:hidden}
+  .cell.filled{color:var(--pay-ink);background:var(--grad,var(--pay))}
+  .cell.lead{background:rgba(248,113,113,.13);color:#fca5a5;box-shadow:inset 0 0 0 1px rgba(248,113,113,.3)}
+  .cell.pen{border:1px dashed rgba(255,255,255,.34)}
+  .cell::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--cls);opacity:.85;border-radius:0 0 2px 2px}
+  .cell:not(.filled)::after{opacity:.18}
+  .cutmark{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;box-shadow:0 0 8px 1px rgba(255,255,255,.6);display:none;transform:translateX(-1px)}
+  .cell.filled .cutmark{display:block}
+  .cell .idx{position:absolute;top:1px;left:0;right:0;text-align:center;font-size:8px;font-weight:400;color:rgba(0,0,0,.3);letter-spacing:0}
+  .cell.lead .idx{color:rgba(252,165,165,.55)}
+
+  /* ---------- dial ---------- */
+  .dialbox{position:relative;width:372px}
+  .dialbox .cap{text-align:center;font-size:9.5px;letter-spacing:.15em;color:var(--dimmer);margin-top:2px;font-weight:600}
+  .legend{display:flex;justify-content:center;gap:14px;margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--dim)}
+  .legend span{display:flex;align-items:center;gap:5px}
+  .legend i{width:8px;height:8px;border-radius:2px;display:block}
+
+  .hubtxt{font-family:var(--mono);fill:var(--dim);font-size:8.5px;letter-spacing:.1em}
+  .hubbig{font-family:var(--mono);font-size:23px;font-weight:700;fill:var(--ink)}
+  .minilab{font-family:var(--mono);font-size:7.6px;fill:#61707f}
+
+  /* ---------- controls ---------- */
+  .transport{display:flex;align-items:center;gap:12px;margin-top:16px;padding:11px 14px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+  button{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--ink);background:#16202b;border:1px solid var(--line2);
+         border-radius:4px;padding:7px 12px;cursor:pointer;transition:background .12s}
+  button:hover{background:#1d2937}
+  button.primary{background:var(--a);color:#04141c;border-color:transparent;min-width:74px}
+  button.primary:hover{background:#5cc9fa}
+  input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:4px;border-radius:2px;background:#1d2937;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--ink);cursor:pointer;border:2px solid var(--bg)}
+  input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ink);cursor:pointer;border:2px solid var(--bg)}
+  .passno{font-family:var(--mono);font-size:11.5px;color:var(--dim);min-width:96px;text-align:center;font-variant-numeric:tabular-nums}
+  .passno b{color:var(--ink)}
+
+  /* ---------- inspector ---------- */
+  .inspector{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:11px 14px;min-height:112px}
+  .card h3{margin:0 0 8px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700;display:flex;justify-content:space-between;gap:10px}
+  .card h3 b{color:var(--c)}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-family:var(--mono);font-size:11px}
+  .kv dt{color:var(--dimmer)}
+  .kv dd{margin:0;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .kv dd.hex{font-size:10px;color:#9fb0c2}
+  .sw{display:inline-block;width:8px;height:8px;border-radius:2px;vertical-align:middle;margin-right:4px}
+  .verdict{font-family:var(--sans);font-size:10.5px;color:var(--dimmer);margin-top:7px;line-height:1.5}
+  .verdict b{color:var(--pay)}
+  .verdict i{font-style:normal;color:var(--chk)}
+  .verdict u{text-decoration:none;color:var(--mark)}
+  .note{margin-top:12px;font-size:11.5px;color:var(--dimmer);line-height:1.65;font-family:var(--mono);max-width:118ch}
+  .note b{color:var(--dim);font-weight:500}
+
+    @media (max-width:1180px){
+    .machine{grid-template-columns:1fr;grid-template-areas:"rails" "dial" "strs"}
+    body.wif .machine{grid-template-areas:"rails" "dial" "strs"}
+    .dialcell{justify-self:center;margin:10px 0}
+    .inspector{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr}
+    .rowlab{text-align:left}
+    header{flex-direction:column;gap:12px}
+  }
+</style>
+</head>
+<body>
+
+<!--
+  Integrated copy of Documents/CurveLearner/index.html (the sister Base58Check
+  dual-rail visualiser), served by sha256lab's Curve tab.
+
+  Modifications for the integration (visuals and maths unchanged):
+  1. window.curveLearner API so the parent tab can mount an arbitrary derived
+     key (setModel/clearModel/getState/play/pause/reset/setSpeed/setWif).
+  2. Robust play/pause transport: one animation chain per run, generation
+     guard, reset to 0 at the end, and playback stopped on data changes.
+  3. Iframe height reporting via postMessage {type:"curve:height", height}.
+-->
+
+<header>
+  <div>
+    <h1>Base58Check <b>· dual rail</b></h1>
+    <p class="sub">
+      one private key → two public keys → four encodings.
+      each pass divides the register by 58; the <em>remainder</em> selects the glyph and turns the hand.
+      <s>0x00</s> is a leading zero byte — a free character. <s>0x80</s> is not.
+    </p>
+  </div>
+  <div class="hdr-controls">
+    <div class="picker">
+      <button id="exPrev" title="previous example">‹</button>
+      <span id="exName">1 / 3</span>
+      <button id="exNext" title="next example">›</button>
+    </div>
+    <label class="switch" id="wifSwitch">
+      <input type="checkbox" id="wifToggle">
+      <span>WIF RAILS</span>
+    </label>
+  </div>
+</header>
+
+<div class="machine">
+  <div class="rails" id="rails"></div>
+  <div class="dialcell"><div class="dialbox">
+    <svg id="dial" viewBox="0 0 372 372"></svg>
+    <div class="cap">58-TICK DIAL · HAND = REMAINDER</div>
+    <div class="legend">
+      <span><i style="background:#64748b"></i>1–9</span>
+      <span><i style="background:#60a5fa"></i>A–Z</span>
+      <span><i style="background:#fb923c"></i>a–z</span>
+    </div>
+  </div></div>
+  <div class="strings" id="strings"></div>
+</div>
+
+<div class="transport">
+  <button id="play" class="primary">▶ run</button>
+  <button id="prev">‹</button>
+  <button id="next">›</button>
+  <input id="scrub" type="range" min="0" max="33" step="0.001" value="0">
+  <div class="passno">beat <b id="passno">0</b>/<span id="maxbeats">33</span></div>
+  <button id="speed">1.0×</button>
+  <button id="reset">reset</button>
+</div>
+
+<div class="inspector">
+  <div class="card" id="cardA"></div>
+  <div class="card" id="cardB"></div>
+</div>
+
+<p class="note">
+  <b>The four rails.</b> One 32-byte key feeds two encodings of the same secret:
+  <em>0x00 ‖ hash160(pubkey) ‖ checksum</em> gives an address, <em>0x80 ‖ key ‖ [0x01] ‖ checksum</em> gives a WIF.
+  Same machine, different payload — so the dial is shared and only the hands differ.
+  The address's <s>0x00</s> version is a zero byte: it has <b>no width on the bar</b> and costs nothing but the leading <b>1</b>.
+  The WIF's <s>0x80</s> is real — it adds log₅₈(128) ≈ <b>1.2 glyphs</b> of magnitude — and the optional <u>0x01</u> compressed marker adds a further log₅₈(256) ≈ <b>1.37</b>.
+  Every checksum is 4 bytes — always <b>5.46 glyphs</b>: absolute constant, relative variable. 16.7% of an address, 10.6% of a WIF.
+</p>
+
+<script>
+"use strict";
+/* ============================================================
+   ALPHABET + CLASS ARCS
+   ============================================================ */
+const ALPHA = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+const LOG2_58 = Math.log2(58);
+const classOf = i => i <= 8 ? "digit" : i <= 32 ? "upper" : "lower";
+const classColor = { digit:"#64748b", upper:"#60a5fa", lower:"#fb923c" };
+const SEG_COLOR = { version:"var(--ver)", payload:"var(--pay)", marker:"var(--mark)", checksum:"var(--chk)" };
+const SEG_LABEL = { version:"version", payload:"payload", marker:"0x01", checksum:"checksum" };
+
+/* ============================================================
+   SHA-256 — constants generated from fractional parts of the
+   cube/square roots of the first 64 primes; verified against Node
+   on 7 vectors including the 55/56/64-byte padding edges, and on
+   the real address checksum bc354109.
+   ============================================================ */
+const K256 = new Uint32Array([
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,
+  0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,
+  0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,
+  0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,
+  0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,
+  0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,
+  0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,
+  0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,
+  0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2,
+]);
+const H256 = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+const ROT = (x, n) => ((x >>> n) | (x << (32 - n))) >>> 0;
+
+function sha256(msg){
+  const bytes = Array.from(msg);
+  const bits = bytes.length * 8;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  const hi = Math.floor(bits / 2 ** 32), lo = bits >>> 0;
+  bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+  bytes.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+
+  const H = Array.from(H256), w = new Uint32Array(64);
+  for (let i = 0; i < bytes.length; i += 64){
+    for (let t = 0; t < 16; t++)
+      w[t] = (bytes[i+t*4] << 24) | (bytes[i+t*4+1] << 16) | (bytes[i+t*4+2] << 8) | bytes[i+t*4+3];
+    for (let t = 16; t < 64; t++){
+      const s0 = (ROT(w[t-15],7) ^ ROT(w[t-15],18) ^ (w[t-15] >>> 3)) >>> 0;
+      const s1 = (ROT(w[t-2],17) ^ ROT(w[t-2],19) ^ (w[t-2] >>> 10)) >>> 0;
+      w[t] = (w[t-16] + s0 + w[t-7] + s1) >>> 0;
+    }
+    let [a,b,c,d,e,f,g,h] = H;
+    for (let t = 0; t < 64; t++){
+      const S1 = (ROT(e,6) ^ ROT(e,11) ^ ROT(e,25)) >>> 0;
+      const ch = ((e & f) ^ (~e & g)) >>> 0;
+      const t1 = (h + S1 + ch + K256[t] + w[t]) >>> 0;
+      const S0 = (ROT(a,2) ^ ROT(a,13) ^ ROT(a,22)) >>> 0;
+      const mj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+      const t2 = (S0 + mj) >>> 0;
+      h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
+    }
+    H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+    H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+  }
+  const out = new Uint8Array(32);
+  H.forEach((x, i) => { out[i*4]=x>>>24; out[i*4+1]=(x>>>16)&255; out[i*4+2]=(x>>>8)&255; out[i*4+3]=x&255; });
+  return out;
+}
+const sha256d = b => sha256(sha256(b));
+
+/* ============================================================
+   MATH
+   ============================================================ */
+const hexBytes = h => { const a = []; for (let i = 0; i < h.length; i += 2) a.push(parseInt(h.slice(i, i+2), 16)); return a; };
+const bytesToBig = bytes => { let n = 0n; for (const b of bytes) n = (n << 8n) | BigInt(b); return n; };
+function log2Big(n){
+  if (n <= 0n) return 0;
+  const s = n.toString(2), L = s.length, take = Math.min(53, L);
+  return (L - take) + Math.log2(parseInt(s.slice(0, take), 2));
+}
+const log58 = n => log2Big(n) / LOG2_58;
+
+/* ============================================================
+   EXAMPLES — one private key per row, fully derived.
+   Column names mirror the source CSV, so rows can be pasted or
+   generated 1:1. Everything downstream of hash160 is recomputed
+   in-page and checked against the strings below.
+   ============================================================ */
+const EXAMPLES = [
+  {
+    name: "example 1",
+    keyHex: "00000000000000000000000000000000000000000000000000000000c0ffee42",
+    keyDec: "3237998146",
+    pubCompressed: "02061601ed00896cb53cb9642826aa71687699559957cdda5a64c12fd5e1a7be2a",
+    pubUncompressed: "04061601ed00896cb53cb9642826aa71687699559957cdda5a64c12fd5e1a7be2a49e6277f90e6d994a48dd8915896eeca0d9e5bae504aee1c670c41cb5f0b8a48",
+    ripemd160Compressed: "7caa99b4b9d97c3627e14a887ee889fde8c1a8e2",
+    ripemd160Uncompressed: "ab10e36d5ffdcbe24e7bea3050a75126e7145c17",
+    addressCompressed: "1CNBAK51YySV2w5ibdZv2BFqpk4QGa1W2C",
+    addressUncompressed: "1GbWnEGWjAquceY3qG1yoNtYRnqHTKt6vY",
+    kwifCompressed: "KwDiBf89QgGbjEhKnhXJuH7LrciVrZi3qYjgd9MAJjavXEPdsm8m",
+    wifUncompressed: "5HpHagT65TZzG1PH3CSu63k8DbpvD8s5ip4nEB3koACK23DWcbu",
+  },
+  {
+    name: "example 2 · published WIF vector",
+    keyHex: "0C28FCA386C7A227600B2FE50B7CAE11EC86D3BF1FBE471BE89827E19D72AA1D",
+    keyDec: "5500171714335001507730457227127633683517613019341760098818554179534751705629",
+    pubCompressed: "02d0de0aaeaefad02b8bdc8a01a1b8b11c696bd3d66a2c5f10780d95b7df42645c",
+    pubUncompressed: "04d0de0aaeaefad02b8bdc8a01a1b8b11c696bd3d66a2c5f10780d95b7df42645cd85228a6fb29940e858e7e55842ae2bd115d1ed7cc0e82d934e929c97648cb0a",
+    ripemd160Compressed: "d9351dcbad5b8f3b8bfa2f2cdc85c28118ca9326",
+    ripemd160Uncompressed: "a65d1a239d4ec666643d350c7bb8fc44d2881128",
+    addressCompressed: "1LoVGDgRs9hTfTNJNuXKSpywcbdvwRXpmK",
+    addressUncompressed: "1GAehh7TsJAHuUAeKZcXf5CnwuGuGgyX2S",
+    kwifCompressed: "KwdMAjGmerYanjeui5SHS7JkmpZvVipYvB2LJGU1ZxJwYvP98617",
+    wifUncompressed: "5HueCGU8rMjxEXxiPuD5BDku4MkFqeZyd4dZ1jvhTVqvbTLvyTJ",
+  },
+  {
+    name: "example 3",
+    keyHex: "91e2f59f4fcc9a69f2d5adcdcbfbaedab1addde0c06f6527547afbc045029ca5",
+    keyDec: "65986365704103864845445663796253419294022349915692800865312565294902628490405",
+    pubCompressed: "03b28088fa8ce7152c6f2b332df2f425a2c2197e4a32ab57694e5dab40fa35c8cd",
+    pubUncompressed: "04b28088fa8ce7152c6f2b332df2f425a2c2197e4a32ab57694e5dab40fa35c8cd92928b5e0088bc408c9814c5d7c519da8822869fc7855c609d387783de523873",
+    ripemd160Compressed: "961f27599e75a730fc48251627c6a20499095dd7",
+    ripemd160Uncompressed: "5a1decbf0a39e1eeeb64ff21fb1b3c88ae0c30a5",
+    addressCompressed: "1EgmgNbeGB9j1MLzhHch5Mjq3eJ131pr3m",
+    addressUncompressed: "19DVfUavPj5kZmPnHFBYQJKvcE3VesZrrC",
+    kwifCompressed: "L27J5cVDZNuix1vpK4qnuMAxDJgd8M37LxBn9AMac43Ch7UXnHDY",
+    wifUncompressed: "5JvY4K1W8LTu6fj6jcJrNNnkmvrJhdiG2oVGfZ2VTX9CiLbM62g",
+  },
+];
+
+/* ============================================================
+   RAIL BUILDER — generalised over segments
+   ============================================================ */
+function makeRail(id, dest, form, body, expect, meta){
+  const flat = body.flatMap(s => s.bytes);
+  const cs = Array.from(sha256d(Uint8Array.from(flat)).slice(0, 4));
+  const segs = [...body, { k:"checksum", bytes:cs }];
+  const all = segs.flatMap(s => s.bytes);
+
+  const n0 = bytesToBig(all);
+  let leadCount = 0;
+  while (leadCount < all.length && all[leadCount] === 0) leadCount++;
+
+  /* ---- digits ---- */
+  const passes = [];
+  let n = n0, prev = n0;
+  while (n > 0n){
+    const rem = Number(n % 58n), q = n / 58n;
+    passes.push({ k:passes.length+1, rem, char:ALPHA[rem], before:prev, after:q });
+    prev = q; n = q;
+  }
+  const D = passes.length;
+  const string = "1".repeat(leadCount) + passes.slice().reverse().map(p => p.char).join("");
+
+  /* ---- geometry, in glyph slots ----
+     Interior digits each occupy exactly one slot (place p covers values
+     [58^p, 58^(p+1))). The leading digit does not fill its slot, so the
+     number's log-magnitude is only `total`, not D — which is why every
+     boundary is shifted by (D - total) before it is compared to a slot. */
+  const total = log58(n0);
+  const shift = D - total;
+  const pre = [0n];
+  let acc = 0n;
+  for (const b of all){ acc = (acc << 8n) | BigInt(b); pre.push(acc); }
+  const L = pre.map(v => v === 0n ? 0 : shift + log58(v));
+
+  let bi = 0;
+  const segViews = segs.map(s => {
+    const b0 = bi; bi += s.bytes.length;
+    return { k:s.k, b0, b1:bi, L0:L[b0], L1:L[bi], bytes:s.bytes };
+  });
+
+  // byte boundaries inside the payload, also in glyph slots
+  const paySeg = segViews.find(s => s.k === "payload");
+  const byteTicks = [];
+  if (paySeg){
+    for (let j = 1; j < paySeg.bytes.length; j++) byteTicks.push(L[paySeg.b0 + j]);
+  }
+
+  /* ---- cells ---- */
+  const cells = [];
+  for (let c = 0; c < leadCount; c++) cells.push({ index:c, kind:"lead", char:"1" });
+  for (let i = 0; i < D; i++){
+    const p = D - 1 - i;
+    const raw = [];
+    for (const sv of segViews){
+      const ov = Math.min(i + 1, sv.L1) - Math.max(i, sv.L0);
+      if (ov > 0.0005) raw.push({ k:sv.k, f:ov });
+    }
+    const sum = raw.reduce((a, b) => a + b.f, 0) || 1;
+    cells.push({
+      index: leadCount + i, kind:"digit", place:p, char:passes[p].char,
+      alphaIdx: passes[p].rem, passNo: passes[p].k,
+      segs: raw.map(x => ({ k:x.k, f:x.f / sum })),
+    });
+  }
+
+  return { id, dest, form, meta, segViews, all, n0, total, shift, leadCount, D,
+           passes, cells, string, byteTicks, verified: string === expect, expect };
+}
+
+function buildRails(ex){
+  const key = hexBytes(ex.keyHex);
+  return [
+    makeRail("addr-c", "address", "compressed",
+      [{ k:"version", bytes:[0x00] }, { k:"payload", bytes:hexBytes(ex.ripemd160Compressed) }],
+      ex.addressCompressed, "0x00 · hash160 · 20 B"),
+    makeRail("addr-u", "address", "uncompressed",
+      [{ k:"version", bytes:[0x00] }, { k:"payload", bytes:hexBytes(ex.ripemd160Uncompressed) }],
+      ex.addressUncompressed, "0x00 · hash160 · 20 B"),
+    makeRail("wif-c", "wif", "compressed",
+      [{ k:"version", bytes:[0x80] }, { k:"payload", bytes:key }, { k:"marker", bytes:[0x01] }],
+      ex.kwifCompressed, "0x80 · key · 32 B · 0x01"),
+    makeRail("wif-u", "wif", "uncompressed",
+      [{ k:"version", bytes:[0x80] }, { k:"payload", bytes:key }],
+      ex.wifUncompressed, "0x80 · key · 32 B"),
+  ];
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let exIndex = 0, showWif = false;
+let customModel = null;
+let MODEL = [], MAX = 33;
+let t = 0, playing = false, speed = 1, last = 0, raf = 0, generation = 0;
+let modelVerified = false;
+const activeExamples = () => (customModel ? [customModel] : EXAMPLES);
+const el = (tag, cls, txt) => { const d = document.createElement(tag); if (cls) d.className = cls; if (txt != null) d.textContent = txt; return d; };
+
+const railsHost = document.getElementById("rails");
+const stringsHost = document.getElementById("strings");
+let barRefs = [], cellRefs = [];
+let hovered = null;
+
+const colorOfForm = f => f === "compressed" ? "var(--a)" : "var(--b)";
+
+/* ============================================================
+   MOUNT
+   ============================================================ */
+function mount(){
+  stopPlayback();
+  const source = activeExamples();
+  const ex = source[customModel ? 0 : Math.min(exIndex, source.length - 1)];
+  MODEL = buildRails(ex);
+  modelVerified = MODEL.every(r => r.verified);
+  const visible = MODEL.filter(r => showWif || r.dest === "address");
+  MAX = Math.max(...visible.map(r => r.D));
+  const nMax = Math.max(...visible.map(r => r.leadCount + r.D));
+
+  railsHost.innerHTML = "";
+  stringsHost.innerHTML = "";
+  barRefs = []; cellRefs = [];
+
+  const groups = [
+    { key:"address", title:"ADDRESS", formula:"0x00 ‖ hash160(20) ‖ checksum(4)",
+      rails: MODEL.filter(r => r.dest === "address") },
+    { key:"wif", title:"WIF", formula:"0x80 ‖ key(32) ‖ [0x01] ‖ checksum(4)",
+      rails: MODEL.filter(r => r.dest === "wif") },
+  ];
+
+  groups.forEach(g => {
+    const railGroup = el("div", "group");
+    const strGroup = el("div", "group");
+    if (g.key === "wif" && !showWif){ railGroup.hidden = true; strGroup.hidden = true; }
+
+    const hdr = el("div", "grouphdr");
+    hdr.innerHTML = `<b>${g.title}</b><span class="bytes">${g.formula}</span><span class="spacer"></span><span class="bytes">${g.rails[0].all.length} B</span>`;
+    railGroup.append(hdr);
+
+    const shdr = el("div", "grouphdr");
+    shdr.innerHTML = `<b>${g.title}</b><span class="bytes">${g.rails[0].D} passes · ${g.rails[0].leadCount + g.rails[0].D} characters</span>`;
+    strGroup.append(shdr);
+
+    g.rails.forEach(r => {
+      const color = colorOfForm(r.form);
+
+      /* ---- bar ---- */
+      const wrap = el("div", "rail");
+      wrap.dataset.k = r.id; wrap.dataset.form = r.form; wrap.style.setProperty("--c", color);
+
+      const head = el("div", "rail-head");
+      head.append(el("span", "tag", r.form === "compressed" ? "COMPRESSED" : "UNCOMPRESSED"));
+      head.append(el("div", "meta", ""));
+      head.querySelector(".meta").innerHTML = `<b>${r.meta}</b>`;
+      const chip = el("div", "chip", "");
+      const count = el("div", "count", "");
+      head.append(chip, count);
+
+      const bar = el("div", "bar");
+      const inner = el("div", "bar-inner");
+      r.segViews.forEach(sv => {
+        if (sv.L1 - sv.L0 <= 0.0001) return;
+        const b = el("div", "band");
+        b.dataset.k = sv.k;
+        b.style.left = (sv.L0 / r.D * 100) + "%";
+        b.style.width = ((sv.L1 - sv.L0) / r.D * 100) + "%";
+        inner.append(b);
+      });
+      r.byteTicks.forEach(pos => {
+        const tick = el("div", "tickbyte");
+        tick.style.left = (pos / r.D * 100) + "%";
+        inner.append(tick);
+      });
+      const cut = el("div", "cut");
+      bar.append(inner, cut);
+      wrap.append(head, bar);
+      railGroup.append(wrap);
+      barRefs.push({ rail: r, bar, inner, cut, chip, count, wrap });
+
+      /* ---- string ---- */
+      const row = el("div", "row");
+      row.style.setProperty("--c", color);
+      const lab = el("div", "rowlab");
+      lab.innerHTML = `${r.form === "compressed" ? "COMPRESSED" : "UNCOMPRESSED"}<span>${r.leadCount + r.D} chars</span>`;
+
+      const cells = el("div", "cells");
+      cells.style.setProperty("--n", nMax);
+      const refs = [];
+      for (let ci = 0; ci < nMax; ci++){
+        const d = el("div", "cell");
+        const cm = el("div", "cutmark");
+        const c = r.cells.find(x => x.index === ci);
+        if (!c){
+          d.classList.add("ghost");
+        } else if (c.kind === "lead"){
+          d.classList.add("lead");
+          d.style.setProperty("--cls", classColor.digit);
+          d.append(document.createTextNode("1"));
+        } else {
+          d.style.setProperty("--cls", classColor[classOf(c.alphaIdx)]);
+          d._txt = document.createTextNode("");
+          d.append(d._txt, cm);
+          let acc = 0; const parts = []; let cutAt = null;
+          c.segs.forEach((s, si) => {
+            const a = acc, b = acc + s.f;
+            parts.push(`${SEG_COLOR[s.k]} ${(a*100).toFixed(3)}% ${(b*100).toFixed(3)}%`);
+            if (si > 0 && cutAt === null) cutAt = a;
+            acc = b;
+          });
+          d.style.setProperty("--grad", `linear-gradient(90deg, ${parts.join(", ")})`);
+          if (cutAt !== null) cm.style.left = (cutAt * 100).toFixed(3) + "%";
+          else cm.remove();
+        }
+        const idx = el("div", "idx", String(ci));
+        d.append(idx);
+        d.dataset.rail = r.id; d.dataset.cell = ci;
+        cells.append(d);
+        refs.push({ d, c });
+      }
+      row.append(lab, cells);
+      strGroup.append(row);
+      cellRefs.push({ rail: r, refs, row });
+    });
+
+    railsHost.append(railGroup);
+    stringsHost.append(strGroup);
+  });
+
+  document.getElementById("exName").textContent = customModel ? "custom" : `${exIndex + 1} / ${EXAMPLES.length}`;
+  document.getElementById("maxbeats").textContent = MAX;
+  document.getElementById("scrub").max = MAX;
+  if (t > MAX) t = MAX;
+  requestAnimationFrame(sizeCells);
+  render();
+}
+
+/* ============================================================
+   CELL SIZING
+   ============================================================ */
+function sizeCells(){
+  cellRefs.forEach(({ refs, row }) => {
+    const cells = refs[0]?.d.parentElement;
+    if (!cells) return;
+    const n = +cells.style.getPropertyValue("--n");
+    const w = cells.clientWidth;
+    if (!w || !n) return;
+    const cw = (w - (n - 1) * 2) / n;
+    cells.style.setProperty("--cellfs", Math.min(20, Math.max(9, cw * 0.66)).toFixed(2) + "px");
+    cells.style.setProperty("--cellh", Math.min(44, Math.max(22, cw * 2.1)).toFixed(1) + "px");
+  });
+}
+window.addEventListener("resize", () => requestAnimationFrame(sizeCells));
+
+/* ============================================================
+   DIAL
+   ============================================================ */
+const SVGNS = "http://www.w3.org/2000/svg";
+const svg = n => document.createElementNS(SVGNS, n);
+const dial = document.getElementById("dial");
+const CX = 186, CY = 186;
+const R_LAB = 115, R_TICK0 = 125, R_TICK1 = 135, R_BAND0 = 138, R_BAND1 = 151;
+const STEP = 360 / 58;
+const pol = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; };
+
+function arcPath(a0, a1, r0, r1){
+  const [x0,y0] = pol(r1,a0), [x1,y1] = pol(r1,a1), [x2,y2] = pol(r0,a1), [x3,y3] = pol(r0,a0);
+  const large = Math.abs(a1 - a0) > 180 ? 1 : 0;
+  return `M${x0} ${y0} A${r1} ${r1} 0 ${large} 1 ${x1} ${y1} L${x2} ${y2} A${r0} ${r0} 0 ${large} 0 ${x3} ${y3} Z`;
+}
+
+[["digit",0,8],["upper",9,32],["lower",33,57]].forEach(([k,a,b]) => {
+  const p = svg("path");
+  p.setAttribute("d", arcPath(a*STEP - STEP/2, b*STEP + STEP/2, R_BAND0, R_BAND1));
+  p.setAttribute("fill", classColor[k]); p.setAttribute("opacity","0.78");
+  dial.append(p);
+});
+for (let i = 0; i < 58; i++){
+  const a = i * STEP;
+  const [x0,y0] = pol(R_TICK0,a), [x1,y1] = pol(R_TICK1,a);
+  const tl = svg("line");
+  tl.setAttribute("x1",x0); tl.setAttribute("y1",y0); tl.setAttribute("x2",x1); tl.setAttribute("y2",y1);
+  tl.setAttribute("stroke", classColor[classOf(i)]); tl.setAttribute("stroke-width","1.5"); tl.setAttribute("opacity","0.9");
+  dial.append(tl);
+  const [lx,ly] = pol(R_LAB,a);
+  const lb = svg("text");
+  lb.setAttribute("x",lx); lb.setAttribute("y",ly);
+  lb.setAttribute("text-anchor","middle"); lb.setAttribute("dominant-baseline","central");
+  lb.setAttribute("class","minilab");
+  lb.setAttribute("transform",`rotate(${(a > 90 && a < 270) ? a + 180 : a} ${lx} ${ly})`);
+  lb.textContent = ALPHA[i];
+  dial.append(lb);
+}
+
+const hub = svg("circle");
+hub.setAttribute("cx",CX); hub.setAttribute("cy",CY); hub.setAttribute("r",42);
+hub.setAttribute("fill","#0d131a"); hub.setAttribute("stroke","#1e2a36");
+dial.append(hub);
+const hubTop = svg("text");
+hubTop.setAttribute("x",CX); hubTop.setAttribute("y",CY-16);
+hubTop.setAttribute("text-anchor","middle"); hubTop.setAttribute("class","hubtxt"); hubTop.textContent = "BEAT";
+dial.append(hubTop);
+const hubNum = svg("text");
+hubNum.setAttribute("x",CX); hubNum.setAttribute("y",CY+10);
+hubNum.setAttribute("text-anchor","middle"); hubNum.setAttribute("class","hubbig"); hubNum.textContent = "0";
+dial.append(hubNum);
+const hubBot = svg("text");
+hubBot.setAttribute("x",CX); hubBot.setAttribute("y",CY+28);
+hubBot.setAttribute("text-anchor","middle"); hubBot.setAttribute("class","hubtxt"); hubBot.textContent = "/ 33";
+dial.append(hubBot);
+
+const HAND_SPEC = [
+  { id:"addr-c", len:104, color:"var(--a)", dash:null },
+  { id:"addr-u", len:92,  color:"var(--b)", dash:null },
+  { id:"wif-c",  len:76,  color:"var(--a)", dash:"5 3" },
+  { id:"wif-u",  len:64,  color:"var(--b)", dash:"5 3" },
+];
+const hands = HAND_SPEC.map(spec => {
+  const g = svg("g");
+  const line = svg("line");
+  line.setAttribute("x1",CX); line.setAttribute("y1",CY-46);
+  line.setAttribute("x2",CX); line.setAttribute("y2",CY-spec.len);
+  line.setAttribute("stroke", spec.color); line.setAttribute("stroke-width","2.4");
+  line.setAttribute("stroke-linecap","round");
+  if (spec.dash) line.setAttribute("stroke-dasharray", spec.dash);
+  const knob = svg("circle");
+  knob.setAttribute("cx",CX); knob.setAttribute("cy",CY-spec.len); knob.setAttribute("r",5);
+  knob.setAttribute("fill","#0d131a"); knob.setAttribute("stroke",spec.color); knob.setAttribute("stroke-width","2");
+  if (spec.dash) knob.setAttribute("stroke-dasharray","3 2");
+  g.append(line, knob);
+  dial.append(g);
+  return { spec, g, deg:0 };
+});
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const scrub = document.getElementById("scrub");
+const passno = document.getElementById("passno");
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+
+function render(){
+  const frac = t - Math.min(MAX, Math.floor(t));
+  const cur = Math.min(MAX, Math.max(1, Math.ceil(t)));
+  passno.textContent = cur;
+
+  /* hands */
+  hands.forEach(h => {
+    const rail = MODEL.find(r => r.id === h.spec.id);
+    const vis = rail && (showWif || rail.dest === "address");
+    h.g.style.display = vis ? "" : "none";
+    if (!vis) return;
+
+    const passes = rail.passes;
+    const k = Math.min(passes.length, Math.floor(t));
+    const f = Math.min(1, Math.max(0, t - k));
+    const from = k >= 1 ? passes[k-1].rem : passes[0].rem;
+    const to = k < passes.length ? passes[k].rem : passes[passes.length-1].rem;
+    let d = to - from;
+    if (d > 29) d -= 58;
+    if (d < -29) d += 58;
+    const e = easeOut(Math.min(1, f / 0.55));
+    const rem = from + d * e;
+    h.deg = rem * STEP;
+    h.g.setAttribute("transform", `rotate(${h.deg} ${CX} ${CY})`);
+
+    const finished = t >= passes.length;
+    h.g.style.opacity = finished ? "0.28" : "0.95";
+  });
+
+  hubNum.textContent = String(cur);
+  hubBot.textContent = `/ ${MAX}`;
+
+  /* bars */
+  barRefs.forEach(b => {
+    const r = b.rail;
+    const vis = showWif || r.dest === "address";
+    b.wrap.style.display = vis ? "" : "none";
+    if (!vis) return;
+
+    const passes = r.passes;
+    // the bar consumes exactly one glyph slot per pass — no log arithmetic
+    const front = Math.max(0, Math.min(r.D, t));
+    const pct = Math.min(100, front / r.D * 100);
+    b.inner.style.clipPath = `inset(0 ${pct}% 0 0)`;
+    b.cut.style.left = (100 - pct) + "%";
+    b.bar.classList.toggle("done", pct >= 99.9);
+
+    const done = Math.min(passes.length, Math.floor(t));
+    const finished = done >= passes.length;
+    b.wrap.classList.toggle("done", finished);
+    b.count.innerHTML = finished
+      ? `<b>${passes.length}</b>/${passes.length} · done`
+      : `beat <b>${Math.min(passes.length, Math.ceil(t))}</b>/${passes.length} · <b>${passes.length - done}</b> left`;
+    const pi = Math.min(passes.length, Math.max(1, Math.ceil(t)));
+    b.chip.textContent = passes[pi-1].char;
+  });
+
+  /* cells */
+  cellRefs.forEach(entry => {
+    const r = entry.rail;
+    const vis = showWif || r.dest === "address";
+    entry.row.style.display = vis ? "" : "none";
+    if (!vis) return;
+    const done = Math.min(r.passes.length, Math.floor(t));
+    const penIdx = done < r.passes.length ? r.leadCount + r.D - done - 1 : -1;
+    entry.refs.forEach(({ d, c }) => {
+      if (!c){ d.classList.remove("filled", "pen"); if (d._txt) d._txt.nodeValue = ""; return; }
+      const on = c.kind === "lead" ? true : c.index >= r.leadCount + r.D - done;
+      d.classList.toggle("filled", on);
+      d.classList.toggle("pen", c.index === penIdx && t > 0.001 && t < MAX);
+      if (d._txt) d._txt.nodeValue = on ? c.char : "";
+    });
+  });
+
+  updateCards(cur);
+}
+
+/* ============================================================
+   INSPECTOR
+   ============================================================ */
+const cardA = document.getElementById("cardA");
+const cardB = document.getElementById("cardB");
+const trunc = h => h.length > 30 ? h.slice(0, 14) + "…" + h.slice(-10) : h;
+const segChip = k => `<span class="sw" style="background:${SEG_COLOR[k]}"></span>${SEG_LABEL[k]}`;
+
+function cellCard(r, c){
+  if (!c) return "";
+  const col = colorOfForm(r.form);
+  if (c.kind === "lead"){
+    return `<h3><span style="color:${col}">${r.dest.toUpperCase()} · ${r.form}</span><span>cell 0</span></h3>
+      <div class="kv">
+        <dt>char</dt><dd>1</dd>
+        <dt>source</dt><dd>version 0x00 (leading zero byte)</dd>
+        <dt>passes</dt><dd>none — emitted before the machine starts</dd>
+        <dt>width</dt><dd>0 glyphs on the bar</dd>
+      </div>
+      <div class="verdict">The version costs <b>one character</b> and <b>zero bits</b>. A WIF has no such free character — <b>0x80</b> is not zero.</div>`;
+  }
+  const segRows = c.segs.map(s => `<dt>${segChip(s.k)}</dt><dd>${(s.f*100).toFixed(1)}%</dd>`).join("");
+  const pass = r.passes[c.passNo - 1];
+  const split = c.segs.length > 1
+    ? `<div class="verdict">Straddles a byte boundary — ${c.segs.map(s => `<b>${(s.f*100).toFixed(1)}%</b> ${SEG_LABEL[s.k]}`).join(" · ")}. A block explorer rounds this to one whole glyph.</div>`
+    : "";
+  return `<h3><span style="color:${col}">${r.dest.toUpperCase()} · ${r.form}</span><span>cell ${c.index} · pass ${c.passNo}</span></h3>
+    <div class="kv">
+      <dt>char</dt><dd>${c.char} · alphabet[${c.alphaIdx}] · place 58<sup>${c.place}</sup></dd>
+      ${segRows}
+      <dt>dividend</dt><dd class="hex">0x${trunc(pass.before.toString(16))}</dd>
+      <dt>quotient</dt><dd class="hex">0x${trunc(pass.after.toString(16))}</dd>
+    </div>${split}`;
+}
+
+function updateCards(cur){
+  [cardA, cardB].forEach((host, hi) => {
+    const form = hi === 0 ? "compressed" : "uncompressed";
+
+    if (hovered){
+      const r = MODEL.find(x => x.id === hovered.rail);
+      if (r && r.form === form){
+        const c = r.cells.find(x => x.index === hovered.cell);
+        host.innerHTML = cellCard(r, c);
+        return;
+      }
+    }
+    const rails = MODEL.filter(r => (showWif || r.dest === "address") && r.form === form);
+    const r = rails.find(x => x.dest === "address") || rails[0];
+    if (!r){ host.innerHTML = ""; return; }
+
+    const k = Math.min(r.passes.length, Math.max(1, cur));
+    const p = r.passes[k-1];
+    const others = rails.filter(x => x !== r)
+      .map(x => `${x.dest}: ${x.verified ? "✓" : "⚠"}`).join(" · ");
+    host.innerHTML = `<h3><span style="color:${colorOfForm(form)}">${r.dest.toUpperCase()} · ${form}</span><span>beat ${k} / ${r.passes.length}</span></h3>
+      <div class="kv">
+        <dt>emits</dt><dd>${p.char} · remainder ${p.rem}</dd>
+        <dt>layout</dt><dd class="hex">${r.segViews.map(s => `${SEG_LABEL[s.k]} ${s.bytes.length}B`).join(" · ")}</dd>
+        <dt>string</dt><dd>${r.string}</dd>
+      </div>
+      <div class="verdict">${r.verified
+        ? `<i>✓ recomputed in-page</i> — checksum re-hashed and string re-encoded, matches the row.`
+        : `⚠ does not match the row's expected string`}${others ? ` &nbsp;·&nbsp; ${others}` : ""}</div>`;
+  });
+}
+
+stringsHost.addEventListener("mouseover", e => {
+  const cell = e.target.closest(".cell");
+  if (!cell || cell.classList.contains("ghost")) return;
+  hovered = { rail: cell.dataset.rail, cell: +cell.dataset.cell };
+  render();
+});
+stringsHost.addEventListener("mouseleave", () => { hovered = null; render(); });
+
+/* ============================================================
+   TRANSPORT
+   ============================================================ */
+const playBtn = document.getElementById("play");
+const spdBtn = document.getElementById("speed");
+playBtn.setAttribute("aria-pressed", "false");
+
+function setT(v){
+  t = Math.max(0, Math.min(MAX, v));
+  scrub.value = t;
+  render();
+}
+function stopPlayback(){
+  playing = false;
+  generation += 1;
+  if (raf){ cancelAnimationFrame(raf); raf = 0; }
+  playBtn.textContent = "▶ run";
+  playBtn.setAttribute("aria-pressed", "false");
+}
+function startPlayback(){
+  stopPlayback();
+  if (MAX <= 0) return;
+  if (t >= MAX) setT(0);
+  playing = true;
+  const gen = generation;
+  last = performance.now();
+  playBtn.textContent = "❚❚ pause";
+  playBtn.setAttribute("aria-pressed", "true");
+  const step = (now) => {
+    if (!playing || gen !== generation) return;
+    const dt = Math.max(0, now - last);
+    last = now;
+    t += (dt * speed) / 260;
+    if (t >= MAX){
+      t = MAX;
+      scrub.value = t;
+      render();
+      stopPlayback();
+      return;
+    }
+    scrub.value = t;
+    render();
+    raf = requestAnimationFrame(step);
+  };
+  raf = requestAnimationFrame(step);
+}
+function togglePlayback(){
+  if (playing) stopPlayback();
+  else startPlayback();
+}
+
+playBtn.onclick = togglePlayback;
+document.getElementById("prev").onclick = () => { stopPlayback(); setT(Math.floor(t - 0.001)); };
+document.getElementById("next").onclick = () => { stopPlayback(); setT(Math.ceil(t + 0.001)); };
+document.getElementById("reset").onclick = () => { stopPlayback(); setT(0); };
+scrub.oninput = () => { stopPlayback(); t = +scrub.value; render(); };
+spdBtn.onclick = () => { speed = speed === 1 ? 2 : speed === 2 ? 4 : speed === 4 ? 0.5 : 1; spdBtn.textContent = speed.toFixed(1) + "×"; };
+
+document.getElementById("exPrev").onclick = () => {
+  if (customModel){ customModel = null; exIndex = 0; }
+  else exIndex = (exIndex - 1 + EXAMPLES.length) % EXAMPLES.length;
+  stopPlayback(); t = 0; mount();
+};
+document.getElementById("exNext").onclick = () => {
+  if (customModel){ customModel = null; exIndex = 0; }
+  else exIndex = (exIndex + 1) % EXAMPLES.length;
+  stopPlayback(); t = 0; mount();
+};
+
+const wifToggle = document.getElementById("wifToggle");
+wifToggle.onchange = () => {
+  showWif = wifToggle.checked;
+  document.body.classList.toggle("wif", showWif);
+  document.getElementById("wifSwitch").classList.toggle("on", showWif);
+  stopPlayback(); t = 0; mount();
+};
+
+document.body.classList.toggle("wif", showWif);
+mount();
+
+/* ============================================================
+   INTEGRATION API — used by the sha256lab Curve tab (same origin).
+   The parent derives the private key with src/core/curve.mjs and mounts the
+   resulting model here; this page stays a pure renderer of the four rails.
+   ============================================================ */
+function normalizeModel(model){
+  if (!model || typeof model !== "object") throw new Error("curve model must be an object");
+  const required = ["keyHex","keyDec","pubCompressed","pubUncompressed","ripemd160Compressed","ripemd160Uncompressed","addressCompressed","addressUncompressed","kwifCompressed","wifUncompressed"];
+  for (const key of required) if (typeof model[key] !== "string" || !model[key]) throw new Error("curve model missing " + key);
+  return model;
+}
+
+window.curveLearner = {
+  ready: true,
+  setModel(model){ customModel = normalizeModel(model); t = 0; stopPlayback(); mount(); },
+  clearModel(){ customModel = null; exIndex = 0; t = 0; stopPlayback(); mount(); },
+  play: startPlayback,
+  pause: stopPlayback,
+  reset(){ stopPlayback(); setT(0); },
+  setSpeed(value){ const next = Number(value); if (Number.isFinite(next) && next > 0){ speed = next; spdBtn.textContent = speed.toFixed(1) + "×"; } },
+  setWif(value){
+    const next = !!value;
+    if (next === showWif) return;
+    showWif = next;
+    wifToggle.checked = next;
+    document.body.classList.toggle("wif", next);
+    document.getElementById("wifSwitch").classList.toggle("on", next);
+    t = 0; stopPlayback(); mount();
+  },
+  getState(){
+    return { ready: true, t, max: MAX, playing, speed, showWif, custom: !!customModel,
+             name: customModel ? "custom" : "example " + (exIndex + 1), modelVerified };
+  },
+};
+window.dispatchEvent(new Event("curve:ready"));
+
+function reportHeight(){
+  try { parent.postMessage({ type: "curve:height", height: Math.ceil(document.documentElement.scrollHeight) }, "*"); } catch (error) {}
+}
+if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => requestAnimationFrame(reportHeight)).observe(document.body);
+window.addEventListener("resize", () => requestAnimationFrame(reportHeight));
+window.addEventListener("load", reportHeight);
+setTimeout(reportHeight, 60);
+</script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrossRefSECP — Document Reader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <style>
+    :root {
+      --bg-canvas: #070a10;
+      --bg-panel: rgba(13, 17, 26, 0.94);
+      --bg-well: #0b101b;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.32);
+      --text-primary: #e8eef8;
+      --text-secondary: #a8b7cc;
+      --text-muted: #6c7c96;
+      --accent-cyan: #38bdf8;
+      --accent-amber: #f59e0b;
+      --accent-red: #f87171;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.06) 0%, transparent 55%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 10, 16, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 8px;
+      padding: 6px 11px;
+      text-decoration: none;
+      transition: background 140ms ease;
+    }
+
+    .back-btn:hover { background: rgba(56, 189, 248, 0.18); }
+
+    .doc-select {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-primary);
+      background: var(--bg-well);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      max-width: 420px;
+    }
+
+    .raw-link {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      padding: 5px 10px;
+    }
+
+    .raw-link:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .doc-shell {
+      max-width: 980px;
+      margin: 28px auto 72px;
+      padding: 0 24px;
+    }
+
+    article.markdown-body {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: clamp(22px, 4vw, 44px);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.38);
+      overflow-wrap: break-word;
+    }
+
+    .markdown-body h1 {
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.25;
+      margin: 0 0 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      letter-spacing: -0.02em;
+    }
+
+    .markdown-body h2 {
+      font-size: 20px;
+      margin: 34px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: #f1f5f9;
+    }
+
+    .markdown-body h3 {
+      font-size: 16.5px;
+      margin: 24px 0 10px;
+      color: var(--accent-cyan);
+    }
+
+    .markdown-body h4 {
+      font-size: 14.5px;
+      margin: 18px 0 8px;
+      color: var(--text-primary);
+    }
+
+    .markdown-body p {
+      margin: 0 0 15px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .markdown-body strong { color: var(--text-primary); }
+
+    .markdown-body a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+
+    .markdown-body a:hover { text-decoration: underline; }
+
+    .markdown-body ul, .markdown-body ol {
+      margin: 0 0 16px;
+      padding-left: 24px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .markdown-body li { margin-bottom: 6px; }
+
+    .markdown-body hr {
+      border: 0;
+      border-top: 1px solid var(--border-subtle);
+      margin: 28px 0;
+    }
+
+    .markdown-body code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: #e2e8f0;
+    }
+
+    .markdown-body pre {
+      background: #060911;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      margin: 0 0 18px;
+      line-height: 1.5;
+    }
+
+    .markdown-body pre code {
+      background: none;
+      border: 0;
+      padding: 0;
+      font-size: 12.5px;
+    }
+
+    .markdown-body blockquote {
+      margin: 16px 0;
+      padding: 12px 16px;
+      background: var(--bg-well);
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+    }
+
+    .markdown-body blockquote.alert-caution {
+      border-left-color: var(--accent-red);
+      background: rgba(248, 113, 113, 0.07);
+    }
+
+    .markdown-body blockquote.alert-note {
+      border-left-color: var(--accent-cyan);
+    }
+
+    .markdown-body blockquote p:last-child { margin-bottom: 0; }
+
+    .markdown-body img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 22px auto;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: #0a0f18;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 20px;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .markdown-body th, .markdown-body td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    .markdown-body th {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      background: rgba(15, 23, 42, 0.6);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 6px 0;
+    }
+
+    .status-msg {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 20px 0;
+    }
+
+    .status-err {
+      color: var(--accent-red);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-left">
+        <a class="back-btn" href="index.html">&larr; Showcase</a>
+        <select id="doc-select" class="doc-select" aria-label="Select document">
+          <option value="report/secp256k1_structural_dependency.md">Report: secp256k1 Structural Dependency (217 refs)</option>
+          <option value="specs/k_to_base58check_spec.md">Spec: K → SHA-256 → RIPEMD-160 → Base58Check</option>
+          <option value="specs/wif_base58check_spec.md">Spec: WIF &amp; Bitcoin Core 4-Gate Decoder</option>
+          <option value="specs/sha256_pubkey_diffusion_analysis.md">Spec: SHA-256 Round 0–15 Diffusion (G)</option>
+          <option value="specs/secp256k1_parameter_notes.md">Spec: secp256k1 Parameters (G/2, Solinas, GLV)</option>
+          <option value="specs/positional_determinism_256bit.md">Spec: 256-Bit Positional Determinism</option>
+          <option value="docs/creative_tooling_overview.md">Docs: Creative Tooling &amp; DSP Lineage</option>
+          <option value="audit/POST_AUDIT_REPORT.md">Audit: Statistical Self-Audit &amp; 57-Draft Triage</option>
+          <option value="README.md">README.md (Guided Tour)</option>
+          <option value="NOTICE.md">NOTICE.md (Private Review Terms)</option>
+        </select>
+      </div>
+      <a id="raw-link" class="raw-link" href="README.md" target="_blank" rel="noreferrer">Open Raw .md</a>
+    </div>
+  </header>
+
+  <main class="doc-shell">
+    <article id="doc-content" class="markdown-body">
+      <p class="status-msg">Loading document&hellip;</p>
+    </article>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function () {
+      const ALLOWED_DOCS = new Set([
+        'report/secp256k1_structural_dependency.md',
+        'specs/k_to_base58check_spec.md',
+        'specs/wif_base58check_spec.md',
+        'specs/sha256_pubkey_diffusion_analysis.md',
+        'specs/secp256k1_parameter_notes.md',
+        'specs/positional_determinism_256bit.md',
+        'docs/creative_tooling_overview.md',
+        'audit/POST_AUDIT_REPORT.md',
+        'README.md',
+        'NOTICE.md',
+      ]);
+
+      const params = new URLSearchParams(window.location.search);
+      const requested = params.get('doc') || 'report/secp256k1_structural_dependency.md';
+      const docPath = ALLOWED_DOCS.has(requested) ? requested : 'report/secp256k1_structural_dependency.md';
+
+      const selectEl = document.getElementById('doc-select');
+      const rawLinkEl = document.getElementById('raw-link');
+      const contentEl = document.getElementById('doc-content');
+
+      selectEl.value = docPath;
+      rawLinkEl.href = docPath;
+      document.title = docPath.split('/').pop() + ' — CrossRefSECP';
+
+      selectEl.addEventListener('change', function () {
+        window.location.search = '?doc=' + encodeURIComponent(selectEl.value);
+      });
+
+      function resolveRelative(baseFile, relPath) {
+        if (!relPath || /^(https?:|mailto:|#|data:)/i.test(relPath)) return relPath;
+        const baseDir = baseFile.includes('/') ? baseFile.slice(0, baseFile.lastIndexOf('/') + 1) : '';
+        const stack = (baseDir + relPath).split('/');
+        const out = [];
+        for (const part of stack) {
+          if (!part || part === '.') continue;
+          if (part === '..') out.pop();
+          else out.push(part);
+        }
+        return out.join('/');
+      }
+
+      function escapeHtml(s) {
+        return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function protectMath(md) {
+        // Protect display $$...$$ and inline $...$ from marked underscore/backslash mangling
+        const store = [];
+        const token = (i) => `@@MATHBLOCK_${i}@@`;
+        // First preserve fenced code blocks so $ inside code is untouched
+        const codeStore = [];
+        let out = md.replace(/```[\s\S]*?```/g, (m) => {
+          codeStore.push(m);
+          return `@@CODEBLOCK_${codeStore.length - 1}@@`;
+        });
+        out = out.replace(/`[^`\n]+`/g, (m) => {
+          codeStore.push(m);
+          return `@@CODEBLOCK_${codeStore.length - 1}@@`;
+        });
+        // Display math $$...$$
+        out = out.replace(/\$\$([\s\S]+?)\$\$/g, (m) => {
+          store.push(m);
+          return token(store.length - 1);
+        });
+        // Inline math $...$ (ignoring escaped \$)
+        out = out.replace(/(?<!\\)\$(?!\s)([^\$\n]+?)(?<!\s)(?<!\\)\$/g, (m) => {
+          store.push(m);
+          return token(store.length - 1);
+        });
+        // Restore code blocks before marked runs
+        out = out.replace(/@@CODEBLOCK_(\d+)@@/g, (_, idx) => codeStore[Number(idx)]);
+        return { text: out, store };
+      }
+
+      function restoreMath(html, store) {
+        return html.replace(/@@MATHBLOCK_(\d+)@@/g, (_, idx) => store[Number(idx)]);
+      }
+
+      fetch(docPath)
+        .then((res) => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.text();
+        })
+        .then((rawMd) => {
+          if (typeof marked !== 'undefined') {
+            marked.setOptions({ gfm: true, breaks: false });
+            const { text, store } = protectMath(rawMd);
+            let html = marked.parse(text);
+            html = restoreMath(html, store);
+            contentEl.innerHTML = html;
+
+            // Wrap tables for horizontal scroll
+            contentEl.querySelectorAll('table').forEach((tbl) => {
+              const wrap = document.createElement('div');
+              wrap.className = 'table-wrap';
+              tbl.parentNode.insertBefore(wrap, tbl);
+              wrap.appendChild(tbl);
+            });
+
+            // Style GitHub-style alert blockquotes
+            contentEl.querySelectorAll('blockquote').forEach((bq) => {
+              const txt = bq.innerHTML;
+              if (txt.includes('[!CAUTION]')) {
+                bq.classList.add('alert-caution');
+                bq.innerHTML = txt.replace(/\[!CAUTION\]\s*(<br\s*\/?>)?/i, '<strong>Caution:</strong> ');
+              } else if (txt.includes('[!NOTE]')) {
+                bq.classList.add('alert-note');
+                bq.innerHTML = txt.replace(/\[!NOTE\]\s*(<br\s*\/?>)?/i, '<strong>Note:</strong> ');
+              }
+            });
+
+            // Rewrite relative image paths and internal markdown links
+            contentEl.querySelectorAll('img').forEach((img) => {
+              const src = img.getAttribute('src');
+              if (src) img.setAttribute('src', resolveRelative(docPath, src));
+            });
+
+            contentEl.querySelectorAll('a').forEach((a) => {
+              const href = a.getAttribute('href');
+              if (!href || /^(https?:|mailto:|#)/i.test(href)) {
+                if (/^https?:/i.test(href || '')) {
+                  a.setAttribute('target', '_blank');
+                  a.setAttribute('rel', 'noreferrer');
+                }
+                return;
+              }
+              const resolved = resolveRelative(docPath, href);
+              if (ALLOWED_DOCS.has(resolved)) {
+                a.setAttribute('href', 'viewer.html?doc=' + encodeURIComponent(resolved));
+              } else {
+                a.setAttribute('href', resolved);
+              }
+            });
+
+            // Render KaTeX math if loaded
+            if (typeof renderMathInElement === 'function') {
+              renderMathInElement(contentEl, {
+                delimiters: [
+                  { left: '$$', right: '$$', display: true },
+                  { left: '$', right: '$', display: false },
+                ],
+                throwOnError: false,
+              });
+            }
+          } else {
+            // Graceful offline fallback
+            contentEl.innerHTML =
+              '<p class="status-msg">Offline mode: displaying raw Markdown source (connect to render full typography &amp; LaTeX, or open on GitHub).</p>' +
+              '<pre><code>' + escapeHtml(rawMd) + '</code></pre>';
+          }
+        })
+        .catch((err) => {
+          contentEl.innerHTML =
+            '<p class="status-msg status-err">Could not load <code>' + escapeHtml(docPath) +
+            '</code> (' + escapeHtml(String(err)) + '). Make sure you launched the repo via <code>python -m http.server 8008</code> rather than opening <code>file://</code> directly.</p>';
+        });
+    })();
+  </script>
+</body>
+</html>

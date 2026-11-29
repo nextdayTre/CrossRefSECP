@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "schemaVersion": 1,
+  "tool": "analyze_pubkey",
+  "data": {
+    "input": {
+      "hex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+      "byteLength": 65,
+      "kind": "uncompressed"
+    },
+    "serialization": {
+      "prefixHex": "04",
+      "prefixMeaning": "uncompressed point",
+      "xHex": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "yHex": "483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+      "compressedParity": null
+    },
+    "padding": {
+      "bitLength": 520,
+      "paddedByteLength": 128,
+      "zeroPadBytes": 54,
+      "pad80Index": 65,
+      "lengthHex": "0000000000000208",
+      "blockCount": 2
+    },
+    "sha256": "50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0",
+    "hash160": "91b24bf9f5288532960ac687abb035127b1d28a5",
+    "checksum": {
+      "preimageHex": "0091b24bf9f5288532960ac687abb035127b1d28a5",
+      "sha256dHex": "0074ffe0526d823be09b39865422a1d6135afc85afb0a6863c58e9fe89989170",
+      "checksumHex": "0074ffe0"
+    },
+    "address": {
+      "versionByte": 0,
+      "base58check": "1EHNa6Q4Jz2uvNExL497mE43ikXhwF6kZm",
+      "payloadHex": "91b24bf9f5288532960ac687abb035127b1d28a5"
+    },
+    "chaining": {
+      "statesHex": [
+        "a8b25969b3c0ff76171ea833a5067e3d8f78f870a89adb009c1b72dcc5b8add8",
+        "50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0"
+      ],
+      "digestHex": "50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0"
+    },
+    "handoff": {
+      "tool": "b58learny",
+      "status": "planned",
+      "note": "B58Learny shows the same point as a 25-byte Base58Check address with a modulo-58 peel-off table. It currently accepts a private key only, so v1 hands the sha256, hash160 and address downstream as data, not as a URL."
+    }
+  },
+  "deeplink": "http://localhost:3000/?tab=compare&c=0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798&u=0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8&k=0000000000000000000000000000000000000000000000000000000000000001&clock=0",
+  "warnings": []
+}

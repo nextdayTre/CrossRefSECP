@@ -122,6 +122,25 @@ html, body {
   font-weight: 500;
 }
 
+.hud-back-link {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent-cyan);
+  text-decoration: none;
+  background: rgba(56, 189, 248, 0.10);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 6px;
+  padding: 2px 7px;
+  transition: background-color 150ms ease;
+}
+
+.hud-back-link:hover {
+  background: rgba(56, 189, 248, 0.22);
+}
+
 .hud-controls {
   display: flex;
   align-items: center;
@@ -746,6 +765,38 @@ html, body {
   font-size: 10px;
   color: var(--text-muted);
   white-space: nowrap;
+}
+
+.reg-lineage-note {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.reg-lineage-tag {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-cyan);
+  background: rgba(56, 189, 248, 0.10);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.reg-lineage-note code {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-primary);
 }
 
 /* ==========================================================================

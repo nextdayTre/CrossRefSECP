@@ -588,17 +588,36 @@
   }
 
   /**
-   * Hash a transaction payload through each chain's native hash "FX chain":
+   * Hash a transaction payload through each chain's signing digest model:
    *  - EVM / TRON chains -> Keccak-256
-   *  - Bitcoin / Zcash / Cosmos / XRP -> Double SHA-256
+   *  - Cosmos Hub -> single SHA-256
+   *  - Bitcoin -> Double SHA-256 (SHA-256²)
+   *  - Zcash (legacy transparent) / XRP (simplified sim; native XRPL uses SHA-512Half)
    */
   function hashTxForChain(chainId, payloadText) {
     const raw = utf8Bytes(payloadText);
     const isKeccak = chainId === 'eth' || chainId === 'bnb' || chainId === 'hype' || chainId === 'trx';
-    const digest = isKeccak ? keccak256(raw) : sha256(sha256(raw));
+    let digest;
+    let hashName;
+    if (isKeccak) {
+      digest = keccak256(raw);
+      hashName = 'Keccak-256';
+    } else if (chainId === 'atom') {
+      digest = sha256(raw);
+      hashName = 'SHA-256';
+    } else if (chainId === 'xrp') {
+      digest = sha256(raw);
+      hashName = 'SHA-256 (sim; native SHA-512Half)';
+    } else if (chainId === 'zec') {
+      digest = sha256(sha256(raw));
+      hashName = 'SHA-256² (legacy t-addr)';
+    } else {
+      digest = sha256(sha256(raw));
+      hashName = 'SHA-256²';
+    }
     const z = mod(bytesToBigInt(digest), N);
     return {
-      hashName: isKeccak ? 'Keccak-256' : 'SHA-256²',
+      hashName,
       digestBytes: digest,
       z,
       zHex: '0x' + bytesToHex(digest),

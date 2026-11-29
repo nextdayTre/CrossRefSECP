@@ -1,0 +1,217 @@
+{
+  "blocks": [
+    {
+      "row_range": "0-4999",
+      "n": 5000,
+      "n25_pct": 6.36,
+      "n63_pct": 6.66,
+      "quads": 1,
+      "first_name": "puzzle #1 (1b solved)"
+    },
+    {
+      "row_range": "5000-9999",
+      "n": 5000,
+      "n25_pct": 6.3,
+      "n63_pct": 6.02,
+      "quads": 0,
+      "first_name": "pasted 4816 (prefixed literal)"
+    },
+    {
+      "row_range": "10000-14999",
+      "n": 5000,
+      "n25_pct": 5.88,
+      "n63_pct": 6.12,
+      "quads": 3,
+      "first_name": "pasted 9816 (prefixed literal)"
+    },
+    {
+      "row_range": "15000-19999",
+      "n": 5000,
+      "n25_pct": 5.92,
+      "n63_pct": 5.98,
+      "quads": 2,
+      "first_name": "pasted 14816 (prefixed literal)"
+    },
+    {
+      "row_range": "20000-24999",
+      "n": 5000,
+      "n25_pct": 53.78,
+      "n63_pct": 6.1,
+      "quads": 4,
+      "first_name": "pasted 19816 (prefixed literal)"
+    },
+    {
+      "row_range": "25000-29999",
+      "n": 5000,
+      "n25_pct": 41.54,
+      "n63_pct": 5.98,
+      "quads": 2,
+      "first_name": "pasted 24831 (prefixed literal)"
+    },
+    {
+      "row_range": "30000-34999",
+      "n": 5000,
+      "n25_pct": 18.28,
+      "n63_pct": 11.52,
+      "quads": 2,
+      "first_name": "pasted 29831 (prefixed literal)"
+    },
+    {
+      "row_range": "35000-39999",
+      "n": 5000,
+      "n25_pct": 13.64,
+      "n63_pct": 14.3,
+      "quads": 3,
+      "first_name": "pasted 34821 (prefixed literal)"
+    },
+    {
+      "row_range": "40000-44999",
+      "n": 5000,
+      "n25_pct": 38.98,
+      "n63_pct": 40.14,
+      "quads": 7,
+      "first_name": "pasted 39821 (prefixed literal)"
+    },
+    {
+      "row_range": "45000-49999",
+      "n": 5000,
+      "n25_pct": 35.12,
+      "n63_pct": 37.18,
+      "quads": 7,
+      "first_name": "pasted 44821 (prefixed literal)"
+    },
+    {
+      "row_range": "50000-54999",
+      "n": 4249,
+      "n25_pct": 34.13,
+      "n63_pct": 38.93,
+      "quads": 11,
+      "first_name": "pasted 49821 (prefixed literal)"
+    }
+  ],
+  "dates": [
+    {
+      "date": "2026-09-25",
+      "n": 20132,
+      "n25_pct": 6.12,
+      "n63_pct": 6.21,
+      "quads": 7
+    },
+    {
+      "date": "2026-10-01",
+      "n": 2732,
+      "n25_pct": 39.79,
+      "n63_pct": 5.89,
+      "quads": 1
+    },
+    {
+      "date": "2026-10-16",
+      "n": 2076,
+      "n25_pct": 40.32,
+      "n63_pct": 39.6,
+      "quads": 5
+    },
+    {
+      "date": "2026-10-21",
+      "n": 1802,
+      "n25_pct": 26.91,
+      "n63_pct": 29.02,
+      "quads": 3
+    },
+    {
+      "date": "2026-09-30",
+      "n": 1779,
+      "n25_pct": 96.85,
+      "n63_pct": 6.3,
+      "quads": 2
+    },
+    {
+      "date": "2026-10-02",
+      "n": 1579,
+      "n25_pct": 49.78,
+      "n63_pct": 5.7,
+      "quads": 0
+    },
+    {
+      "date": "2026-10-17",
+      "n": 1565,
+      "n25_pct": 45.43,
+      "n63_pct": 47.28,
+      "quads": 1
+    },
+    {
+      "date": "2026-10-13",
+      "n": 1449,
+      "n25_pct": 6.42,
+      "n63_pct": 10.63,
+      "quads": 1
+    },
+    {
+      "date": "2026-10-05",
+      "n": 1332,
+      "n25_pct": 24.32,
+      "n63_pct": 5.78,
+      "quads": 0
+    },
+    {
+      "date": "2026-10-03",
+      "n": 1313,
+      "n25_pct": 35.03,
+      "n63_pct": 14.7,
+      "quads": 2
+    },
+    {
+      "date": "2026-10-10",
+      "n": 1253,
+      "n25_pct": 5.19,
+      "n63_pct": 7.18,
+      "quads": 0
+    },
+    {
+      "date": "2026-10-25",
+      "n": 1120,
+      "n25_pct": 38.39,
+      "n63_pct": 39.38,
+      "quads": 1
+    },
+    {
+      "date": "2026-09-27",
+      "n": 1092,
+      "n25_pct": 6.96,
+      "n63_pct": 6.04,
+      "quads": 0
+    },
+    {
+      "date": "2026-10-29",
+      "n": 1016,
+      "n25_pct": 29.63,
+      "n63_pct": 42.32,
+      "quads": 3
+    },
+    {
+      "date": "2026-09-26",
+      "n": 952,
+      "n25_pct": 7.46,
+      "n63_pct": 6.09,
+      "quads": 0
+    }
+  ],
+  "structured_controls": {
+    "sequential_1_to_5000": {
+      "n": 5000,
+      "n25_count": 291,
+      "n25_pct": 5.82,
+      "n63_count": 345,
+      "n63_pct": 6.9,
+      "quads": 0
+    },
+    "low_hamming_weight_8bits_5000": {
+      "n": 5000,
+      "n25_count": 298,
+      "n25_pct": 5.96,
+      "n63_count": 308,
+      "n63_pct": 6.16,
+      "quads": 0
+    }
+  }
+}

@@ -1,4 +1,9 @@
-<title>153 Shared Bits</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>153 Shared Bits — SEC 2 Koblitz Halved Generators</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -26,18 +31,24 @@
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
     font-size:18px;line-height:1.66;-webkit-font-smoothing:antialiased}
-  .page{max-width:44rem;margin:0 auto;padding:52px 24px 96px}
+  .page{max-width:44rem;margin:0 auto;padding:36px 24px 96px}
+  .topnav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-family:var(--mono);
+    font-size:12px;margin:0 0 28px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+  .topnav a{color:var(--accent);text-decoration:none}
+  .topnav a:hover{text-decoration:underline}
+  .topnav .sep{color:var(--ink-dim)}
   .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;
     text-transform:uppercase;color:var(--accent);margin:0 0 14px}
   h1{font-size:clamp(30px,5vw,42px);font-weight:600;line-height:1.15;
     letter-spacing:-.015em;margin:0 0 16px;text-wrap:balance}
   .standfirst{font-size:20px;line-height:1.55;color:var(--ink-mid);margin:0 0 10px}
   .byline{font-family:var(--mono);font-size:12px;color:var(--ink-dim);margin:0;
-    padding-bottom:30px;border-bottom:1px solid var(--rule)}
+    padding-bottom:24px;border-bottom:1px solid var(--rule)}
   h2{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.18em;
     text-transform:uppercase;color:var(--accent);margin:46px 0 14px}
   p{margin:0 0 17px}
   strong{font-weight:600}
+  a{color:var(--accent)}
   code{font-family:var(--mono);font-size:.83em;background:var(--card);
     border:1px solid var(--rule-lt);border-radius:3px;padding:1px 5px}
   pre{font-family:var(--mono);font-size:13px;line-height:1.65;background:var(--card);
@@ -54,7 +65,7 @@
   tr:last-child td{border-bottom:0}
   .hit{color:var(--hit);font-weight:600}
   .callout{background:var(--card);border-left:3px solid var(--accent);
-    border-radius:0 4px 4px 0;padding:16px 20px;margin:0 0 17px}
+    border-radius:0 4px 4px 0;padding:16px 20px;margin:20px 0 17px}
   .callout p:last-child{margin-bottom:0}
   ul{margin:0 0 17px;padding-left:22px}
   li{margin-bottom:10px}
@@ -62,8 +73,17 @@
   .foot{margin-top:46px;padding-top:22px;border-top:1px solid var(--rule);
     font-size:15px;color:var(--ink-mid)}
 </style>
-
+</head>
+<body>
 <div class="page">
+
+  <nav class="topnav" aria-label="Showcase navigation">
+    <a href="../../index.html">&larr; CrossRefSECP Showcase</a>
+    <span class="sep">&middot;</span>
+    <a href="heads.html">Companion: What the Heads Are Made Of &rarr;</a>
+    <span class="sep">&middot;</span>
+    <a href="../../viewer.html?doc=specs/secp256k1_parameter_notes.md">Parameter Spec &amp; Verification Script</a>
+  </nav>
 
   <p class="kicker">Working note · verified, with controls</p>
   <h1>153 Shared Bits</h1>
@@ -74,7 +94,18 @@
     coprime, which closes the obvious route by which arithmetic in one could carry bits into
     another.
   </p>
-  <p class="byline">22 August 2026 · reruns from published SEC 2 parameters in about a second</p>
+  <p class="byline">22 August 2026 (prior-art attribution updated Nov 2026) · verified from published SEC 2 parameters</p>
+
+  <div class="callout">
+    <p>
+      <strong>Prior-Art Attribution:</strong> The low-bit-length structure of <code>(G/2).x</code> on
+      <code>secp256k1</code> (90 leading zero bits) and its overlap across the SEC 2 Koblitz family
+      were first publicly discovered and discussed by Bitcoin and cryptography researchers in
+      <strong>2013&ndash;2014</strong> (notably Greg Maxwell, Pieter Wuille, and community contributors
+      examining Certicom&rsquo;s SEC 2 constants). This working note documents an independent
+      re-verification, head/core/tail alignment, and <code>secp*r1</code> control comparison.
+    </p>
+  </div>
 
   <h2>The finding</h2>
 
@@ -375,34 +406,31 @@ places where they disagree           4
       rather than predicted, so it is a lead to check, not evidence.</li>
   </ul>
 
-  <h2>Reproduce it</h2>
-
-  <pre><code>python ghalf.py     the halving, re-verified across the family from scratch
-python anomaly.py   the finding, the r-curve control, the chance floor
-python inherit.py   the power-of-two stretch, coprimality, and the nulls
-python origin.py    the heads, the counter test, and the sign of y
-python wrapping.py  rotated and field-native frames, each against its own null
-python parent.py    the overlay, and exactly where the four disagree
-python valve.py     whether the tail is forced, and the single-number test
-python tail.py      2,176 rules for the tail, with the chance rate stated
-python heads.py     the core and heads measured against random controls</code></pre>
+  <h2>Reproduce the core identities</h2>
 
   <p>
-    Plain Python, standard library plus NumPy. Parameters are verified before use — on curve,
-    correct order, and <code>2·(G/2) = G</code> — so a mis-transcribed constant fails loudly rather
-    than quietly.
+    A self-contained, zero-dependency Python verification script checking the rational doubling map
+    <code>2&middot;H = G</code>, the 90 leading zero bits of <code>secp256k1</code>&rsquo;s
+    <code>H_x</code>, and the curve parameters is included in
+    <a href="../../viewer.html?doc=specs/secp256k1_parameter_notes.md"><code>specs/secp256k1_parameter_notes.md</code> (&sect;4)</a>.
+    The earlier exploratory sweep scripts (testing the <code>r</code>-curve control, counter widths,
+    rotations, and texture metrics summarized above) are retained outside this lightweight showcase
+    silo and can be shared on request.
   </p>
 
   <div class="foot">
     <p>
-      The <code>G/2</code> observation and the head/core/tail decomposition are Trevor's, from an
-      earlier investigation; reading the relationship as a stretch — one string relocated rather
-      than four numbers overlapping — is his framing too, and it is the clearer one. The
-      <code>r</code>-curve control, the chance floor, the positional overlay, the coprimality
-      check and the exclusions above were added here. Published because the controls are what turn
-      a pattern into a finding, and because the remaining question is four bits wide — small enough
-      that somebody should finish it.
+      <strong>Provenance &amp; Credit:</strong> The halved-generator structure of
+      <code>secp256k1</code> (<code>(G/2).x</code>) and its overlap across SEC 2 Koblitz curves were
+      first publicly noted by Bitcoin and cryptography researchers in 2013&ndash;2014 (Greg Maxwell,
+      Pieter Wuille, and community contributors). Trevor independently noticed the pattern during
+      visual register exploration and framed the head/core/tail alignment across all four Koblitz
+      curves; the <code>r</code>-curve control, chance floor, positional overlay, coprimality check,
+      and exclusions above were added to keep the observation rigorously scoped to provenance rather
+      than security.
     </p>
   </div>
 
 </div>
+</body>
+</html>

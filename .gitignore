@@ -13,3 +13,6 @@ __pycache__/
 .venv/
 node_modules/
 *.log
+
+# Local pre-cleanup raw backups (kept out of the private showcase silo)
+archive/

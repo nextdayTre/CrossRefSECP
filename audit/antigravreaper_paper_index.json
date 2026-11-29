@@ -1,0 +1,1610 @@
+[
+  {
+    "file": "affine_lsb_ground_collapse_and_puzzle_71_harmonic_resonance.md",
+    "bytes": 13326,
+    "lines": 224,
+    "title": "Affine LSB Ground Collapse, The Shared MSB-1 Octave Clamping, and The Puzzle 71 Harmonic Nodes (Bits 440\u2013447)",
+    "headings": [
+      "## Executive Summary",
+      "## 1. Affine LSB Ground Collapse",
+      "### 1.1 Rotation from Equator to LSB",
+      "### 1.2 Algebraic Consequences of LSB Grounding",
+      "## 2. Shared MSB-1 Octave Clamping",
+      "## 3. The `0x71` Resonant Pair",
+      "### 3.1 Synchronous Clamping at Byte 13",
+      "### 3.2 Repetition in $Y$ at Byte 23 (Bits 440..447)",
+      "### 3.3 Convergence with Coarse Plate B (Puzzle #71)",
+      "### 3.4 Harmonic Distance",
+      "## 4. Base58 Address & Hash160 Properties",
+      "### 4.1 The `7d71` Plate A / Plate B Chain"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 9,
+      "theorem_law_claims": 3,
+      "dsp_audio_reaper": 1,
+      "sha_ripemd_base58": 5,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "affine_sandwich_and_structural_cutoffs.md",
+    "bytes": 21069,
+    "lines": 288,
+    "title": "The Affine Sandwich, Weierstrass Recurrence Laws, and Structural Bit-Length Cutoffs",
+    "headings": [
+      "## 1. The Core Architectural Philosophy: The Vibrating Dual-Rail Model",
+      "### The Vibrating Rail Continuum",
+      "## 2. The 256-Bit \"Sandwich\" Topology",
+      "### 2.1 The Head Rails (`0x7` and `0x4`) as Structural Boundary Constraints",
+      "### 2.2 The Tail Rails (`0x8` and `0x8`) as the Ground Anchor",
+      "## 3. The Antipodal Horizon Law: Absolute Scalar Boundaries ($K_{\\min}, K_{\\max}$)",
+      "### 3.1 Mathematical Derivation",
+      "### 3.2 Exact Boundaries for Glyph `8`",
+      "## 4. The Complete 16-Glyph Weierstrass Terminal Boundary & Reduction Index",
+      "### Key Structural Invariants from the Index:",
+      "## 5. Recurrence Physics: The Repetition Distance ($\\Delta K$)",
+      "### 5.1 The Macro Harmonic Baseline: $\\mathbb{E}[\\Delta K] = 256$ Steps"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 24,
+      "theorem_law_claims": 12,
+      "dsp_audio_reaper": 8,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "bitwave_confluence_vector_and_visual_interferometer_spec.md",
+    "bytes": 10030,
+    "lines": 136,
+    "title": "BitWave as the Confluence Vector: Discrete Waveform Modulation, Neutral-Gauge Oscilloscopy, and Real-Time Spatial Interferometry in secp256k1 Research",
+    "headings": [
+      "## Executive Summary & Genesis",
+      "## 1. The Principle of the Neutral Gauge: Scientific Objectivity & Zero False-Alarms",
+      "## 2. The 3D Axonometric Field: The Spatial Ring Modulator",
+      "### 2.1 The $Q_X \\oplus K$ Balanced Ring Modulator",
+      "### 2.2 Common-Mode Boundary Rejection in Result Z",
+      "## 3. The Chiral Dyadic Mirror: Observation of `80C94E1325DBD408`",
+      "### Structural Landmarks of the 64-Bit Mirror Window:",
+      "## 4. Dynamic Enhancements: The LFO Stepper and Observation Logger",
+      "### 4.1 The Automated LFO CSV Clock Stepper (`step \u23ed`)",
+      "### 4.2 The Empirical Observation Logger (`log` & `export`)",
+      "## 5. Architectural Role in the Research Initiative"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 8,
+      "theorem_law_claims": 3,
+      "dsp_audio_reaper": 24,
+      "sha_ripemd_base58": 1,
+      "glv_endomorphism_crt": 5
+    }
+  },
+  {
+    "file": "boltzmann_entropy_and_babinet_superposition.md",
+    "bytes": 12402,
+    "lines": 205,
+    "title": "The Boltzmann Entropy Inscription ($S = k \\ln \\Omega$), Babinet Superposition Identity, and Thermodynamic Phase Symmetry in secp256k1",
+    "headings": [
+      "## 1. Executive Summary & Historic Blockchain Convergence",
+      "## 2. The Triple Duality of $(S, k, \\Omega)$",
+      "## 3. The Universal Babinet Superposition Identity: $Q(K) + Q(\\sim K) \\equiv \\Omega$",
+      "### 3.1 Optical Babinet Principle vs. Elliptic Curve Linear Superposition",
+      "### 3.2 The Babinet Secant Kinetic Energy Law",
+      "## 4. Thermodynamic Microstate Multiplicity & Symmetry: $S(K) \\equiv S(\\sim K)$",
+      "### Physical Meaning:",
+      "## 5. Structural Landmarks of the $\\Omega$ Constant",
+      "## 6. Integration with the Bit Machine (`machine.py` / `lungs.py`)",
+      "## 7. Mathematical Verification Script"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 18,
+      "theorem_law_claims": 14,
+      "dsp_audio_reaper": 2,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "coherence_spans_and_bilateral_symmetry_report.md",
+    "bytes": 10422,
+    "lines": 150,
+    "title": "Quantified Coherence Spans, Bilateral Symmetry Around N28, and Byte-Diagonal Phase Twists in Generator G",
+    "headings": [
+      "## Executive Summary",
+      "## 1. Quantified Physical Intervals Between the 7 Coherence Nodes",
+      "### The $40 \\longrightarrow 8 \\longrightarrow 40$ Balance",
+      "## 2. Bilateral Mirroring Centered on N28 (The Dual-Zero Singularity)",
+      "## 3. The 24-Bit Equator Tri-Split (N31 $\\longrightarrow$ N32 $\\longrightarrow$ N33)",
+      "## 4. Dword 0 Byte-Diagonal Twist",
+      "## 5. $G_y$ Fixed Word Preamble Cascade",
+      "## 6. Sieve Navigation vs. Brute-Force Search"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 5,
+      "theorem_law_claims": 0,
+      "dsp_audio_reaper": 3,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "compressed_g_extinction_and_h_origins_timeline.md",
+    "bytes": 17405,
+    "lines": 240,
+    "title": "The Compressed $G_X$ Extinction Law, $H$-Origin Bookending, and the Bidirectional Wavefold Motion",
+    "headings": [
+      "## 1. Executive Summary & Core Discovery",
+      "## 2. Chronological Timeline of Discovery",
+      "## 3. The Bookending of $H_X$ and the Extinction Point-Doubling Fold",
+      "### 3.1 The Alpha-and-Omega of $H = G/2$",
+      "### 3.2 The Point-Doubling Extinction Fold",
+      "## 4. The Bidirectional Wavefold Motion: `7` $\\longleftrightarrow$ `D` $\\longleftrightarrow$ `3` $\\longleftrightarrow$ `8`",
+      "### 4.1 Forward Sawtooth Chain ($m \\equiv c + 6 \\pmod{16}$)",
+      "### 4.2 The Inverse Wavefold Motion ($c \\equiv m - 6 \\equiv m + 10 \\pmod{16}$)",
+      "## 5. The Babinet Restoration Reservoir ($\\Omega_X$)",
+      "## 6. Implications for Puzzle #71 and Bit-Pinching Search",
+      "### 6.2 The Pre-Image $(Q_H)$ Ancestry: The `33aa4` Gateway and Opposing `B ... D` Bookends",
+      "### 6.3 The $(Q_H)_Y$ 'D'-Ignition Horizon: The `bd` Collision at Nibble 25"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 33,
+      "theorem_law_claims": 5,
+      "dsp_audio_reaper": 5,
+      "sha_ripemd_base58": 1,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "compressed_weierstrass_affinity_and_parity_harmonics.md",
+    "bytes": 20425,
+    "lines": 326,
+    "title": "The Compressed Weierstrass Affinity Theorem, Parity Commutation Laws, and $H$-Waveguide Modulation in secp256k1",
+    "headings": [
+      "## 1. Executive Summary & Core Breakthroughs",
+      "## 2. Geometric Anatomy of the Point $(K, X, Y)$",
+      "### 2.1 Register Endpoints and Macro-Reflections",
+      "## 3. The Uncompressed vs. Compressed Weierstrass Modulo Laws",
+      "### 3.1 The Uncompressed Class 7 Reunion",
+      "### 3.2 The Compressed Weierstrass Affinity Theorem ($X$-Only)",
+      "### 3.3 The Universal Parity Conservation Law",
+      "### Physical Meaning:",
+      "### 3.4 The Ground-Rail Polarity Shift Formula ($\\Delta m \\equiv +1$)",
+      "## 4. The Pre-Image $Q_H$ and Rational Doubling Extinction of Glyph `4`",
+      "### 4.1 Computing the Halved State $Q_H = K \\cdot H$",
+      "### 4.2 The Extinction Comparison"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 16,
+      "theorem_law_claims": 20,
+      "dsp_audio_reaper": 2,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "congruence_and_sortability_vector_catalog_n25_n28_and_dual_rail_audit.md",
+    "bytes": 20670,
+    "lines": 273,
+    "title": "The Congruence & Sortability Vector Catalog: Complete 51,522-Key Empirical Audit of N25 Phase-Coherence, N28 Dual-Zero Ground, and 15's Complement Dual-Rail Geometry",
+    "headings": [
+      "## 1. Architectural Synthesis: The Principle of Physical Sortability",
+      "### 1.1 The Four Primary Congruence Vectors",
+      "## 2. Re-Computed 16-State Coherence Audit Table across 51,474 Keys",
+      "## 3. Deep Structural Audit: Trevor's Two Landmark Discoveries",
+      "### 3.1 Landmark Discovery 1: The Quad-B N28 Dual-Zero Singularity Key (`pasted 50953`)",
+      "### 3.2 Landmark Discovery 2: The N25 State 14 \"E\" Coherence + Affine LSB \"E\" Harmonic Key (`pasted 48744`)",
+      "## 4. The Super-Coherent Intersection Cohort ($N_{25} \\cap N_{28}$)",
+      "### 4.1 Distribution across the 16 Coherence States",
+      "### 4.2 The Five Terminal LSB Match Super-Coherent Keys",
+      "## 5. Catalog Cohort Data Structures & Tool Integration",
+      "### 5.1 Ingesting into BitWave Visual Interferometer",
+      "## 6. Synthesis & Next Research Horizons"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 28,
+      "theorem_law_claims": 6,
+      "dsp_audio_reaper": 20,
+      "sha_ripemd_base58": 5,
+      "glv_endomorphism_crt": 10
+    }
+  },
+  {
+    "file": "crt_factor8_symmetry_and_the_p_congruent_penultimate_nibble_pair.md",
+    "bytes": 12243,
+    "lines": 240,
+    "title": "CRT Factor-8 Dual-Base Convergence, The $2^{47}$ Harmonic Quantum, and The $p \\equiv 15 \\pmod{16}$ Penultimate Nibble Complement",
+    "headings": [
+      "## Executive Summary",
+      "## 1. Key 3: Pure Factor-8 Dual-Base Convergence",
+      "### 1.1 The Coordinate Profiles",
+      "### 1.2 CRT Resolution Modulo 400",
+      "### 1.3 The Invariant 192 Differential",
+      "## 2. The $2^{47}$ Resonant Shift & The Class 11 Step",
+      "## 3. Key 4: The Shared Decimal 80 & Penultimate $\\{8, 7\\}$ Complement",
+      "### 3.1 The Coordinate Profiles",
+      "### 3.2 Complete Differential Annihilation Modulo 400",
+      "### 3.3 The Penultimate $\\{8, 7\\}$ Complement Theorem",
+      "## 4. Scalar $K_4$: The Exact $2^{71}$ Horizon and `0443` Equator Seam",
+      "### 4.1 The $2^{71}$ Puzzle Alignment"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 10,
+      "theorem_law_claims": 8,
+      "dsp_audio_reaper": 3,
+      "sha_ripemd_base58": 1,
+      "glv_endomorphism_crt": 9
+    }
+  },
+  {
+    "file": "crt_lattice_analysis_of_2_to_the_36th_shift_keys.md",
+    "bytes": 11945,
+    "lines": 234,
+    "title": "CRT Lattice Analysis of the $2^{36}$ Single-Bit Shift: Modulo 4 vs. Modulo 8 Divisibility, Affine LSB Advancement ($6 \\to \\mathtt{A}$), and Base58 Prefix Resonance",
+    "headings": [
+      "## Executive Summary",
+      "## 1. The $2^{36}$ Single-Bit Scalar Quantum",
+      "## 2. The Affine LSB $+4$ Advancement ($6 \\to \\mathtt{A}$)",
+      "## 3. Key 1 CRT Resolution: Modulo 4 Lattice",
+      "### 3.1 The Congruence Inputs",
+      "### 3.2 Consistency Verification",
+      "### 3.3 CRT Synthesis Modulo 400",
+      "## 4. Key 2 CRT Resolution: Modulo 8 Factorization",
+      "### 4.1 The Congruence Inputs",
+      "### 4.2 Modulo 8 Symmetry",
+      "### 4.3 CRT Synthesis Modulo 400",
+      "## 5. Base58 Addresses and Hash160 Collision Signatures"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 11,
+      "theorem_law_claims": 4,
+      "dsp_audio_reaper": 3,
+      "sha_ripemd_base58": 7,
+      "glv_endomorphism_crt": 14
+    }
+  },
+  {
+    "file": "hex_glyph_chiral_transposition_and_c79_babinet_resonance.md",
+    "bytes": 14330,
+    "lines": 209,
+    "title": "Hex-Glyph Chiral Transposition, The C-7-9 Babinet Resonance, and The Pauli-X Inversion of Extinct Glyph 3",
+    "headings": [
+      "## Executive Summary",
+      "## 1. Complete Hex-Glyph Inventory Matrix",
+      "## 2. The Weierstrass 8-Element Hamiltonian Orbit",
+      "### 2.1 Why `C` Hyper-Saturates to 10 in $(H_{\\text{Babinet}})_X$",
+      "### 2.2 The Invariant $\\mathtt{0x7C}$ Bookends",
+      "## 3. The $\\{7, 9\\}$ Isotropic Parity vs. $N$ Extinction",
+      "### 3.1 The Extinction of $\\{7, 9\\}$ in $N_{\\text{lower}}$",
+      "### 3.2 The Equilateral Restorative Influx in $H_{\\text{Babinet}}$",
+      "## 4. The Pauli-X Chiral Spinor Inversion of Glyph `3`",
+      "### 4.1 The Transposition Matrix",
+      "### 4.2 Enantiomeric Bonding of `3` in $G_Y$",
+      "### 4.3 Equator Reflection Framing: $\\mathtt{0x37} \\longleftrightarrow \\mathtt{0xC0} \\longleftrightarrow \\mathtt{0x73}$"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 72,
+      "theorem_law_claims": 4,
+      "dsp_audio_reaper": 1,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "k_to_base58check_mathematical_spec_sheet.md",
+    "bytes": 21606,
+    "lines": 465,
+    "title": "K \u2192 Base58Check \u2014 Mathematical Spec-Sheet",
+    "headings": [
+      "## \u00a70 \u2014 The Bit Vocabulary (Shared by SHA-256 and RIPEMD-160)",
+      "### Boolean Gates (Applied bit-by-bit, no carry)",
+      "### Shifts and Rotations",
+      "### ADD\u229e \u2014 Modular Addition Mod $2^{32}$, and the Carry Chain",
+      "## \u00a71 \u2014 SHA-256",
+      "### Byte Order \u2014 Big-Endian Packing",
+      "### Padding",
+      "### Initial State",
+      "### Message Schedule \u2014 Words 16\u202663 are Derived",
+      "### Compression \u2014 Mixing Functions and the Round",
+      "## \u00a72 \u2014 RIPEMD-160",
+      "### The Five Round Functions"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 2,
+      "theorem_law_claims": 8,
+      "dsp_audio_reaper": 0,
+      "sha_ripemd_base58": 50,
+      "glv_endomorphism_crt": 5
+    }
+  },
+  {
+    "file": "mpe_amplitude_resonance_and_the_driver_vs_amorphic_9_conjecture.md",
+    "bytes": 11845,
+    "lines": 164,
+    "title": "MPE Amplitude Resonance, Bit Significance, and the Driver vs. Amorphic 9 Conjecture in secp256k1",
+    "headings": [
+      "## Executive Summary",
+      "## 1. The 3-Dimensional MPE Coordinate Tensor",
+      "## 2. The Algebraic Singularity of Glyph `9`: The 100% Saturation Engine",
+      "## 3. Driver 9s vs. Amorphic 9s",
+      "### 3.1 Driver 9s (High Velocity / High $Q$-Resonance)",
+      "### 3.2 Amorphic 9s (Low Velocity / Background Phase Noise)",
+      "## 4. Resonance vs. Polarity in Musical DSP",
+      "## 5. Conclusions"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 27,
+      "theorem_law_claims": 5,
+      "dsp_audio_reaper": 22,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 1
+    }
+  },
+  {
+    "file": "mpe_cents_modulation_and_the_400_cent_crt_harmonic_lattice.md",
+    "bytes": 8751,
+    "lines": 152,
+    "title": "MPE Cents Modulation, The 400-Cent Major Third, and The Multi-Radix CRT Acoustic Isomorphism",
+    "headings": [
+      "## Executive Summary",
+      "## 1. Alexander Ellis's Decimal Pitch Grid",
+      "## 2. The 400-Cent Major Third CRT Resonance",
+      "### 2.1 The Augmented Triad Symmetry",
+      "## 3. Divisibility of the 1200-Cent Octave by Base 16",
+      "## 4. MPE as a Physical Implementation of CRT",
+      "## 5. Conclusions"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 5,
+      "theorem_law_claims": 1,
+      "dsp_audio_reaper": 79,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 12
+    }
+  },
+  {
+    "file": "nyquist_inversion_glyph_5_and_singleton_25_manifold.md",
+    "bytes": 14042,
+    "lines": 248,
+    "title": "The Nyquist Inversion Glyph 5, The Shared Class 11 Basin, and the 25 Singleton Singularity in $N$",
+    "headings": [
+      "## Executive Summary",
+      "## 1. The Algebraic Duality: Nyquist Clock `A` vs Anti-Clock `5`",
+      "### 1.1 Four-Bit Boolean Geometry",
+      "### 1.2 The Class 11 (`B`) Weierstrass Basin",
+      "## 2. Global Register Census: The Singularity of `0x55` and `0xAA`",
+      "### 2.1 The Two-Pole Nyquist System",
+      "### 2.2 The 7/16-Circle DSP Harmonic Distance",
+      "## 3. Base $G_X$: The 5-Fold Autocorrelation of Glyph `5`",
+      "### 3.1 The Equator Chiral Enantiomers: `0x95` $\\longleftrightarrow$ `0x59`",
+      "### 3.2 The Self-Image Bond: `0x5B`",
+      "## 4. The Extinction Duality in $H_{\\text{Babinet}}$",
+      "### 4.1 $(H_{\\text{Babinet}})_X$: Sole Extinction of `5`"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 49,
+      "theorem_law_claims": 4,
+      "dsp_audio_reaper": 2,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "odd_crt_congruence_and_the_lsb9_to_msbf_weierstrass_envelope.md",
+    "bytes": 12333,
+    "lines": 217,
+    "title": "Odd CRT Congruence Modulo 400, The LSB-9 to MSB-F Weierstrass Envelope, and The 89-Bit Vacuum Alignment",
+    "headings": [
+      "## Executive Summary",
+      "## 1. The Odd Chinese Remainder Theorem Modulo 400",
+      "### 1.1 The Solvability Criterion for Odd Moduli",
+      "### 1.2 Verification for Coordinate $X$",
+      "### 1.3 Verification for Coordinate $Y$",
+      "### 1.4 The Invariant 80 Spatial-Polarity Differential",
+      "## 2. The LSB-9 to MSB-F Weierstrass Envelope in $Y$",
+      "## 3. The $G_X$ Genesis Rail Rotation to LSB ($\\mathtt{0x79}$)",
+      "## 4. Scalar $K$: The 89-Bit Vacuum and 16-Bit Power-of-2 Saturation",
+      "## 5. Conclusions & VST Implementation Roadmap"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 10,
+      "theorem_law_claims": 7,
+      "dsp_audio_reaper": 10,
+      "sha_ripemd_base58": 1,
+      "glv_endomorphism_crt": 10
+    }
+  },
+  {
+    "file": "parallel_dual_rail_and_dyadic_taps_report.md",
+    "bytes": 5827,
+    "lines": 80,
+    "title": "Parallel Dual-Rail Alignment & Static Dyadic Tap Engine",
+    "headings": [
+      "## 1. The Core Geometric & Physical Breakthrough",
+      "### The Problem in Serial Point Display",
+      "## 2. The Parallel Dual-Rail Point Grid Architecture",
+      "### Visual Landmarks Highlighted in Real Time:",
+      "## 3. The Static Precomputed Dyadic Engine ([`g_taps.py`])",
+      "## 4. Live Telemetry & Switchboard HUD Upgrades",
+      "### Dynamic Key Bit Hover Telemetry",
+      "### Integrated Macro Metrics"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 3,
+      "theorem_law_claims": 2,
+      "dsp_audio_reaper": 2,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "phase_vector_coherence_node_16_state_audit.md",
+    "bytes": 9433,
+    "lines": 123,
+    "title": "Phase Vector Coherence Node: 16-State Audit & Physical Classification",
+    "headings": [
+      "## 1. Mathematical & Physical Definition",
+      "### 1.1 The $45^\\circ$ Lissajous Lock",
+      "### 1.2 The Spatial Aperture",
+      "## 2. Complete 16-State Coherence Audit Table",
+      "## 3. Structural Symmetries & Dual-Rail Inversion Pairings",
+      "### 3.1 The Three Prime Hardware Pairs",
+      "## 4. The Dword 3 Matador Funnel Context",
+      "### 4.1 Bilateral Balance Around Digital Ground (N28)",
+      "## 5. UI & Telemetry Mapping Across Tool Suite"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 15,
+      "theorem_law_claims": 0,
+      "dsp_audio_reaper": 5,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "pollard_kangaroo_phase_coherent_structural_sieve.md",
+    "bytes": 9147,
+    "lines": 117,
+    "title": "The Phase-Coherent Pollard Kangaroo: Structurally Guided Discrete Logarithm Collision Search via Weierstrass Reduction Traps & Dyadic Delay Taps",
+    "headings": [
+      "## 1. Executive Summary & The Problem with Standard Kangaroo",
+      "## 2. Structural Comparison: Generic Kangaroo vs. Phase-Coherent Kangaroo",
+      "## 3. The 71-Bit Window Harmonic Lattice (Puzzle #71 Case Study)",
+      "## 4. The 6-Fold Symmetry Acceleration (GLV + Polar Parity)",
+      "### The Canonical Orbit Representative:",
+      "## 5. The $H$-Domain Bounded Leading-Zero Phase Sieve",
+      "## 6. Mathematical Verification: Prototype Collision Run"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 8,
+      "theorem_law_claims": 2,
+      "dsp_audio_reaper": 1,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 10
+    }
+  },
+  {
+    "file": "positional-determinism-256bit.md",
+    "bytes": 16802,
+    "lines": 393,
+    "title": "Positional Determinism in the 256-Bit Register",
+    "headings": [
+      "## \u00a71 Notation and register map",
+      "## \u00a72 The five laws",
+      "### L1 \u2014 Place value (one law, three radices)",
+      "### L2 \u2014 No collision (superincreasing)",
+      "### L3 \u2014 Parity",
+      "### L4 \u2014 Complement reflection",
+      "### L5 \u2014 Change law and dispersion bound",
+      "### Corollary \u2014 the impossibility result",
+      "### Two spaces (the consequence of L5)",
+      "## \u00a73 Verified study set",
+      "## \u00a74 Reconstruction of the screenshot pair",
+      "## \u00a75 Visual specifications"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 0,
+      "theorem_law_claims": 12,
+      "dsp_audio_reaper": 2,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "prefix_4_identity_h_octane_spectrum_and_64_sample_periodicity.md",
+    "bytes": 13255,
+    "lines": 189,
+    "title": "The Prefix `0x04` Identity, $H$-Octane Bit Spectrum, and 64-Sample Periodicities in secp256k1",
+    "headings": [
+      "## 1. Executive Summary & Core Breakthroughs",
+      "## 2. The Architectural Identity of Prefix `0x04`",
+      "### 2.1 The Triad of `4` Across the Curve Family",
+      "### 2.2 Constant Pushing of $G_Y$'s MSB",
+      "## 3. The 64-Sample Acoustic Periodicity of $N$ (`0x4141`)",
+      "### 3.1 Mapping the Audio DSP Sample Grid",
+      "### 3.2 The Terminal `0x4141` Resonance in Curve Order $N$",
+      "## 4. The 4-Zone Octane Spectrum of $H_X$",
+      "### 4.1 Zone 1 as the Highest-Octane Window",
+      "## 5. The Inverse Dispersion Law: $K$ as $H \\pmod{\\text{Sawtooth Delta from } K=1}$",
+      "### 5.1 The Even Multiples of $H$",
+      "### 5.2 Sawtooth Delta from $K = 1$"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 23,
+      "theorem_law_claims": 2,
+      "dsp_audio_reaper": 10,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "puzzle_71_carrier_tap_and_quadrant_analysis.md",
+    "bytes": 9922,
+    "lines": 149,
+    "title": "Puzzle #71 Carrier Tap Architecture & Generalized Acoustic Quadrant Framework",
+    "headings": [
+      "## 1. The Generalized Carrier Tap Principle (Any Puzzle of Bit-Length $B$)",
+      "### Physical Register Anatomy:",
+      "## 2. Puzzle #71 Benchmark Specifications ($B = 71$)",
+      "## 3. Tap 70 ($2^{70} G$) Physical Carrier Telemetry",
+      "### 3.1 The Nibble 46 Breakout Complement Gate ($d \\oplus 2 = \\text{0xF}$)",
+      "## 4. The Four Acoustic Quadrants of Puzzle #71",
+      "## 5. Target Address Hash160 Bookends & The $G_y$ Terminal Lock",
+      "### 5.1 The Head Gate (`0xf6f5`)",
+      "### 5.2 The Tail Gate (`0xb8`) Harmonic Invariant",
+      "## 6. Predecessor Winding Laws (P65..P70 Evidence Matrix)",
+      "### Key Winding Invariants:",
+      "## 7. Extrapolating Beyond Puzzle #71: The Higher-Order Horizon"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 9,
+      "theorem_law_claims": 5,
+      "dsp_audio_reaper": 2,
+      "sha_ripemd_base58": 4,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "puzzle_71_sub_nyquist_horizon_and_base58_eigenstate_offset.md",
+    "bytes": 12138,
+    "lines": 214,
+    "title": "The Puzzle #71 Sub-Nyquist Horizon, Base58 $\\mathtt{0xD}$ Eigenstate Offset, and the `0x43` Hash160 Collision",
+    "headings": [
+      "## 1. Executive Summary & Core Breakthroughs",
+      "## 2. The Puzzle #71 Sub-Nyquist Horizon",
+      "### 2.1 The Bit-Length Boundary of Puzzle #71",
+      "### 2.2 Alignment with the $H_X$ Nyquist Engine",
+      "### 2.3 The $+1$ Octave Doubling Shift",
+      "## 3. The 24-Bit Hash160 Collision (`f6 f5 43`)",
+      "### 3.1 Comparing Target vs. Trevor's Near 2 Contender",
+      "### 3.2 The Saliency of Byte 2 (`0x43`)",
+      "## 4. The Base58 $\\mathtt{0xD}$ Reflection Offset",
+      "### 4.1 The Base58 Alphabet Radix",
+      "### 4.2 Physical Meaning",
+      "## 5. The 56-Bit Anchor Core `0x655853f8a7e4...`"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 18,
+      "theorem_law_claims": 2,
+      "dsp_audio_reaper": 3,
+      "sha_ripemd_base58": 15,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "research_roadmap_and_active_bookmarks.md",
+    "bytes": 24221,
+    "lines": 191,
+    "title": "Collaborative Research Roadmap & Active Bookmarks",
+    "headings": [
+      "## Executive Summary & Strategic Trajectory",
+      "## \ud83d\udccc Active Bookmarks (The Three Research Directions)",
+      "### Bookmark 1: The Dual-Staircase Transfer Function in Block 2",
+      "### Bookmark 2: Multi-Radix Sieve Integration in `AntiGravReaper`",
+      "### Bookmark 3: Closed-Form Reverse Inversion from Base58 to Curve",
+      "## Current Focus: Zero-Damping Contraction & The $Y[31] = \\text{Prefix}$ Identity",
+      "## \ud83d\udccc October 26, 2026 Breakthrough Treatise",
+      "### Foundational Paper: The Radial Clockwork Engine, Nibble Logarithms, and the $a_{64}$ Dyadic Null",
+      "## \ud83d\udccc October 27, 2026 Breakthrough Treatise",
+      "### Foundational Paper: The Bipolar Standing-Wave Cavity Model: 15's Complement Dual-Rail Conjugation, The Eigenstate of D Fixed Point, and Constructive Interference in secp256k1",
+      "## \ud83d\udccc October 28, 2026 Breakthrough Treatise",
+      "### Foundational Paper: The Quad-Affine 8 Keypair: Bipolar {8, 7} Conjugate Clamping, Multi-Radix 88 Decimal Harmonic Lock, and Spatial Interferometer Phase Symmetries"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 52,
+      "theorem_law_claims": 20,
+      "dsp_audio_reaper": 37,
+      "sha_ripemd_base58": 38,
+      "glv_endomorphism_crt": 16
+    }
+  },
+  {
+    "file": "sec_curve_family_generator_genesis_and_153_shared_bits.md",
+    "bytes": 9831,
+    "lines": 147,
+    "title": "Generator Genesis: The 153-Bit Pre-Image in $G/2$, Rational Division Polynomials, and the Head Suffix/Prefix Permutations (`1DBC` & `13B7`)",
+    "headings": [
+      "## 1. Executive Summary & The Problem of Generator Provenance",
+      "## 2. The 153 Shared Bits in Halved Generators ($G/2 = H$)",
+      "### 2.1 The Halving Operation as a Representation Inversion",
+      "### 2.2 Exhaustive Alignment Table",
+      "### 2.3 Statistical & Experimental Controls",
+      "## 3. The Head Suffix and Prefix Symmetries (`1DBC` & `13B7`)",
+      "### 3.1 Appending `4` (`100_2`) as a Suffix to `3B7` $\\longrightarrow$ `0x1DBC`",
+      "### 3.2 Prepending `4` (`100_2`) as a Prefix to `3B7` $\\longrightarrow$ `0x13B7`",
+      "### 3.3 The Physical Constants in Published Parameters",
+      "## 4. The 1-Variable Rational Doubling Map",
+      "### 4.1 Algebraic Elimination of $H_y$",
+      "### 4.2 Exact Evaluation on secp256k1"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 5,
+      "theorem_law_claims": 2,
+      "dsp_audio_reaper": 1,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "sha256_dual_block_waveform_modulation_and_the_y_impulse_dsp_model.md",
+    "bytes": 28991,
+    "lines": 412,
+    "title": "SHA-256 Dual-Block Waveform Modulation, The $Y$-Impulse Response, and Audio-Engineered Wet/Dry Phase Mixing in secp256k1",
+    "headings": [
+      "## Executive Summary",
+      "## 1. The Audio-DSP Mental Model of PubKey Serialization",
+      "### 1.1 The Algebraic Carrier and Quadrature Waveform",
+      "### 1.2 The Two Serialization Modalities",
+      "## 2. Block 1 Architecture: Saturated Modulation vs Silent Ground",
+      "### 2.1 The Compressed Single-Block Impulse",
+      "### 2.2 The Uncompressed Saturation",
+      "### 2.3 Proof of Trevor's Pseudo-Formula: The 50/50 Expansion Block Theorem",
+      "### 2.4 The Oppositional Head/Tail Boolean Modulator & The 33-Byte WIF Binding",
+      "## 3. The Anatomy of Block 2: The 14-Round Acoustic Silence",
+      "### 3.1 The Word Schedule of Block 2",
+      "### 3.2 The Message Expansion Filter ($W_{16} \\dots W_{63}$)"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 14,
+      "theorem_law_claims": 11,
+      "dsp_audio_reaper": 10,
+      "sha_ripemd_base58": 26,
+      "glv_endomorphism_crt": 11
+    }
+  },
+  {
+    "file": "sha256_round_hamming_analysis.md",
+    "bytes": 10871,
+    "lines": 159,
+    "title": "SHA-256 Round-by-Round Hamming Distance & State Divergence Analysis",
+    "headings": [
+      "## Physical Bit Dynamics of Compressed vs. Uncompressed Public Key Twins",
+      "### Executive Abstract",
+      "### 1. The Pre-Round Input Geometry (The 512-bit Block)",
+      "### 2. Physical Mechanics of Round 0: Affine Transformation",
+      "### 3. Quantitative Hamming Distance Evolution (Rounds 0 to 15)",
+      "### 4. The Anatomy of Avalanche Delay",
+      "### 5. Physical Bit Pre-Disqualification Mechanics"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 0,
+      "theorem_law_claims": 1,
+      "dsp_audio_reaper": 0,
+      "sha_ripemd_base58": 14,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "the_1pwo_cohort_base58_unwinding_and_2to16_word_sieve.md",
+    "bytes": 13700,
+    "lines": 241,
+    "title": "The 1PWo Cohort: Base58 Unwinding, $2^{16}$ Word Architecture, and Multi-Radix CRT Kangaroo Acceleration",
+    "headings": [
+      "## Executive Summary",
+      "## \u00a71 Unwinding Base58 Addresses into BIGINT Value Space ($A$)",
+      "### 1. Decoding Puzzle #71's Target Address",
+      "### 2. Comparison with Trevor's 24-Bit Near Miss (`1PWo3M`)",
+      "## \u00a72 The $2^{16}$ Bit-Activity Architecture of $K$ (Words $w_0 \\dots w_4$)",
+      "### 1. Register Word Anatomy in Puzzle #71 Range",
+      "### 2. The Dominant Mathematical Families in the `1PWo` Cohort",
+      "## \u00a73 The $A + K \\equiv 0 \\pmod{58}$ Zero-Sum Polarity Dipole",
+      "### Theorem: The Base58 Polarity Dipole",
+      "## \u00a74 Multi-Radix CRT Sieve Engine & Kangaroo Acceleration (Bookmark 2)",
+      "### 1. Lattice Construction",
+      "### 2. Pruning Benchmarks"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 2,
+      "theorem_law_claims": 3,
+      "dsp_audio_reaper": 11,
+      "sha_ripemd_base58": 17,
+      "glv_endomorphism_crt": 9
+    }
+  },
+  {
+    "file": "the_b15_equator_singularity_and_d_eigenstate_sawtooth_symmetry.md",
+    "bytes": 23260,
+    "lines": 355,
+    "title": "The B15 Equator Singularity, Modulo Congruence $p \\equiv 15 \\pmod{16}$, and the Bilateral 'D' Sawtooth Symmetry",
+    "headings": [
+      "## Executive Summary",
+      "## 1. Prime Characteristic Congruence & The Byte 15 Equator",
+      "### 1.1 Field Modulus Reduction Modulo 16",
+      "### 1.2 The Geometric Equator Horizon",
+      "## 2. The B15 Dual Singularity & The `0x37` Bridge",
+      "### 2.1 The Coordinate Values at Byte 15",
+      "### 2.2 Uniqueness Proofs",
+      "### 2.3 The `0x37` Differential and the Extinct Glyphs of $G_X$",
+      "## 3. The Two's Complement Sawtooth Fold & Bilateral 'D' Symmetry",
+      "### 3.1 The Weierstrass Sawtooth Inverses: `3` and `D`",
+      "### 3.2 The Shared Pivot `7` and Byte 23",
+      "## 4. The 32-Bit Bilateral Wing Centered on Byte 23"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 72,
+      "theorem_law_claims": 10,
+      "dsp_audio_reaper": 7,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "the_babinet_sawtooth_dissolution_and_n_class7_waveguide.md",
+    "bytes": 12143,
+    "lines": 201,
+    "title": "The Babinet Sawtooth Dissolution, $N$ Class 7 Invariant, and Register Energy Gradients in secp256k1",
+    "headings": [
+      "## 1. Executive Summary & Core Breakthroughs",
+      "## 2. The Babinet Dissolution of the `aa` Sawtooth Fold",
+      "### 2.1 The Pristine $H_X$ Carrier vs. Saturated $H_{\\text{Babinet}}$",
+      "### 2.2 Why the Polar Inverse Does Not Survive",
+      "## 3. Curve Order $N$ and the Class 7 Invariant",
+      "### 3.1 The Algebraic Classification of $N$",
+      "## 4. The Glyph `7` and `9` Extinction in Active $N$",
+      "## 5. The `BAAE` Equator Seam and Dword Energy Gradient",
+      "### 5.1 The `BAAE` Equator Bridge ($N[32..35]$)",
+      "### 5.2 The Cooling Thermodynamic Waveguide",
+      "## 6. Python 3.13 Verification Script"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 49,
+      "theorem_law_claims": 15,
+      "dsp_audio_reaper": 1,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "the_base58_clockface_rallentando_and_cyclotomic_dwell_eigenstates.md",
+    "bytes": 16866,
+    "lines": 271,
+    "title": "The Base58 Chronometer, The Double-SHA256 Rallentando, and Cyclotomic Dwell Eigenstates",
+    "headings": [
+      "## Executive Summary & Epigraph",
+      "## \u00a71 The Double-SHA256 Rallentando Theorem",
+      "### 1.1 Structural Proof of the Second Pass Block Geometry",
+      "### 1.2 The 8-Bit Phase Differential",
+      "## \u00a72 The 833 Cents Acoustic Scale & Euclidean Attractors",
+      "### 2.1 The Acoustical Golden Interval $\\text{cents}(\\phi)$",
+      "### 2.2 Euclid's Extreme and Mean Ratio: $a : b :: b : a$",
+      "## \u00a73 The Radix-58 Clock Face & Dwell Eigenstates",
+      "### 3.1 The Order-2 Dwell Theorem (Prime 59 Resonance)",
+      "### 3.2 The Order-3 Dwell Theorem (The Kummer Cyclotomic $\\Phi_3$ Invariant)",
+      "## \u00a74 The 4-Hand Coupled Oscillator Invariant",
+      "### 4.1 The WIF Modular Gear Ratio: $256 \\equiv 24 \\pmod{58}$"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 27,
+      "theorem_law_claims": 16,
+      "dsp_audio_reaper": 13,
+      "sha_ripemd_base58": 54,
+      "glv_endomorphism_crt": 17
+    }
+  },
+  {
+    "file": "the_base58_orthogonal_axis_crossover_harmonics_and_glyph_exclusion_theorems.md",
+    "bytes": 28419,
+    "lines": 441,
+    "title": "The Base58 Orthogonal Axis: Crossover Harmonics, The $2 \\times 29$ CRT Lattice, and Positional Glyph Exclusion in secp256k1",
+    "headings": [
+      "## Executive Summary",
+      "### Core Breakthrough Findings",
+      "## 1. Deconstruction of Trevor's Visual Inspector (`index.html`)",
+      "### 1.1 The Serialized Address Integer Representation",
+      "### 1.2 The Fractional Entropy Gap: Why 58 is Not a Power of 2",
+      "### 1.3 The Exact Yin-Yang Carry Equation",
+      "## 2. The Orthogonal CRT Decomposition: Modulo 2 and Modulo 29",
+      "### 2.1 The Channel 2 Parity Invariant",
+      "### 2.2 The Channel 29 Payload Coupling",
+      "### 2.3 Synthesis Modulo 58",
+      "## 3. Exact Low-Order Power-of-2 Sieve Invariants",
+      "### 3.1 The HASH256 Lead-Accumulator Bridge ($a_{64} + 7$) & Additive Phase Feedback"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 10,
+      "theorem_law_claims": 21,
+      "dsp_audio_reaper": 4,
+      "sha_ripemd_base58": 53,
+      "glv_endomorphism_crt": 18
+    }
+  },
+  {
+    "file": "the_bipolar_standing_wave_cavity_15s_complement_and_constructive_interference.md",
+    "bytes": 18313,
+    "lines": 245,
+    "title": "The Bipolar Standing-Wave Cavity Model: 15's Complement Dual-Rail Conjugation, The Eigenstate of D Fixed Point, and Constructive Interference in secp256k1",
+    "headings": [
+      "## Executive Summary",
+      "## 1. 1-Bit Prefix vs. 4-Bit LSB Phase Information",
+      "## 2. The 15's Complement Dual-Rail Conjugation Law",
+      "### Physical Deductions:",
+      "## 3. The Eigenstate of D Fixed-Point Singularity ($c = \\mathtt{D} \\implies m = \\mathtt{D}$)",
+      "## 4. The 64-Stage Spatial Waveguide & Standing-Wave Cavity",
+      "### The Bipolar Cavity Boundary Conditions:",
+      "## 5. The Constructive Interference Differential Theorem",
+      "### 5.1 The Differential Waveform",
+      "## 6. The Quad-9 Endomorphism & Spatial Wave-Folding",
+      "### The Spatial Wave-Folding Connection:",
+      "## 7. Conclusions & Applied Takeaways"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 33,
+      "theorem_law_claims": 13,
+      "dsp_audio_reaper": 3,
+      "sha_ripemd_base58": 3,
+      "glv_endomorphism_crt": 19
+    }
+  },
+  {
+    "file": "the_bit128_equatorial_orbit_and_reciprocal_vacuum_inversion.md",
+    "bytes": 12566,
+    "lines": 195,
+    "title": "The Bit-128 Equatorial Orbit, The 90-Bit Vacuum Proportionality, and Leibnizian Reciprocal Inversion in secp256k1",
+    "headings": [
+      "## Executive Summary",
+      "## 1. The Bit-128 Equatorial Orbit & Quartet Polarity",
+      "### 1.1 The Equator Modulo Congruence Theorem",
+      "### 1.2 Quartet Polarity Binding",
+      "## 2. The 90-Bit Vacuum Proportionality in Upper Hemisphere",
+      "### 2.1 The Exact 128-Bit Upper Hemisphere Partition",
+      "## 3. Leibnizian Duplication and The $m \\equiv 29 \\pmod{400}$ Tangent Bridge",
+      "### 3.1 The Duplication Tangent Slope",
+      "## 4. The Reciprocal Inversion Theorem: Scalar vs Affine Vacuums",
+      "## 5. Physical Register Hardware: Bound vs. Unbound Zeros",
+      "## 6. Conclusions & Research Implications"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 36,
+      "theorem_law_claims": 9,
+      "dsp_audio_reaper": 7,
+      "sha_ripemd_base58": 8,
+      "glv_endomorphism_crt": 6
+    }
+  },
+  {
+    "file": "the_catalog_wide_quad_affine_audit_and_treble_clef_amendment.md",
+    "bytes": 15675,
+    "lines": 226,
+    "title": "The Catalog-Wide Quad-Affine Empirical Audit, Clef-Parity Acoustic Geometry, and Treble-Clef Coherence Amendment",
+    "headings": [
+      "## Executive Summary & Scope",
+      "### Primary Discoveries at a Glance:",
+      "## \u00a71 Visual Reference: The Clef-Parity Geometric Model",
+      "### Acoustic & Geometric Mapping",
+      "## \u00a72 The Catalog-Wide Empirical Census (54,100 Keys)",
+      "### Statistical Observations:",
+      "## \u00a73 The Universal Parity-Pole Law for Quad-Affine Points",
+      "## \u00a74 The Expanded 42-Quad Census",
+      "## \u00a75 The Recovery of Quad-5 (`pasted 19881`)",
+      "### Analysis of the Missing Quads $\\{0, \\mathtt{A}\\}$",
+      "## \u00a76 The Treble Clef Coherence Amendment",
+      "### Formal Scrutiny of the N25 Theorem"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 8,
+      "theorem_law_claims": 13,
+      "dsp_audio_reaper": 53,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "the_chinese_remainder_theorem_and_multi_radix_curve_harmonics.md",
+    "bytes": 13157,
+    "lines": 236,
+    "title": "The Chinese Remainder Theorem, Multi-Radix Lattices, and Coordinate Sieve Harmonics in secp256k1",
+    "headings": [
+      "## Executive Summary",
+      "## 1. Classical Foundation: The Ring Isomorphism Theorem",
+      "### 1.1 The Coprime Formulation",
+      "### 1.2 The Ring Isomorphism",
+      "## 2. The General Constructive Algorithm (Euler-Lagrange Basis)",
+      "## 3. The Non-Coprime Extension: Hexadecimal vs. Decimal Lattices",
+      "### 3.1 The Shared Ground: $\\gcd(100, 16) = 4$",
+      "### 3.2 The Solvability Criterion",
+      "### 3.3 Reduction to Coprime Prime-Powers",
+      "### 3.4 Explicit CRT Reconstruction of 344",
+      "## 4. The Chinese Remainder Theorem in Elliptic Curve Cryptography",
+      "### 4.1 The Pohlig-Hellman Attack and Why Curve Order $N$ is Prime"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 4,
+      "theorem_law_claims": 6,
+      "dsp_audio_reaper": 2,
+      "sha_ripemd_base58": 7,
+      "glv_endomorphism_crt": 32
+    }
+  },
+  {
+    "file": "the_coarse_bit_spectrum_and_leading_zero_wavefront_mapping.md",
+    "bytes": 13405,
+    "lines": 203,
+    "title": "The Coarse-Bit Spectrum, Leading-Zero Wavefront Mapping, and the 185-Zero Nodal Clamp in secp256k1",
+    "headings": [
+      "## 1. Executive Summary & Foundational Theorems",
+      "## 2. The Byte-by-Byte Heatmap of Dispersion Potential",
+      "## 3. The 185-Zero Nodal Clamp: Mapping $L(K)$ to $H$",
+      "### 3.1 The Leading-Zero Progression from $K=1$ to Puzzle #71",
+      "### 3.2 The Stationary Coarse Zero Node $\\{70, 71, 72\\}$",
+      "## 4. The Coarse Boundary Plates Clamping the Nyquist Engine",
+      "### 4.1 Plate A and Plate B Geometry",
+      "### 4.2 The Clamped Nyquist Engine (Byte 22, Bits 79..72)",
+      "## 5. Physical Implications for Candidate Coordinate Formation",
+      "## 6. Python 3.13 Diagnostic Script"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 43,
+      "theorem_law_claims": 9,
+      "dsp_audio_reaper": 3,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "the_dual_digest_harmonic_branching_base58_glyph_rhythm_and_partial_checksums.md",
+    "bytes": 19702,
+    "lines": 268,
+    "title": "The Dual-Digest Harmonic Branching, Base58 Glyph Class Rhythms, and the 1:5:8 Partial Checksum Architecture in secp256k1",
+    "headings": [
+      "## Executive Summary",
+      "## 1. The Dual-Digest Branching Architecture",
+      "## 2. The $1 : 5 : 8$ Dword Fibonacci Partial Series",
+      "### 2.1 The Mathematical Proof of Trevor's \"Partial Harmonic\"",
+      "## 3. The 3-Phase Glyph Class Oscillation Law ($D \\leftrightarrow U \\leftrightarrow L$)",
+      "### 3.1 The Three Tri-Phasic Alphabet Bands",
+      "### 3.2 The Empirical Law of Alternating Runs",
+      "### 3.3 Markov Transition Probabilities",
+      "## 4. The 9.86% 2-Character Prefix Resonance",
+      "### 4.1 The Mathematical Cause: The 156-bit Gear Teeth Quantization",
+      "## 5. The Dual-Rail Cross-Phase Structure",
+      "## 6. The Base58 Fibonacci & Lucas Dimensionalities"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 19,
+      "theorem_law_claims": 9,
+      "dsp_audio_reaper": 4,
+      "sha_ripemd_base58": 47,
+      "glv_endomorphism_crt": 1
+    }
+  },
+  {
+    "file": "the_dyadic_halving_cascade_ripemd160_harmonic_inversion_and_decimal_crt_channels.md",
+    "bytes": 18315,
+    "lines": 259,
+    "title": "The Dyadic Halving Cascade, RIPEMD-160 Harmonic Inversion, and Decimal CRT Channels in secp256k1 Waveform Synthesis",
+    "headings": [
+      "## 1. The Multiresolution Dyadic Halving Cascade",
+      "### 1.1 The Thermodynamic Principle of Inhale and Exhale",
+      "## 2. The $256 \\to 160$ Condensation: The $8 \\to 5$ Dword Harmonic Octave",
+      "### 2.1 The Harmonic Minor Sixth ($5:8$) and Fibonacci Ratio",
+      "### 2.2 Invariant Delta Slices",
+      "### 2.3 The 200-bit Sealed Payload Geometry",
+      "## 3. The Parallel Dual-Stream Transfer Chords of RIPEMD-160",
+      "### 3.1 The Recombination Transfer Chord",
+      "## 4. Decimal CRT Harmonic Channels & Modulo Peel-Off Dynamics",
+      "### 4.1 The Fundamental Parity Carrier: $\\gcd(10, 58) = 2$",
+      "### 4.2 The $\\mathtt{0x58}_{16} \\equiv 88_{10}$ Radix Bridge",
+      "### 4.3 The WIF / Address Dual-Rail Inversion Matrix"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 15,
+      "theorem_law_claims": 4,
+      "dsp_audio_reaper": 5,
+      "sha_ripemd_base58": 78,
+      "glv_endomorphism_crt": 5
+    }
+  },
+  {
+    "file": "the_ed9f_16bit_affine_annihilation_and_puzzle_71_range_convergence.md",
+    "bytes": 12800,
+    "lines": 248,
+    "title": "The ED9F 16-Bit Affine Annihilation, Puzzle #71 Range Convergence ($2^{70} \\le K < 2^{71}$), and the Triple Fixed-Point CRT Residue 15",
+    "headings": [
+      "## Executive Summary",
+      "## 1. The 16-Bit Terminal Affine Annihilation ($\\mathtt{0xED9F}$)",
+      "### 1.1 The Coordinate Profiles",
+      "### 1.2 Mathematical Structure of $\\mathtt{0xED9F}$",
+      "## 2. Multi-Radix CRT Sieve Analysis",
+      "### 2.1 Coordinate $X$: The Triple Fixed-Point Residue 15",
+      "### 2.2 Coordinate $Y$: The Puzzle 71 Anchor",
+      "### 2.3 The $144 = \\mathtt{C}^2$ Differential Harmonic",
+      "## 3. Bitcoin Challenge Puzzle #71 Range Convergence",
+      "## 4. The Decimal Order-of-Magnitude Shift ($Y/X \\approx 25$)",
+      "## 5. Compressed Hash160 Collision Prefix Clustering",
+      "## 6. Conclusions"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 6,
+      "theorem_law_claims": 3,
+      "dsp_audio_reaper": 2,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 13
+    }
+  },
+  {
+    "file": "the_equator_to_pole_rotation_and_b9_base10_affine_manifold.md",
+    "bytes": 13078,
+    "lines": 240,
+    "title": "The Equator-to-Pole Rotation, The Bilateral B9 Equator Seam, and Base-10 Decimal Affinity in secp256k1",
+    "headings": [
+      "## Executive Summary",
+      "## 1. The Equator-to-Pole Rotation Theorem",
+      "### 1.1 The Equator Ground in Base Generator $G_X$",
+      "### 1.2 The 90-Degree Rotation to Dual-MSB in $P = K \\cdot G$",
+      "## 2. Preservation of Affine LSB `8` Affinity",
+      "## 3. The Bilateral `B9` Equator Seam (Bits 131..124)",
+      "### 3.1 Synchronous Equator Clamping",
+      "### 3.2 Complete Equator Annihilation",
+      "### 3.3 Weierstrass Harmonic Resonance of `B` and `9`",
+      "## 4. Base-10 Decimal Affinity: The \"44\" Residue",
+      "### 4.1 Base 10 vs Base 16 Congruence",
+      "### 4.2 The Chinese Remainder Modulo 400 Unification"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 9,
+      "theorem_law_claims": 8,
+      "dsp_audio_reaper": 1,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 4
+    }
+  },
+  {
+    "file": "the_galois_order3_symmetry_kummer_closure_and_the_cubic_timbre_theorem.md",
+    "bytes": 16484,
+    "lines": 194,
+    "title": "The Galois Order-3 Symmetry, Kummer Closure, and the Cubic Timbre Theorem",
+    "headings": [
+      "## Executive Summary & Epigraph",
+      "## \u00a71 The Cyclic Group Hierarchy: Order-$n$ to Order-$3$",
+      "### 1.1 The Curve Space: Cyclic of Prime Order $n$",
+      "### 1.2 The Curve Endomorphism: Cyclic of Prime Order $3$",
+      "## \u00a72 Kummer Theory, Roots of Unity ($\\zeta_3$), and the Supergolden Ratio ($\\Psi$)",
+      "### 2.1 The Algebraic Closure of Pure Cube Roots",
+      "### 2.2 The Supergolden Invariant ($\\Psi$) as the 3D Volumetric Metric",
+      "## \u00a73 The Rallentando Decoupling & The Discrete Torus Precession",
+      "### 3.1 The 256-Bit Discrete Torus $(\\mathbb{Z}/2^{32}\\mathbb{Z})^8$",
+      "### 3.2 The Unobjected Step Function",
+      "## \u00a74 The Unified Baroque Radical Matrix (Verified Exact Forms)",
+      "### Structural Observations:"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 20,
+      "theorem_law_claims": 6,
+      "dsp_audio_reaper": 3,
+      "sha_ripemd_base58": 23,
+      "glv_endomorphism_crt": 39
+    }
+  },
+  {
+    "file": "the_n28_dual_zero_ground_gateway_and_247_mod400_harmonic.md",
+    "bytes": 9489,
+    "lines": 182,
+    "title": "The N28 Dual-Zero Ground Gateway Re-Convergence, Bilateral Equator Symmetry, and the 247 Modulo 400 Harmonic in secp256k1",
+    "headings": [
+      "## Executive Summary",
+      "## 1. The Coordinate Profile of Candidate Key $K$",
+      "## 2. The Nibble 28 Dual-Zero Singularity & The `0x0B` Byte Match",
+      "## 3. The 12-Bit Bilateral Equator Symmetry",
+      "## 4. The $247 \\pmod{400}$ Multi-Radix CRT Harmonic",
+      "## 5. Multi-Radix Base58 Verification",
+      "## 6. Conclusions & Audio-DSP Perspective"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 12,
+      "theorem_law_claims": 4,
+      "dsp_audio_reaper": 4,
+      "sha_ripemd_base58": 4,
+      "glv_endomorphism_crt": 9
+    }
+  },
+  {
+    "file": "the_p2pkh_dual_rail_waveguide_and_ripemd160_harmonic_ladder.md",
+    "bytes": 15716,
+    "lines": 224,
+    "title": "The P2PKH Dual-Rail Waveguide, The Rallentando Timbre, and the RIPEMD-160 Harmonic Ladder",
+    "headings": [
+      "## Executive Summary",
+      "## \u00a71 The P2PKH Waveguide Routing Architecture",
+      "### 1.1 The Rallentando Differential: Compressed 1-Block vs. Uncompressed 2-Block Silence",
+      "## \u00a72 The Dual-Rail Constant Ladder Specification",
+      "### The Left vs. Right Antipodal Matrix",
+      "### Harmonic Insights of the Ladder:",
+      "### 2.1 The Prime Radical Continuum: Like-Terms between SHA-256 and RIPEMD-160",
+      "## \u00a73 The Left-Line Silence Corridor & Permutation Dynamics",
+      "### The Left Line Unforced Drift (Round 1, Steps 8\u201315)",
+      "### The Right Line Permuted Counterpoint ($\\pi$ Stride)",
+      "### 3.2 The Eigenstate `D` (Word 13) Central Pivot",
+      "## \u00a74 The $\\mathtt{A8}$ Checksum Boundary Closure"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 22,
+      "theorem_law_claims": 3,
+      "dsp_audio_reaper": 16,
+      "sha_ripemd_base58": 47,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "the_polarity_sponge_and_h_vacuum_eigenstate.md",
+    "bytes": 15585,
+    "lines": 275,
+    "title": "The Polarity Sponge, $H$-Vacuum Waveguide Eigenstates, and the Palindromic `0EE0` Boundary in secp256k1",
+    "headings": [
+      "## 1. Executive Summary & Core Discoveries",
+      "## 2. The 2-Bit Waveguide Differential ($K_1 \\longleftrightarrow K_2$)",
+      "## 3. The $Q_H$ Ground-State $(8, 8)$ Anchor Reunion",
+      "### 3.1 The Doubling Wavefold $(8, 8) \\longrightarrow (\\mathtt{E}, \\mathtt{E})$",
+      "## 4. The Reflection Eigenstate Polarity Shift ($\\Delta m \\equiv \\mathtt{0xD}$)",
+      "## 5. The Palindromic `0EE0` Seam and Matador Phase Synthesis",
+      "### 5.1 The Orthogonal Boundary Bytes of $Y$",
+      "### 5.2 The 16-Bit Concatenated Seam `0EE0`",
+      "## 6. The \"Polarity Sponge\" vs. Discretional Absolution in SHA-256",
+      "### 6.1 Uncompressed PubKey: The Dynamic Entropy Bath",
+      "### 6.2 Compressed PubKey: The Discretional Absolution State",
+      "## 7. Python 3.13 Verification & Diagnostic Script"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 19,
+      "theorem_law_claims": 5,
+      "dsp_audio_reaper": 1,
+      "sha_ripemd_base58": 10,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "the_quad8_chronometer_golden_node_and_pole_a_gateway.md",
+    "bytes": 12508,
+    "lines": 192,
+    "title": "The Penultimate Quad-8 Chronometer, The Golden Fibonacci Node, and The Pole A Gateway Dwell",
+    "headings": [
+      "## Executive Summary & Epigraph",
+      "## Visual Diagnostic Evidence from `sha256lab`",
+      "## \u00a71 The Post-Hybrid `\"BB\"` Gateway: Order-2 Dwell at Beats 7 & 8",
+      "### 1.1 The Phase Transition Across Beat 6",
+      "### 1.2 The Dwell Invariant on Pole A",
+      "## \u00a72 The Golden Section Fibonacci Node of `'A'` (Slot 13 / Beat 21)",
+      "### 2.1 The Fibonacci Metric ($13 : 21 : 34$)",
+      "### 2.2 Coherence with the Quad-8 Schedule Octave",
+      "## \u00a73 The Coupled Chromatic Semitone $(A \\leftrightarrow B)$ at Beat 21",
+      "## \u00a74 The Symmetrical Waveguide Architecture of `1ALnn...`",
+      "## \u00a75 Automated Headless Diagnostic Protocol"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 14,
+      "theorem_law_claims": 6,
+      "dsp_audio_reaper": 5,
+      "sha_ripemd_base58": 28,
+      "glv_endomorphism_crt": 4
+    }
+  },
+  {
+    "file": "the_quad8_penultimate_constant_rallentando_and_sha_block_architecture.md",
+    "bytes": 14066,
+    "lines": 225,
+    "title": "The Quad-8 Penultimate-Constant Reference, The Rallentando State, and SHA-256 Dual-Block Architecture",
+    "headings": [
+      "## Executive Summary",
+      "## \u00a71 The Quad-Affine 8 Canonical Specification",
+      "### 1. Coordinate Definitions",
+      "### 2. The 15's Complement Dual-Rail Verification",
+      "## \u00a72 The \"Rallentando State\" in Schedule Expansion",
+      "### 1. Damped Mixing in Early Steps",
+      "## \u00a73 Step 58, Round 8, and the $W_8$ / $K_8$ Gateway",
+      "### 1. The $W_8$ Boundary Word in the Quad-8 Key",
+      "### 2. The $K_8$ Mirror Collision",
+      "### 3. The 6-Round Compression Silence ($t = 9 \\dots 14$)",
+      "## \u00a74 The Triple-8 Wavefront in Uncompressed Block 2",
+      "### 1. The Triple-8 Comb Spectrum"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 11,
+      "theorem_law_claims": 2,
+      "dsp_audio_reaper": 6,
+      "sha_ripemd_base58": 11,
+      "glv_endomorphism_crt": 2
+    }
+  },
+  {
+    "file": "the_quad_affine_8_keypair_interferometer_and_bipolar_8_7_conjugation.md",
+    "bytes": 16748,
+    "lines": 259,
+    "title": "The Quad-Affine 8 Keypair: Bipolar {8, 7} Conjugate Clamping, Multi-Radix 88 Decimal Harmonic Lock, and Spatial Interferometer Phase Symmetries",
+    "headings": [
+      "## Executive Summary",
+      "## 1. Register $K$ Anatomy: Equatorial Silence & Nyquist Comb Filters",
+      "### 1.1 The Bit-128 Equatorial Silence Ground",
+      "### 1.2 The Alternating Nyquist Comb Filters",
+      "## 2. Coordinate Boundary Poles & Bipolar {8, 7} Conjugate Clamping",
+      "### 2.1 The Quad-8 Boundary Clamps on Point $Q$",
+      "### 2.2 The Bipolar {8, 7} Reflection on Negated Twin $-Q$",
+      "## 3. Multi-Radix Harmonic Decimal Lock: The 88 Resonance",
+      "## 4. Spatial Interferometer Measurements & Pairwise Differentials",
+      "### 4.1 Differential with Base Generator $G$ ($K_G = 1$)",
+      "### 4.2 Comparative Family Interferometer Table",
+      "## 5. The 4-String Unified Dyadic Group: The Base58 {8, 7} Terminal Lock"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 26,
+      "theorem_law_claims": 6,
+      "dsp_audio_reaper": 3,
+      "sha_ripemd_base58": 31,
+      "glv_endomorphism_crt": 4
+    }
+  },
+  {
+    "file": "the_quad_affine_foundational_reference_catalog.md",
+    "bytes": 16050,
+    "lines": 192,
+    "title": "The Curated Quad-Affine Canonical Reference Catalog: Multi-Pillar Classification, BitWave Z-Frame Modulation, and SHA-256 Dual-Block Boundary Symmetries",
+    "headings": [
+      "## Executive Summary",
+      "## \u00a71 The Master Curated Quad-Affine Catalog",
+      "## \u00a72 Modular Sieve Invariants & BitWave Popcounts",
+      "### Mathematical Observations:",
+      "## \u00a73 SHA-256 Block Anatomy & Boundary Words",
+      "## \u00a74 The N25 Bass Clef Observation & Nov 6 Omni-Clef Amendment",
+      "### The 8-Word Octave Resonance",
+      "## \u00a75 Characterization of the Poles Absent from the Initial Sample: $\\{0, 5, \\mathtt{A}\\}$",
+      "### 1. Exact Modulo-16 Folding Quotients $\\mathcal{W}(c)$",
+      "### 2. Posterity Correction: No Mod-16 Quadratic Non-Residue Obstruction",
+      "## \u00a76 Downstream Text-Space Realization (Base58 & Checksums)",
+      "## Registry Archival Status"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 9,
+      "theorem_law_claims": 3,
+      "dsp_audio_reaper": 26,
+      "sha_ripemd_base58": 6,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "the_radial_clockwork_engine_nibble_logarithms_and_the_a64_dyadic_null.md",
+    "bytes": 22007,
+    "lines": 307,
+    "title": "The Radial Clockwork Engine: Nibble Logarithms, The 4-String Dyadic Lattice, and the $a_{64}$ Dyadic Null in secp256k1",
+    "headings": [
+      "## Executive Summary",
+      "## 1. The Crank-and-Unwind Radix Machine & 4-Zone Anatomy",
+      "### 1.1 The Crank (Buffer Winding)",
+      "### 1.2 The Unwind (Radix-58 Peel-Off)",
+      "### 1.3 The 5.46 Character Yin-Yang Carry Boundary",
+      "## 2. Trevor's Logarithm of a Physical Nibble & Radix Gear Train",
+      "### 2.1 The Differential Gear Ratio",
+      "### 2.2 General Nibble Position Theorem",
+      "### 2.3 Empirical Proof on Trevor's $K_1 \\longleftrightarrow K_2$ Pair",
+      "## 3. The Radial 4-BigInt Clockwork Escapement",
+      "### 3.1 The Fast Escapement vs. Macroscopic Flywheel",
+      "### 3.2 The Exact Byte-Ratio Gear ($R_4 / R_3 = 2^8$)"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 4,
+      "theorem_law_claims": 13,
+      "dsp_audio_reaper": 1,
+      "sha_ripemd_base58": 72,
+      "glv_endomorphism_crt": 2
+    }
+  },
+  {
+    "file": "the_solinas_overflow_interception_lattice_and_nyquist_carrier_theorems.md",
+    "bytes": 21765,
+    "lines": 302,
+    "title": "The Solinas Overflow Interception Lattice, Group Order Absorption, and the Nyquist MSB Carrier in secp256k1",
+    "headings": [
+      "## 1. Executive Summary & Foundational Conjectures",
+      "## 2. The Dual Overflow Engines: Field Solinas vs. Group Order Complement",
+      "### 2.1 The Solinas Reduction Identity Modulo $p$",
+      "### 2.2 The Group Order Complement Modulo $N$",
+      "## 3. The Interception Lattice: Which Bits \"Catch\" Overflow?",
+      "### 3.1 The Solinas Interceptor Set $\\mathcal{S}_{\\text{Solinas}}$",
+      "### 3.2 The Scalar Density Gradient in $\\mu$",
+      "## 4. The Mathematical Origin of CRT Invariants",
+      "### 4.1 Theorem: Modulo 16 Reciprocal Torque Duality",
+      "### 4.2 Theorem: The Modulo 400 Step Constant",
+      "### 4.3 Theorem: The Solinas-Base58 Reciprocal Inverse Modulo 29",
+      "## 5. Spatial Analysis of Key `0x5548...0080` (Prefixed Literal 49004)"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 20,
+      "theorem_law_claims": 13,
+      "dsp_audio_reaper": 0,
+      "sha_ripemd_base58": 17,
+      "glv_endomorphism_crt": 30
+    }
+  },
+  {
+    "file": "the_transfer_matrix_glossary_and_entropic_resonance_companion.md",
+    "bytes": 13295,
+    "lines": 212,
+    "title": "The Transfer Matrix Glossary, Entropic Resonance, and Dual-Rail Acoustic Waveguides: A Working Companion Specification",
+    "headings": [
+      "## Executive Summary & Scope",
+      "## \u00a71 The Transfer Matrix Master Glossary & Lexicon",
+      "### 1. Register & Schedule Vectors",
+      "### 2. Dual Bucket-Brigade Delay Lines",
+      "### 3. Kinetic Operators & Seams",
+      "### 4. Transfer & Modulation Operators",
+      "## \u00a72 The Entropic Resonance Law & Pseudoformula",
+      "### 1. Formal Mathematical Definition",
+      "### 2. Curated Cohort Resonances",
+      "## \u00a73 The Format Torque Congruence (FTC) & The Rallentando Corridor",
+      "### 1. The Tri-Zone Partition of Compressed Block 1",
+      "### 2. The Pseudoformula of Compressed Invariance"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 26,
+      "theorem_law_claims": 4,
+      "dsp_audio_reaper": 10,
+      "sha_ripemd_base58": 3,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "the_unified_clockwork_engine_positional_determinism_and_the_58_tap_singularity.md",
+    "bytes": 19636,
+    "lines": 344,
+    "title": "The Unified Clockwork Engine: Positional Determinism, Historical Confluences, and the 58-Tap Base58 Singularity in secp256k1",
+    "headings": [
+      "## Executive Summary",
+      "## \u00a71 Positional Determinism & The Two Spaces (Trevor's Foundational Laws)",
+      "### The Five Invariant Laws",
+      "### Value Space vs. Decimal Rendering: The Two Spaces",
+      "## \u00a72 The Historical SEC 1.0 Confluence & Dual-Rail Acoustic Geometry",
+      "### 1. The Compression Toggle Clause",
+      "### 2. The 8-Bit Overflow & Block 2 Acoustic Silence",
+      "### 3. The 160-Bit Heritage & Minor Sixth Harmonic Jump",
+      "## \u00a73 The Geometry of $H = G/2$: Octet Anatomy & 15's Complement Symmetry",
+      "### 1. Octet Decomposition of the 90 Leading Zeros",
+      "### 2. The 166-Bit Active Core & Fibonacci Popcount",
+      "### 3. Inherent 15's Complement & Double-Ended Clamping"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 10,
+      "theorem_law_claims": 15,
+      "dsp_audio_reaper": 4,
+      "sha_ripemd_base58": 29,
+      "glv_endomorphism_crt": 10
+    }
+  },
+  {
+    "file": "the_vacuum_waveguide_and_chiral_babinet_calibration_series.md",
+    "bytes": 14788,
+    "lines": 237,
+    "title": "The Vacuum Waveguide and Chiral Babinet Calibration Series ($B_{03} \\dots B_{09}$)",
+    "headings": [
+      "## Executive Summary",
+      "## 1. Coordinate Inventory Across the Vacuum Waveguide",
+      "## 2. The Linear Constant Slope Ramp ($B_{03} \\to B_{05}$)",
+      "### 2.1 The Constant Common Difference $\\Delta = -19$",
+      "### 2.2 Algebraic Invariance Modulo 16",
+      "## 3. The `0x55` Inverse Nyquist Step ($B_{05} \\to B_{06}$)",
+      "### 3.1 Acoustic & DSP Significance",
+      "## 4. The Chiral Hinge ($B_{06} \\Vert B_{07}$) & Two's Complement Inverses",
+      "### 4.1 Nibble Shift",
+      "### 4.2 Two's Complement Flanking Inverses: $7 + 9 = 16$",
+      "## 5. The `0x29` Palindromic Cavity & The Carrier Precursor",
+      "### 5.1 Bilateral Reflection ($B_{05} \\longleftrightarrow B_{08}$)"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": false,
+      "physics_jargon": 56,
+      "theorem_law_claims": 5,
+      "dsp_audio_reaper": 5,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 0
+    }
+  },
+  {
+    "file": "USER_MANUAL.md",
+    "bytes": 208604,
+    "lines": 2252,
+    "title": "The Binary-DSP Bridge: 256-Bit Operational Manual",
+    "headings": [
+      "## 1. Core Architecture & Philosophy",
+      "### 1.1 The Fundamental Grid (Power-of-Two Harmony)",
+      "## 2. The Four Laws of Bit-to-Waveform Mapping",
+      "### Law 1: Strict Spatial Orthogonality & The Null Test",
+      "### Law 2: Hexadecimal DC Centroid (Macro) vs. AC Harmonics (Micro)",
+      "### Law 3: Temporal Persistence (Thermal Mass / Inertia)",
+      "### Law 4: Prefix Anchoring & Suffix Coordinate Folding",
+      "## 3. secp256k1 Finite Field Modulo & Boundary Physics",
+      "### 3.1 The Algebraic Reflection Law",
+      "### 3.2 The Boundary Reflection Mechanics",
+      "## 4. The Null Test as a Hardware-Accurate Logic Analyzer",
+      "### 4.1 Benchmark: `FFFF...FFFF` vs. `FFFF...FFFE`"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 164,
+      "theorem_law_claims": 64,
+      "dsp_audio_reaper": 137,
+      "sha_ripemd_base58": 13,
+      "glv_endomorphism_crt": 9
+    }
+  },
+  {
+    "file": "vst_rotary_knob_dsp_architecture_and_q_factor_cross_modulation.md",
+    "bytes": 13196,
+    "lines": 192,
+    "title": "VST Rotary Knob DSP Architecture, Multi-Radix Cross-Modulation, and the Cavity Q-Factor \"Pressure\" Engine",
+    "headings": [
+      "## Executive Summary",
+      "## 1. The 3-Knob Physical VST Channel Strip",
+      "## 2. Knob 1: The 16-Step Detented Hex Rotary ($\\mathbb{Z}/16\\mathbb{Z}$)",
+      "### 2.1 Mechanical & Mathematical Operation",
+      "### 2.2 Dual Circuit Rails",
+      "## 3. Knob 2: The Continuous Smooth Decimal Cents Vernier",
+      "### 3.1 Analog Potentiometer Physics",
+      "### 3.2 The CRT Interlock (Knob 1 $\\times$ Knob 2 Multiplier)",
+      "## 4. Knob 3: The Cavity $Q$-Factor / \"Pressure\" Engine",
+      "### 4.1 Filter Resonance Dynamics",
+      "### 4.2 The Driver vs. Amorphic 9 Separation",
+      "## 5. Knob-to-Knob Cross-Modulation Matrix"
+    ],
+    "flags": {
+      "puzzle_71": true,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 17,
+      "theorem_law_claims": 4,
+      "dsp_audio_reaper": 40,
+      "sha_ripemd_base58": 0,
+      "glv_endomorphism_crt": 9
+    }
+  },
+  {
+    "file": "WIF-SPEC.md",
+    "bytes": 30856,
+    "lines": 623,
+    "title": "K<sub>WIF</sub> \u2192 Base58Check \u2014 Mathematical Spec-Sheet",
+    "headings": [
+      "## \u00a70 \u2014 WIF is not an address, and the difference is the payload",
+      "## \u00a71 \u2014 Payload anatomy",
+      "### Byte-level layout, compressed (the 38-byte case)",
+      "### The version bytes come from `CChainParams`",
+      "## \u00a72 \u2014 The checksum",
+      "## \u00a73 \u2014 Base58 radix conversion, and the numeric anchor",
+      "### The integer, spelled out",
+      "### Length is provable, not observed",
+      "### First-character theorem",
+      "### The K/L crossover \u2014 WIF's yin-yang line",
+      "### No diffusion, illustrated",
+      "### \u00a73.1 \u2014 The CRT Orthogonal Decomposition: Modulo 2 and Modulo 29"
+    ],
+    "flags": {
+      "puzzle_71": false,
+      "kangaroo_ecdlp": true,
+      "physics_jargon": 7,
+      "theorem_law_claims": 5,
+      "dsp_audio_reaper": 0,
+      "sha_ripemd_base58": 125,
+      "glv_endomorphism_crt": 3
+    }
+  }
+]
