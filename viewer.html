@@ -301,9 +301,10 @@
           <option value="specs/secp256k1_parameter_notes.md">Spec: secp256k1 Parameters (G/2, Solinas, GLV)</option>
           <option value="specs/positional_determinism_256bit.md">Spec: 256-Bit Positional Determinism</option>
           <option value="docs/creative_tooling_overview.md">Docs: Creative Tooling &amp; DSP Lineage</option>
+          <option value="docs/personal_viewpoints_and_open_questions.md">Docs: Personal Viewpoints, Harmonic Intuition &amp; Open Questions</option>
           <option value="audit/POST_AUDIT_REPORT.md">Audit: Statistical Self-Audit &amp; 57-Draft Triage</option>
           <option value="README.md">README.md (Guided Tour)</option>
-          <option value="NOTICE.md">NOTICE.md (Private Review Terms)</option>
+          <option value="NOTICE.md">NOTICE.md (Open Research &amp; Attribution Notice)</option>
         </select>
       </div>
       <a id="raw-link" class="raw-link" href="README.md" target="_blank" rel="noreferrer">Open Raw .md</a>
@@ -329,6 +330,7 @@
         'specs/secp256k1_parameter_notes.md',
         'specs/positional_determinism_256bit.md',
         'docs/creative_tooling_overview.md',
+        'docs/personal_viewpoints_and_open_questions.md',
         'audit/POST_AUDIT_REPORT.md',
         'README.md',
         'NOTICE.md',
@@ -476,7 +478,7 @@
         .catch((err) => {
           contentEl.innerHTML =
             '<p class="status-msg status-err">Could not load <code>' + escapeHtml(docPath) +
-            '</code> (' + escapeHtml(String(err)) + '). Make sure you launched the repo via <code>python -m http.server 8008</code> rather than opening <code>file://</code> directly.</p>';
+            '</code> (' + escapeHtml(String(err)) + '). If viewing locally, launch via <code>launch.bat</code> or <code>python open_showcase.py</code> rather than opening <code>file://</code> directly.</p>';
         });
     })();
   </script>

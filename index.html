@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CrossRefSECP — Isolated Research &amp; Visualization Silo</title>
+  <title>CrossRefSECP — Open Research &amp; Visualization Resource</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -81,13 +81,13 @@
     .brand-sep { color: var(--text-muted); }
     .brand-sub { color: var(--text-secondary); }
 
-    .badge-private {
+    .badge-open {
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 500;
-      color: var(--accent-cyan);
-      background: rgba(56, 189, 248, 0.10);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.10);
+      border: 1px solid rgba(34, 197, 94, 0.30);
       border-radius: 999px;
       padding: 4px 12px;
     }
@@ -234,6 +234,60 @@
       color: var(--text-secondary);
     }
 
+    .perspective-hero {
+      display: grid;
+      grid-template-columns: minmax(280px, 1.15fr) minmax(280px, 1fr);
+      gap: 20px;
+      align-items: center;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: inherit;
+      backdrop-filter: blur(10px);
+      transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .perspective-hero:hover {
+      border-color: rgba(167, 139, 250, 0.50);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+    }
+
+    .perspective-thumb {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: #000;
+      display: block;
+    }
+
+    .perspective-copy {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .perspective-copy h2 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .perspective-copy p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .perspective-hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
     footer {
       border-top: 1px solid var(--border-subtle);
       background: rgba(13, 17, 26, 0.85);
@@ -263,9 +317,9 @@
         <span class="brand-dot"></span>
         <span class="brand-title">CROSSREFSECP</span>
         <span class="brand-sep">/</span>
-        <span class="brand-sub">ISOLATED RESEARCH &amp; VISUALIZATION SILO</span>
+        <span class="brand-sub">OPEN RESEARCH &amp; VISUALIZATION RESOURCE</span>
       </div>
-      <span class="badge-private">Private Research Review &middot; Non-Public</span>
+      <span class="badge-open">Open Research Resource &middot; Audited</span>
     </div>
 
     <h1>secp256k1 Interdependence &amp; Interactive Protocol Visualizers</h1>
@@ -278,7 +332,7 @@
     <div class="scope-box">
       <strong>Scope &amp; Non-Alarmist Notice:</strong> Nothing in this silo claims a cryptographic break, bias, or exploit against
       <code>secp256k1</code>, <code>SHA-256</code>, or <code>RIPEMD-160</code>. Fixed prefixes, <code>0x80</code> markers, zero-pad words,
-      and <code>L64</code> fields are standard SEC 1 / FIPS 180-4 invariants. Shared privately to encourage cross-protocol visual understanding
+      and <code>L64</code> fields are standard SEC 1 / FIPS 180-4 invariants. Published openly as an educational research resource to encourage cross-protocol visual understanding
       (see <code>NOTICE.md</code>). Public companion tooling (<strong>BitWave</strong>) is maintained separately.
     </div>
 
@@ -354,6 +408,31 @@
       </a>
     </div>
 
+    <div class="section-kicker">Personal Viewpoints &amp; Open Questions (Non-Proof Perspective)</div>
+    <a class="perspective-hero" href="viewer.html?doc=docs%2Fpersonal_viewpoints_and_open_questions.md">
+      <img class="perspective-thumb" src="docs/assets/p2pkh_harmonic_waveguide.jpg" alt="P2PKH Harmonic Waveguide and Clef-Parity Signal Chain" />
+      <div class="perspective-copy">
+        <div class="card-top">
+          <span class="tag tag-indigo">Personal Lens &middot; Open Questions</span>
+          <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">docs/</span>
+        </div>
+        <h2>Harmonic Intuition, the 3/4 Absence in Gx &amp; Signal-Chain Modulation</h2>
+        <p>
+          A candid companion note restoring the personal DSP and musical sensibilities behind this inquiry&mdash;from the
+          clef-parity curve bifurcation and <code>3/4</code> nibble absence in compressed <code>Gx</code> to the
+          <code>1B/2B</code> zero-word corridors, <code>BE &rarr; LE</code> retrograde flip, and shared <code>{2,3,5,7}</code>
+          prime-radical constants between SHA-256 and RIPEMD-160.
+        </p>
+        <p style="font-size: 12px; color: var(--text-muted);">
+          Explicitly framed for consideration rather than proof, fact-checked against the audited specs, and paired with open questions.
+        </p>
+        <div class="card-cta" style="margin-top: auto;">
+          <span>Read Personal Viewpoints &amp; Open Questions</span>
+          <span>Open &rarr;</span>
+        </div>
+      </div>
+    </a>
+
     <div class="section-kicker">Interactive Visual Essays (Halved Generator G/2 &mdash; Prior Art Credited)</div>
     <div class="grid-tools">
       <a class="card" href="docs/notes/generator-note.html">
@@ -414,7 +493,7 @@
   <footer>
     <div class="foot-inner">
       <div>
-        <strong>CrossRefSECP Showcase Silo</strong> by Trevor &middot; P2PKH Block Anatomy extensions built atop open-source
+        <strong>CrossRefSECP Open Research Resource</strong> by Trevor &middot; P2PKH Block Anatomy extensions built atop open-source
         <a href="https://github.com/dmarman/sha256algorithm" target="_blank" rel="noreferrer">dmarman/sha256algorithm</a>
         by <a href="https://twitter.com/manceraio" target="_blank" rel="noreferrer">@manceraio</a>
         (modified; upstream author is not affiliated with or endorsing these extensions).
