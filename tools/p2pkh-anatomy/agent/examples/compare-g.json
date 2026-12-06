@@ -1,0 +1,112 @@
+{
+  "ok": true,
+  "schemaVersion": 1,
+  "tool": "compare_serializations",
+  "data": {
+    "lanes": [
+      {
+        "label": "compressed",
+        "kind": "compressed",
+        "byteLength": 33,
+        "sha256": "0f715baf5d4c2ed329785cef29e562f73488c8a2bb9dbc5700b361d54b9b0554",
+        "hash160": "751e76e8199196d454941c45d1b3a323f1433bd6",
+        "checksumHex": "510d1634",
+        "base58check": "1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH",
+        "blockCount": 1,
+        "zeroPadBytes": 22,
+        "lengthHex": "0000000000000108",
+        "pad80Index": 33
+      },
+      {
+        "label": "uncompressed",
+        "kind": "uncompressed",
+        "byteLength": 65,
+        "sha256": "50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0",
+        "hash160": "91b24bf9f5288532960ac687abb035127b1d28a5",
+        "checksumHex": "0074ffe0",
+        "base58check": "1EHNa6Q4Jz2uvNExL497mE43ikXhwF6kZm",
+        "blockCount": 2,
+        "zeroPadBytes": 54,
+        "lengthHex": "0000000000000208",
+        "pad80Index": 65
+      }
+    ],
+    "wordMask": [
+      "≠",
+      "=",
+      "=",
+      "=",
+      "=",
+      "=",
+      "=",
+      "=",
+      "≠",
+      "≠",
+      "≠",
+      "≠",
+      "≠",
+      "≠",
+      "≠",
+      "≠",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·"
+    ],
+    "differences": {
+      "blockCountDelta": 1,
+      "messageBytesDelta": 32,
+      "zeroPadDelta": 32,
+      "sameWords": 7,
+      "differentWords": 9,
+      "missingWords": 16
+    },
+    "work": {
+      "perBlock": [
+        {
+          "op": "ROTR",
+          "count": 576
+        },
+        {
+          "op": "SHR",
+          "count": 96
+        },
+        {
+          "op": "XOR",
+          "count": 640
+        },
+        {
+          "op": "AND",
+          "count": 320
+        },
+        {
+          "op": "NOT",
+          "count": 64
+        },
+        {
+          "op": "ADD",
+          "count": 600
+        }
+      ],
+      "totals": {
+        "compressed": 2296,
+        "uncompressed": 4592,
+        "secondBlock": 2296
+      }
+    }
+  },
+  "deeplink": "http://localhost:3000/?tab=compare&c=0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798&u=0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8&k=0000000000000000000000000000000000000000000000000000000000000001&clock=0",
+  "warnings": []
+}

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SECP256K1 — Shared Cryptographic Epicenter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Subtle tactical grid & vignette canvas background -->
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="radial-vignette" aria-hidden="true"></div>
+
+    <!-- Top-left minimal HUD: dynamic proportion switcher & hourly API sync -->
+    <header class="hud-top-left">
+      <div class="hud-brand">
+        <span class="brand-dot"></span>
+        <span class="brand-title">SECP256K1</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">KEYSTONE GRAPH</span>
+        <a href="../index.html" class="hud-back-link" title="Return to CrossRefSECP Showcase Launcher">&larr; Showcase</a>
+      </div>
+
+      <div class="hud-controls">
+        <div class="segmented" role="group" aria-label="Node proportion mode">
+          <button class="seg-btn active" data-mode="cap" title="Scale nodes by Market Cap">Cap</button>
+          <button class="seg-btn" data-mode="vol" title="Scale nodes by 24h Volume">24h Vol</button>
+          <button class="seg-btn" data-mode="equal" title="Equal node proportions">Equal</button>
+        </div>
+
+        <button id="btn-compare-eth-zec" class="hud-pill accent-pill" title="Spotlight the same 256-bit key K on Ethereum and Zcash simultaneously">
+          ETH ↔ ZEC
+        </button>
+
+        <div class="sync-pill" id="sync-pill" title="Hourly live market data sync">
+          <span class="sync-dot" id="sync-dot"></span>
+          <span id="sync-label">SYNCING</span>
+          <button id="btn-refresh" class="icon-btn" title="Refresh live prices now" aria-label="Refresh prices">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M13.5 8a5.5 5.5 0 1 1-1.3-3.55M13.5 2.5v2.7h-2.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main interactive constellation SVG (curved edges, animated pulses, orbital outer nodes) -->
+    <main class="stage" id="stage">
+      <svg id="constellation-svg" class="constellation-svg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow-soft" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="glow-pulse" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="3.2" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <g id="layer-rings"></g>
+        <g id="layer-edges"></g>
+        <g id="layer-pulses"></g>
+        <g id="layer-nodes"></g>
+      </svg>
+
+      <!-- Epicenter: [ SECP256K1 ] monolith that smoothly unfolds into the 256-bit Register Toggleboard on hover -->
+      <div id="epicenter" class="epicenter" tabindex="0" aria-label="SECP256K1 256-bit register epicenter">
+        <!-- Compact resting state -->
+        <div class="epicenter-compact" id="epicenter-compact">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="epi-badge-row">
+            <span class="epi-curve-tag">CURVE EPICENTER</span>
+            <span class="epi-bits-tag" id="epi-bits-compact">2 / 256</span>
+          </div>
+          <div class="epi-title">SECP256K1</div>
+          <div class="epi-k-preview" id="epi-k-preview">K = 3</div>
+          <div class="epi-hint">hover to open 256-bit register</div>
+        </div>
+
+        <!-- Expanded 256-bit Register Toggleboard (styled after The Bit Machine) -->
+        <div class="register-board" id="register-board">
+          <div class="reg-header">
+            <div class="reg-title-group">
+              <span class="reg-rect-chip">SECP256K1</span>
+              <span class="reg-subtitle">256-BIT REGISTER</span>
+              <span class="reg-popcount" id="reg-popcount">2 / 256 ON</span>
+            </div>
+            <div class="reg-actions">
+              <button class="reg-btn" data-action="k1" title="Generator G (K = 1)">1</button>
+              <button class="reg-btn" data-action="k3" title="K = 3">3</button>
+              <button class="reg-btn" data-action="dec1" title="Decrement K by 1">-1</button>
+              <button class="reg-btn" data-action="inc1" title="Increment K by 1">+1</button>
+              <button class="reg-btn" data-action="shl" title="Shift left 1 bit">&lt;&lt;</button>
+              <button class="reg-btn" data-action="shr" title="Shift right 1 bit">&gt;&gt;</button>
+              <button class="reg-btn warn" data-action="not" title="Bitwise invert (~K)">~K</button>
+              <button class="reg-btn primary" data-action="rand" title="Random 256-bit scalar">Rand</button>
+              <button class="reg-btn pin-btn" id="btn-pin-board" title="Lock register open while exploring nodes">Pin</button>
+            </div>
+          </div>
+
+          <div class="bit-grid" id="bit-grid" role="grid" aria-label="256-bit private key register">
+            <!-- 4 rows x 64 bits injected by app.js -->
+          </div>
+
+          <div class="reg-readouts">
+            <div class="readout-row">
+              <span class="readout-key">hex</span>
+              <input id="input-hex" class="readout-input" type="text" spellcheck="false" autocomplete="off" aria-label="Private key hex" />
+            </div>
+            <div class="readout-row">
+              <span class="readout-key">dec</span>
+              <span id="readout-dec" class="readout-val" title="Click to copy decimal value">3</span>
+              <span id="bit-hover-info" class="bit-hover-info">click or drag bits to toggle</span>
+            </div>
+            <div class="reg-lineage-note">
+              <span class="reg-lineage-tag">TOGGLEBOARD LINEAGE</span>
+              <span>
+                Adapted from <strong>The Bit Machine</strong> — an interactive 256-bit register designed to contrast base-10 carry propagation against raw binary state and live multi-chain key derivation.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Arkham-inspired floating DETAILS / NONCE DELTA card on the right -->
+    <aside class="details-card" id="details-card" aria-label="Node and key inspection panel">
+      <div class="details-tabs">
+        <div class="details-tab-group">
+          <button class="details-tab active" id="tab-details" data-tab="details">DETAILS</button>
+          <button class="details-tab" id="tab-delta" data-tab="delta" title="Simulate Cross-Chain ECDSA Nonce Delta (Parallel Send Phase Cancellation)">NONCE DELTA</button>
+        </div>
+        <button class="details-clear-btn" id="btn-clear-selection" title="Return to overview" hidden>Reset</button>
+      </div>
+      <div class="details-body" id="details-body">
+        <!-- Dynamically rendered by app.js -->
+      </div>
+    </aside>
+
+    <!-- Sleek bottom chronological timeline scrubber (2009 EOY -> 2026 Present Day) -->
+    <section class="timeline-dock" id="timeline-dock" aria-label="Chronological timeline 2009 to 2026">
+      <div class="timeline-top-row">
+        <span class="timeline-note" id="timeline-note">Present Day — live hourly feed across all 8 secp256k1 nodes</span>
+        <span class="timeline-count" id="timeline-count">8 / 8 CHAINS</span>
+      </div>
+      <div class="timeline-bar">
+        <button id="btn-timeline-play" class="tl-play-btn" title="Play chronological evolution (2009 → 2026)" aria-label="Play timeline">
+          <svg id="tl-icon-play" viewBox="0 0 16 16" width="11" height="11" fill="currentColor">
+            <path d="M4.2 2.8a.6.6 0 0 1 .9-.52l8.4 5.2a.6.6 0 0 1 0 1.04l-8.4 5.2A.6.6 0 0 1 4.2 13.2V2.8z"/>
+          </svg>
+          <svg id="tl-icon-pause" viewBox="0 0 16 16" width="11" height="11" fill="currentColor" hidden>
+            <rect x="3.5" y="2.5" width="3.2" height="11" rx="0.8"/>
+            <rect x="9.3" y="2.5" width="3.2" height="11" rx="0.8"/>
+          </svg>
+        </button>
+
+        <div class="tl-year-readout">
+          <span class="tl-year-num" id="tl-year-num">2026</span>
+          <span class="tl-year-tag live" id="tl-year-tag">LIVE</span>
+        </div>
+
+        <div class="tl-track-wrap">
+          <input id="timeline-slider" class="tl-slider" type="range" min="2009" max="2026" step="1" value="2026" aria-label="Select year from 2009 to 2026" />
+          <div class="tl-ticks" id="tl-ticks"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom-right subtle interaction hint -->
+    <footer class="hud-bottom-right">
+      <span>Hover <strong>SECP256K1</strong></span>
+      <span class="dot-sep">·</span>
+      <span><strong>Shift+Click</strong> compare</span>
+      <span class="dot-sep">·</span>
+      <span><strong>← / →</strong> years</span>
+    </footer>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="crypto.js"></script>
+  <script src="market.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

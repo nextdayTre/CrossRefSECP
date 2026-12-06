@@ -1,0 +1,563 @@
+{
+  "ok": true,
+  "schemaVersion": 1,
+  "tool": "block_layout",
+  "data": {
+    "input": {
+      "hex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "byteLength": 33,
+      "kind": "compressed"
+    },
+    "padding": {
+      "bitLength": 264,
+      "paddedByteLength": 64,
+      "zeroPadBytes": 22,
+      "pad80Index": 33,
+      "lengthHex": "0000000000000108",
+      "blockCount": 1
+    },
+    "anchors": {
+      "prefixByteIndex": 0,
+      "pad80Index": 33,
+      "lengthWordIndex": 15,
+      "lengthHex": "0000000000000108"
+    },
+    "rolesLegend": [
+      {
+        "role": "prefix",
+        "label": "prefix byte 0x02/03/04/00"
+      },
+      {
+        "role": "x",
+        "label": "x coordinate · 32 B"
+      },
+      {
+        "role": "y",
+        "label": "y coordinate · 32 B (uncomp only)"
+      },
+      {
+        "role": "pad80",
+        "label": "0x80 pad marker"
+      },
+      {
+        "role": "zeros",
+        "label": "zero pad"
+      },
+      {
+        "role": "length",
+        "label": "L64 bit-length field"
+      }
+    ],
+    "blocks": [
+      {
+        "index": 0,
+        "firstWord": 0,
+        "lastWord": 15,
+        "messageBytesInBlock": 33,
+        "bytes": [
+          {
+            "index": 0,
+            "hex": "02",
+            "role": "prefix"
+          },
+          {
+            "index": 1,
+            "hex": "79",
+            "role": "x"
+          },
+          {
+            "index": 2,
+            "hex": "be",
+            "role": "x"
+          },
+          {
+            "index": 3,
+            "hex": "66",
+            "role": "x"
+          },
+          {
+            "index": 4,
+            "hex": "7e",
+            "role": "x"
+          },
+          {
+            "index": 5,
+            "hex": "f9",
+            "role": "x"
+          },
+          {
+            "index": 6,
+            "hex": "dc",
+            "role": "x"
+          },
+          {
+            "index": 7,
+            "hex": "bb",
+            "role": "x"
+          },
+          {
+            "index": 8,
+            "hex": "ac",
+            "role": "x"
+          },
+          {
+            "index": 9,
+            "hex": "55",
+            "role": "x"
+          },
+          {
+            "index": 10,
+            "hex": "a0",
+            "role": "x"
+          },
+          {
+            "index": 11,
+            "hex": "62",
+            "role": "x"
+          },
+          {
+            "index": 12,
+            "hex": "95",
+            "role": "x"
+          },
+          {
+            "index": 13,
+            "hex": "ce",
+            "role": "x"
+          },
+          {
+            "index": 14,
+            "hex": "87",
+            "role": "x"
+          },
+          {
+            "index": 15,
+            "hex": "0b",
+            "role": "x"
+          },
+          {
+            "index": 16,
+            "hex": "07",
+            "role": "x"
+          },
+          {
+            "index": 17,
+            "hex": "02",
+            "role": "x"
+          },
+          {
+            "index": 18,
+            "hex": "9b",
+            "role": "x"
+          },
+          {
+            "index": 19,
+            "hex": "fc",
+            "role": "x"
+          },
+          {
+            "index": 20,
+            "hex": "db",
+            "role": "x"
+          },
+          {
+            "index": 21,
+            "hex": "2d",
+            "role": "x"
+          },
+          {
+            "index": 22,
+            "hex": "ce",
+            "role": "x"
+          },
+          {
+            "index": 23,
+            "hex": "28",
+            "role": "x"
+          },
+          {
+            "index": 24,
+            "hex": "d9",
+            "role": "x"
+          },
+          {
+            "index": 25,
+            "hex": "59",
+            "role": "x"
+          },
+          {
+            "index": 26,
+            "hex": "f2",
+            "role": "x"
+          },
+          {
+            "index": 27,
+            "hex": "81",
+            "role": "x"
+          },
+          {
+            "index": 28,
+            "hex": "5b",
+            "role": "x"
+          },
+          {
+            "index": 29,
+            "hex": "16",
+            "role": "x"
+          },
+          {
+            "index": 30,
+            "hex": "f8",
+            "role": "x"
+          },
+          {
+            "index": 31,
+            "hex": "17",
+            "role": "x"
+          },
+          {
+            "index": 32,
+            "hex": "98",
+            "role": "x"
+          },
+          {
+            "index": 33,
+            "hex": "80",
+            "role": "pad80"
+          },
+          {
+            "index": 34,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 35,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 36,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 37,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 38,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 39,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 40,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 41,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 42,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 43,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 44,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 45,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 46,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 47,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 48,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 49,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 50,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 51,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 52,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 53,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 54,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 55,
+            "hex": "00",
+            "role": "zeros"
+          },
+          {
+            "index": 56,
+            "hex": "00",
+            "role": "length"
+          },
+          {
+            "index": 57,
+            "hex": "00",
+            "role": "length"
+          },
+          {
+            "index": 58,
+            "hex": "00",
+            "role": "length"
+          },
+          {
+            "index": 59,
+            "hex": "00",
+            "role": "length"
+          },
+          {
+            "index": 60,
+            "hex": "00",
+            "role": "length"
+          },
+          {
+            "index": 61,
+            "hex": "00",
+            "role": "length"
+          },
+          {
+            "index": 62,
+            "hex": "01",
+            "role": "length"
+          },
+          {
+            "index": 63,
+            "hex": "08",
+            "role": "length"
+          }
+        ],
+        "words": [
+          {
+            "index": 0,
+            "hex": "0279be66",
+            "bits": "00000010 01111001 10111110 01100110",
+            "byteRoles": [
+              "prefix",
+              "x",
+              "x",
+              "x"
+            ]
+          },
+          {
+            "index": 1,
+            "hex": "7ef9dcbb",
+            "bits": "01111110 11111001 11011100 10111011",
+            "byteRoles": [
+              "x",
+              "x",
+              "x",
+              "x"
+            ]
+          },
+          {
+            "index": 2,
+            "hex": "ac55a062",
+            "bits": "10101100 01010101 10100000 01100010",
+            "byteRoles": [
+              "x",
+              "x",
+              "x",
+              "x"
+            ]
+          },
+          {
+            "index": 3,
+            "hex": "95ce870b",
+            "bits": "10010101 11001110 10000111 00001011",
+            "byteRoles": [
+              "x",
+              "x",
+              "x",
+              "x"
+            ]
+          },
+          {
+            "index": 4,
+            "hex": "07029bfc",
+            "bits": "00000111 00000010 10011011 11111100",
+            "byteRoles": [
+              "x",
+              "x",
+              "x",
+              "x"
+            ]
+          },
+          {
+            "index": 5,
+            "hex": "db2dce28",
+            "bits": "11011011 00101101 11001110 00101000",
+            "byteRoles": [
+              "x",
+              "x",
+              "x",
+              "x"
+            ]
+          },
+          {
+            "index": 6,
+            "hex": "d959f281",
+            "bits": "11011001 01011001 11110010 10000001",
+            "byteRoles": [
+              "x",
+              "x",
+              "x",
+              "x"
+            ]
+          },
+          {
+            "index": 7,
+            "hex": "5b16f817",
+            "bits": "01011011 00010110 11111000 00010111",
+            "byteRoles": [
+              "x",
+              "x",
+              "x",
+              "x"
+            ]
+          },
+          {
+            "index": 8,
+            "hex": "98800000",
+            "bits": "10011000 10000000 00000000 00000000",
+            "byteRoles": [
+              "x",
+              "pad80",
+              "zeros",
+              "zeros"
+            ]
+          },
+          {
+            "index": 9,
+            "hex": "00000000",
+            "bits": "00000000 00000000 00000000 00000000",
+            "byteRoles": [
+              "zeros",
+              "zeros",
+              "zeros",
+              "zeros"
+            ]
+          },
+          {
+            "index": 10,
+            "hex": "00000000",
+            "bits": "00000000 00000000 00000000 00000000",
+            "byteRoles": [
+              "zeros",
+              "zeros",
+              "zeros",
+              "zeros"
+            ]
+          },
+          {
+            "index": 11,
+            "hex": "00000000",
+            "bits": "00000000 00000000 00000000 00000000",
+            "byteRoles": [
+              "zeros",
+              "zeros",
+              "zeros",
+              "zeros"
+            ]
+          },
+          {
+            "index": 12,
+            "hex": "00000000",
+            "bits": "00000000 00000000 00000000 00000000",
+            "byteRoles": [
+              "zeros",
+              "zeros",
+              "zeros",
+              "zeros"
+            ]
+          },
+          {
+            "index": 13,
+            "hex": "00000000",
+            "bits": "00000000 00000000 00000000 00000000",
+            "byteRoles": [
+              "zeros",
+              "zeros",
+              "zeros",
+              "zeros"
+            ]
+          },
+          {
+            "index": 14,
+            "hex": "00000000",
+            "bits": "00000000 00000000 00000000 00000000",
+            "byteRoles": [
+              "length",
+              "length",
+              "length",
+              "length"
+            ]
+          },
+          {
+            "index": 15,
+            "hex": "00000108",
+            "bits": "00000000 00000000 00000001 00001000",
+            "byteRoles": [
+              "length",
+              "length",
+              "length",
+              "length"
+            ]
+          }
+        ]
+      }
+    ],
+    "digestHex": "0f715baf5d4c2ed329785cef29e562f73488c8a2bb9dbc5700b361d54b9b0554"
+  },
+  "deeplink": "http://localhost:3000/?tab=compare&c=0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798&u=0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8&k=0000000000000000000000000000000000000000000000000000000000000001&clock=0",
+  "warnings": []
+}

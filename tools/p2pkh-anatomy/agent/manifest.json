@@ -1,0 +1,302 @@
+{
+  "id": "sha256lab",
+  "title": "SHA-256 Block Anatomy Explorer",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "description": "Explains what a Bitcoin legacy public key looks like inside SHA-256: padding, block anatomy, HASH160, the Base58Check checksum and the same work every 512-bit block costs. All values come from src/core/*.mjs, so the UI, CLI and MCP server cannot disagree.",
+  "urls": {
+    "app": "http://localhost:3000/",
+    "manifest": "/agent/manifest.json",
+    "agents": "AGENTS.md",
+    "interface": "docs/AGENT-INTERFACE.md"
+  },
+  "deeplink": {
+    "template": "{base}?tab={tab}&c={compressedHex}&u={uncompressedHex}&k={privateKey}&clock={clock}",
+    "tabs": [
+      "compare",
+      "checksum",
+      "curve",
+      "tool",
+      "agent"
+    ],
+    "defaults": {
+      "tab": "compare",
+      "clock": 0,
+      "compressedHex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "uncompressedHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+      "privateKey": "0000000000000000000000000000000000000000000000000000000000000001"
+    }
+  },
+  "ui": {
+    "bridge": "window.sha256lab",
+    "ready": "body[data-agent-ready='true']",
+    "stateSelector": "#agent-state",
+    "tabSelector": "[data-agent-tab]",
+    "panelSelector": "[data-agent-panel]"
+  },
+  "tools": [
+    {
+      "name": "manifest",
+      "title": "Tool manifest",
+      "description": "Return the sha256lab manifest: tool definitions, deeplink template, UI selectors, invariants and related tools. Call this first to discover the other tools and their JSON Schemas; the result is static and safe to cache.",
+      "scope": "pure",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "examples": [
+        {
+          "args": {},
+          "note": "The full v1 toolset and manifest metadata."
+        }
+      ]
+    },
+    {
+      "name": "analyze_pubkey",
+      "title": "Analyze a serialized public key",
+      "description": "Hash one serialized public key the way a legacy Bitcoin address does: SHA-256 padding and blocks, HASH160, the SHA256d Base58Check checksum and the final P2PKH address. Set includeWords to include the padded 32-bit message words.",
+      "scope": "pure",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hex": {
+            "type": "string",
+            "description": "Serialized public key hex: 33-byte compressed (02/03 + x), 65-byte uncompressed (04 + x + y), or any message. 0x, spaces, colons and dashes are stripped."
+          },
+          "includeWords": {
+            "type": "boolean",
+            "description": "Include the padded 32-bit message words in the result.",
+            "default": false
+          }
+        },
+        "required": [
+          "hex"
+        ],
+        "additionalProperties": false
+      },
+      "examples": [
+        {
+          "args": {
+            "hex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+          },
+          "note": "Compressed generator point: one block, 33 message bytes, address 1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH."
+        },
+        {
+          "args": {
+            "hex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8"
+          },
+          "note": "Uncompressed generator point: two blocks, 65 message bytes, address 1EHNa6Q4Jz2uvNExL497mE43ikXhwF6kZm."
+        }
+      ]
+    },
+    {
+      "name": "block_layout",
+      "title": "SHA-256 block layout",
+      "description": "Show the padded 512-bit block anatomy for a hex message: every byte role (prefix, x, y, payload, pad80, zeros, length), every 32-bit word with its bits and byte roles, and the derived anchors. Use it to explain where pubkey bytes and padding sit.",
+      "scope": "pure",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hex": {
+            "type": "string",
+            "description": "Message hex to pad and lay out; pubkey serialisations are the main use."
+          }
+        },
+        "required": [
+          "hex"
+        ],
+        "additionalProperties": false
+      },
+      "examples": [
+        {
+          "args": {
+            "hex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+          },
+          "note": "One block: 33 message bytes, 0x80 marker at byte 33, L64 in W15."
+        }
+      ]
+    },
+    {
+      "name": "stepper_state",
+      "title": "Step visualiser state",
+      "description": "Reproduce the Tool tab step engine at a master clock: the 64-entry message schedule, the last sigma and compression values, the a-h letters and the h0-h7 chaining state. The clock is clamped to the last clock of the message (113 for one block, plus 114 per extra block) and clamping is reported, never silent.",
+      "scope": "pure",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hex": {
+            "type": "string",
+            "description": "Message hex; the compressed pubkey default gives the canonical 1-block run."
+          },
+          "clock": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0,
+            "description": "Master clock. Values beyond the last clock are clamped to it; one block is 114 steps."
+          }
+        },
+        "required": [
+          "hex"
+        ],
+        "additionalProperties": false
+      },
+      "examples": [
+        {
+          "args": {
+            "hex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+            "clock": 63
+          },
+          "note": "Mid-block step 63 of the single compressed-pubkey block."
+        },
+        {
+          "args": {
+            "hex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+            "clock": 500
+          },
+          "note": "Requested 500 clamps to lastClock 113 (clamped: true, finished: true)."
+        }
+      ]
+    },
+    {
+      "name": "compare_serializations",
+      "title": "Compare compressed vs uncompressed",
+      "description": "Compare the two serialisations of the same public key lane by lane: hashes, Base58Check addresses, padding, a word-by-word equality mask and the SHA-256 work totals. Omit both hexes to compare the k=1 generator point defaults.",
+      "scope": "pure",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "compressedHex": {
+            "type": "string",
+            "description": "Compressed lane hex; defaults to the generator point compressed key."
+          },
+          "uncompressedHex": {
+            "type": "string",
+            "description": "Uncompressed lane hex; defaults to the generator point uncompressed key."
+          }
+        },
+        "additionalProperties": false
+      },
+      "examples": [
+        {
+          "args": {},
+          "note": "Generator defaults: 1 block vs 2 blocks, 2296 vs 4592 SHA-256 work steps."
+        }
+      ]
+    },
+    {
+      "name": "deeplink",
+      "title": "Build a deeplink",
+      "description": "Build a reproducible sha256lab URL for a UI state. Every link carries tab, c, u, k and clock in the same order, so identical state always produces a byte-identical URL. Invalid tab, clock or private-key values are rejected instead of guessed.",
+      "scope": "pure",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tab": {
+            "type": "string",
+            "enum": [
+              "compare",
+              "checksum",
+              "curve",
+              "tool",
+              "agent"
+            ],
+            "default": "compare",
+            "description": "UI tab to open."
+          },
+          "compressed": {
+            "type": "string",
+            "description": "Compressed pubkey hex for the c parameter; defaults to the generator key."
+          },
+          "uncompressed": {
+            "type": "string",
+            "description": "Uncompressed pubkey hex for the u parameter; defaults to the generator key."
+          },
+          "privateKey": {
+            "type": "string",
+            "description": "Curve tab private key (64 hex, 0x-prefixed or decimal); defaults to 1, the generator point. Normalised to 64 lowercase hex in the k parameter."
+          },
+          "clock": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "default": 0,
+            "description": "Tool tab master clock, 0..100000."
+          },
+          "base": {
+            "type": "string",
+            "description": "Base URL; defaults to the local dev server http://localhost:3000/.",
+            "default": "http://localhost:3000/"
+          }
+        },
+        "additionalProperties": false
+      },
+      "examples": [
+        {
+          "args": {},
+          "note": "Default compare view at clock 0 on the local dev server."
+        },
+        {
+          "args": {
+            "tab": "tool",
+            "clock": 63
+          },
+          "note": "Tool tab at clock 63 with the default generator inputs."
+        },
+        {
+          "args": {
+            "tab": "curve",
+            "privateKey": "0xc0ffee42"
+          },
+          "note": "Curve tab for the c0ffee42 worked example (normalised to 64-hex k)."
+        }
+      ]
+    }
+  ],
+  "invariants": [
+    "src/core/*.mjs is the only maths implementation; the React app, browser bridge, Node CLI and MCP server import it.",
+    "Tool results are deterministic: no timestamps, randomness or locale-dependent formatting.",
+    "Every transport returns the same envelope shape and the same closed error-code set.",
+    "Pure tools never touch the DOM; UI changes happen only through the window.sha256lab setters.",
+    "SHA-256 pads with 0x80, then zeros, then the 64-bit big-endian bit length; a compressed pubkey fits one 512-bit block, an uncompressed pubkey needs two.",
+    "HASH160 is RIPEMD-160(SHA-256(pubkey)); a legacy P2PKH address is Base58Check(0x00 || HASH160)."
+  ],
+  "relatedTools": [
+    {
+      "id": "curve-learner",
+      "title": "Base58Check · dual rail (CurveLearner)",
+      "path": "public/curve-learner/index.html",
+      "relationship": "integrated upstream: private key -> kG -> both pubkey serialisations -> SHA-256/HASH160 -> four Base58Check encodings (address and WIF), with the divide-by-58 pass animated rail by rail",
+      "status": "available"
+    },
+    {
+      "id": "b58learny",
+      "title": "Base58 Dual Address Visual Inspector",
+      "path": "../../B58Learny/index.html",
+      "relationship": "earlier standalone variant of the same pipeline (private key -> pubkey -> SHA-256 -> HASH160 -> Base58Check address); the integrated Curve tab now covers this path inside sha256lab",
+      "status": "planned"
+    },
+    {
+      "id": "math-spec",
+      "title": "Bitcoin Educational Maths Spec",
+      "path": "../MATH-SPEC.md",
+      "relationship": "reference: the bit-level formulas and verified vectors this visualiser follows (k -> point -> serialisation -> SHA-256 -> RIPEMD-160 -> Base58Check)",
+      "status": "available"
+    },
+    {
+      "id": "satoshi-lab",
+      "title": "Satoshi Lab",
+      "path": "../../SatoshiLab",
+      "relationship": "sibling lab: signatures, script traces and a solo-mining loop over the same hash and Base58Check primitives",
+      "status": "planned"
+    },
+    {
+      "id": "btcdeb",
+      "title": "btcdeb",
+      "path": "../../btcdeb",
+      "relationship": "sibling: Bitcoin Script debugger; steps the P2PKH opcodes that consume the HASH160 this app produces",
+      "status": "planned"
+    }
+  ]
+}

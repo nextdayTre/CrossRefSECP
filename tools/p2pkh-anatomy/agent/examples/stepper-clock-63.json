@@ -1,0 +1,331 @@
+{
+  "ok": true,
+  "schemaVersion": 1,
+  "tool": "stepper_state",
+  "data": {
+    "input": {
+      "hex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "byteLength": 33
+    },
+    "clock": {
+      "requested": 63,
+      "applied": 63,
+      "lastClock": 113,
+      "cycle": 63,
+      "chunk": 1,
+      "finished": false,
+      "clamped": false
+    },
+    "scheduleW": [
+      {
+        "index": 0,
+        "hex": "0279be66"
+      },
+      {
+        "index": 1,
+        "hex": "7ef9dcbb"
+      },
+      {
+        "index": 2,
+        "hex": "ac55a062"
+      },
+      {
+        "index": 3,
+        "hex": "95ce870b"
+      },
+      {
+        "index": 4,
+        "hex": "07029bfc"
+      },
+      {
+        "index": 5,
+        "hex": "db2dce28"
+      },
+      {
+        "index": 6,
+        "hex": "d959f281"
+      },
+      {
+        "index": 7,
+        "hex": "5b16f817"
+      },
+      {
+        "index": 8,
+        "hex": "98800000"
+      },
+      {
+        "index": 9,
+        "hex": "00000000"
+      },
+      {
+        "index": 10,
+        "hex": "00000000"
+      },
+      {
+        "index": 11,
+        "hex": "00000000"
+      },
+      {
+        "index": 12,
+        "hex": "00000000"
+      },
+      {
+        "index": 13,
+        "hex": "00000000"
+      },
+      {
+        "index": 14,
+        "hex": "00000000"
+      },
+      {
+        "index": 15,
+        "hex": "00000108"
+      },
+      {
+        "index": 16,
+        "hex": "1085d5f6"
+      },
+      {
+        "index": 17,
+        "hex": "38699114"
+      },
+      {
+        "index": 18,
+        "hex": "a0e83425"
+      },
+      {
+        "index": 19,
+        "hex": "ee865ff0"
+      },
+      {
+        "index": 20,
+        "hex": "5d1acef2"
+      },
+      {
+        "index": 21,
+        "hex": "23a5950f"
+      },
+      {
+        "index": 22,
+        "hex": "b3db3b5d"
+      },
+      {
+        "index": 23,
+        "hex": "f5ec90f0"
+      },
+      {
+        "index": 24,
+        "hex": "cbd32a6c"
+      },
+      {
+        "index": 25,
+        "hex": "7b435394"
+      },
+      {
+        "index": 26,
+        "hex": "decf6849"
+      },
+      {
+        "index": 27,
+        "hex": "20c1310f"
+      },
+      {
+        "index": 28,
+        "hex": "7cbffc73"
+      },
+      {
+        "index": 29,
+        "hex": "72897f91"
+      },
+      {
+        "index": 30,
+        "hex": "07d78f4a"
+      },
+      {
+        "index": 31,
+        "hex": "f74595f2"
+      },
+      {
+        "index": 32,
+        "hex": "0d4fcf96"
+      },
+      {
+        "index": 33,
+        "hex": "e209ac62"
+      },
+      {
+        "index": 34,
+        "hex": "4bd5f711"
+      },
+      {
+        "index": 35,
+        "hex": "ab720696"
+      },
+      {
+        "index": 36,
+        "hex": "948cf9d2"
+      },
+      {
+        "index": 37,
+        "hex": "d2fc3e9a"
+      },
+      {
+        "index": 38,
+        "hex": "6a81837c"
+      },
+      {
+        "index": 39,
+        "hex": "a65ddea1"
+      },
+      {
+        "index": 40,
+        "hex": "9323e143"
+      },
+      {
+        "index": 41,
+        "hex": "6e3cbfa1"
+      },
+      {
+        "index": 42,
+        "hex": "6d094e5f"
+      },
+      {
+        "index": 43,
+        "hex": "93ffa030"
+      },
+      {
+        "index": 44,
+        "hex": "520bb632"
+      },
+      {
+        "index": 45,
+        "hex": "786d8677"
+      },
+      {
+        "index": 46,
+        "hex": "fa7bd3d8"
+      },
+      {
+        "index": 47,
+        "hex": "dcaba4cd"
+      },
+      {
+        "index": 48,
+        "hex": "c1d42a13"
+      },
+      {
+        "index": 49,
+        "hex": "4c04c1e3"
+      },
+      {
+        "index": 50,
+        "hex": "29ee931e"
+      },
+      {
+        "index": 51,
+        "hex": "8028af64"
+      },
+      {
+        "index": 52,
+        "hex": "c93df5c8"
+      },
+      {
+        "index": 53,
+        "hex": "a5511675"
+      },
+      {
+        "index": 54,
+        "hex": "abcbc50b"
+      },
+      {
+        "index": 55,
+        "hex": "7f221a1d"
+      },
+      {
+        "index": 56,
+        "hex": "da2aaa97"
+      },
+      {
+        "index": 57,
+        "hex": "c76b0bc7"
+      },
+      {
+        "index": 58,
+        "hex": "88b5ca76"
+      },
+      {
+        "index": 59,
+        "hex": "c5524cba"
+      },
+      {
+        "index": 60,
+        "hex": "d4153abe"
+      },
+      {
+        "index": 61,
+        "hex": "ee826d54"
+      },
+      {
+        "index": 62,
+        "hex": "1cfaf8b5"
+      },
+      {
+        "index": 63,
+        "hex": "674f76d1"
+      }
+    ],
+    "lastStep": {
+      "s0": "353ddd63",
+      "s1": "7b3b4a0a",
+      "S1": "4a237441",
+      "ch": "76d20148",
+      "temp1": "95cda95e",
+      "S0": "2370e98d",
+      "maj": "b69ef253",
+      "temp2": "da0fdbe0"
+    },
+    "lettersBefore": {
+      "a": "b55ef6bf",
+      "b": "b6baa343",
+      "c": "a28c7853",
+      "d": "572834cc",
+      "e": "26413d71",
+      "f": "ef40c1ce",
+      "g": "70930858",
+      "h": "38fc2d2e"
+    },
+    "lettersAfter": {
+      "a": "6fdd853e",
+      "b": "b55ef6bf",
+      "c": "b6baa343",
+      "d": "a28c7853",
+      "e": "ecf5de2a",
+      "f": "26413d71",
+      "g": "ef40c1ce",
+      "h": "70930858"
+    },
+    "hsBefore": {
+      "h0": "6a09e667",
+      "h1": "bb67ae85",
+      "h2": "3c6ef372",
+      "h3": "a54ff53a",
+      "h4": "510e527f",
+      "h5": "9b05688c",
+      "h6": "1f83d9ab",
+      "h7": "5be0cd19"
+    },
+    "hsAfter": {
+      "h0": "d9e76ba5",
+      "h1": "70c6a544",
+      "h2": "f32996b5",
+      "h3": "47dc6d8d",
+      "h4": "3e0430a9",
+      "h5": "c146a5fd",
+      "h6": "0ec49b79",
+      "h7": "cc73d571"
+    },
+    "digestHex": "0f715baf5d4c2ed329785cef29e562f73488c8a2bb9dbc5700b361d54b9b0554"
+  },
+  "deeplink": "http://localhost:3000/?tab=tool&c=0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798&u=0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8&k=0000000000000000000000000000000000000000000000000000000000000001&clock=63",
+  "warnings": []
+}

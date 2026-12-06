@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "schemaVersion": 1,
+  "tool": "analyze_pubkey",
+  "data": {
+    "input": {
+      "hex": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "byteLength": 33,
+      "kind": "compressed"
+    },
+    "serialization": {
+      "prefixHex": "02",
+      "prefixMeaning": "even y, compressed",
+      "xHex": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "yHex": null,
+      "compressedParity": "even"
+    },
+    "padding": {
+      "bitLength": 264,
+      "paddedByteLength": 64,
+      "zeroPadBytes": 22,
+      "pad80Index": 33,
+      "lengthHex": "0000000000000108",
+      "blockCount": 1
+    },
+    "sha256": "0f715baf5d4c2ed329785cef29e562f73488c8a2bb9dbc5700b361d54b9b0554",
+    "hash160": "751e76e8199196d454941c45d1b3a323f1433bd6",
+    "checksum": {
+      "preimageHex": "00751e76e8199196d454941c45d1b3a323f1433bd6",
+      "sha256dHex": "510d1634d943109b69da527ef5948106f22b655fb5193b4e9ef7e4dcd342d245",
+      "checksumHex": "510d1634"
+    },
+    "address": {
+      "versionByte": 0,
+      "base58check": "1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH",
+      "payloadHex": "751e76e8199196d454941c45d1b3a323f1433bd6"
+    },
+    "chaining": {
+      "statesHex": [
+        "0f715baf5d4c2ed329785cef29e562f73488c8a2bb9dbc5700b361d54b9b0554"
+      ],
+      "digestHex": "0f715baf5d4c2ed329785cef29e562f73488c8a2bb9dbc5700b361d54b9b0554"
+    },
+    "handoff": {
+      "tool": "b58learny",
+      "status": "planned",
+      "note": "B58Learny shows the same point as a 25-byte Base58Check address with a modulo-58 peel-off table. It currently accepts a private key only, so v1 hands the sha256, hash160 and address downstream as data, not as a URL."
+    }
+  },
+  "deeplink": "http://localhost:3000/?tab=compare&c=0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798&u=0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8&k=0000000000000000000000000000000000000000000000000000000000000001&clock=0",
+  "warnings": []
+}

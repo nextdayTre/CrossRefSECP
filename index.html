@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrossRefSECP — Open Research &amp; Visualization Resource</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #070a10;
+      --bg-panel: rgba(13, 17, 26, 0.92);
+      --bg-well: #090d16;
+      --border-subtle: rgba(148, 163, 184, 0.15);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text-primary: #e8eef8;
+      --text-secondary: #9aa9c0;
+      --text-muted: #6c7c96;
+      --accent-cyan: #38bdf8;
+      --accent-indigo: #7c8cff;
+      --accent-green: #22c55e;
+      --accent-amber: #f59e0b;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 22% 0%, rgba(56, 189, 248, 0.08) 0%, rgba(124, 140, 255, 0.025) 34%, transparent 62%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 48px;
+      flex: 1;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    .brand-title { font-weight: 700; color: var(--text-primary); }
+    .brand-sep { color: var(--text-muted); }
+    .brand-sub { color: var(--text-secondary); }
+
+    .badge-open {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.10);
+      border: 1px solid rgba(34, 197, 94, 0.30);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .lede {
+      max-width: 78ch;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .scope-box {
+      background: var(--bg-well);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+    }
+
+    .scope-box strong { color: var(--text-primary); }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin: 26px 0 12px;
+    }
+
+    .grid-tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: inherit;
+      backdrop-filter: blur(10px);
+      transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .tag-cyan { color: var(--accent-cyan); background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.28); }
+    .tag-indigo { color: #a78bfa; background: rgba(167, 139, 250, 0.12); border: 1px solid rgba(167, 139, 250, 0.28); }
+    .tag-amber { color: var(--accent-amber); background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.28); }
+    .tag-green { color: #4ade80; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.28); }
+
+    .card h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .card-cta {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-cyan);
+    }
+
+    .grid-docs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .doc-item {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 13px 15px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 150ms ease;
+    }
+
+    .doc-item:hover { border-color: var(--border-strong); }
+
+    .doc-path {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .doc-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .perspective-hero {
+      display: grid;
+      grid-template-columns: minmax(280px, 1.15fr) minmax(280px, 1fr);
+      gap: 20px;
+      align-items: center;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: inherit;
+      backdrop-filter: blur(10px);
+      transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .perspective-hero:hover {
+      border-color: rgba(167, 139, 250, 0.50);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+    }
+
+    .perspective-thumb {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: #000;
+      display: block;
+    }
+
+    .perspective-copy {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .perspective-copy h2 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .perspective-copy p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .perspective-hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(13, 17, 26, 0.85);
+      padding: 14px 24px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    footer .foot-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    footer a { color: var(--accent-cyan); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    code { font-family: var(--font-mono); font-size: 0.9em; color: var(--text-primary); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-title">CROSSREFSECP</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">OPEN RESEARCH &amp; VISUALIZATION RESOURCE</span>
+      </div>
+      <span class="badge-open">Open Research Resource &middot; Audited</span>
+    </div>
+
+    <h1>secp256k1 Interdependence &amp; Interactive Protocol Visualizers</h1>
+    <p class="lede">
+      An audio/DSP engineer&rsquo;s interactive exploration of cryptographic interdependence&mdash;from the multi-trillion-dollar
+      <code>secp256k1</code> monoculture down to padded SHA-256 input blocks, RIPEMD-160 endianness, and 256-bit register mechanics&mdash;paired
+      with reproducible null-hypothesis controls.
+    </p>
+
+    <div class="scope-box">
+      <strong>Scope &amp; Non-Alarmist Notice:</strong> Nothing in this resource claims a cryptographic break, bias, or exploit against
+      <code>secp256k1</code>, <code>SHA-256</code>, or <code>RIPEMD-160</code>. Fixed prefixes, <code>0x80</code> markers, zero-pad words,
+      and <code>L64</code> fields are standard SEC 1 / FIPS 180-4 invariants. Published openly as an educational research resource to encourage cross-protocol visual understanding
+      (see <code>NOTICE.md</code>). Public companion tooling (<strong>BitWave</strong>) is maintained separately.
+    </div>
+
+    <div class="section-kicker">Audited Interactive Instruments (2 Flagship Visualizers)</div>
+    <div class="grid-tools">
+      <a class="card" href="visualizer/index.html">
+        <div class="card-top">
+          <span class="tag tag-cyan">Layer 1 &middot; Macro + Register</span>
+          <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">visualizer/</span>
+        </div>
+        <h2>SECP256K1 Keystone Graph &amp; 256-Bit Toggleboard</h2>
+        <p>
+          Live market-cap &amp; 2009&ndash;2026 timeline constellation across 8 major secp256k1 chains, anchored by a clickable
+          256-bit register adapted from <em>The Bit Machine</em>, plus cross-chain key reuse and ECDSA Nonce Delta simulation.
+        </p>
+        <div class="card-cta">
+          <span>Open Keystone Graph</span>
+          <span>Launch &rarr;</span>
+        </div>
+      </a>
+
+      <a class="card" href="tools/p2pkh-anatomy/index.html?tab=compare&amp;c=0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798&amp;u=0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8&amp;k=0000000000000000000000000000000000000000000000000000000000000001&amp;clock=0">
+        <div class="card-top">
+          <span class="tag tag-indigo">Layer 2 &middot; Post-Curve Pipeline</span>
+          <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">tools/p2pkh-anatomy/</span>
+        </div>
+        <h2>P2PKH &amp; SHA-256 Block Anatomy</h2>
+        <p>
+          Side-by-side 1-block compressed vs. 2-block uncompressed pubkey inspector showing fixed protocol constants
+          (<code>0x02/03/04</code>, <code>0x80</code>, zero-pad runs, <code>L64</code>), <code>RIPEMD-160</code> endianness,
+          <code>Curve &rarr; Base58</code> dual-rail dial, and direct jump into the <code>W16&ndash;W63</code> SHA-256 stepper.
+        </p>
+        <div class="card-cta">
+          <span>Open P2PKH Block Anatomy</span>
+          <span>Launch &rarr;</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-kicker">Audited Report, Verified Specifications &amp; Statistical Self-Audit</div>
+    <div class="grid-docs">
+      <a class="doc-item" href="viewer.html?doc=report%2Fsecp256k1_structural_dependency.md">
+        <div class="doc-path">report/secp256k1_structural_dependency.md</div>
+        <div class="doc-desc">Flagship ecosystem dependency analysis (217 verified refs, 5 high-resolution figures in <code>report/assets/</code>).</div>
+      </a>
+      <a class="doc-item" href="viewer.html?doc=audit%2FPOST_AUDIT_REPORT.md">
+        <div class="doc-path">audit/POST_AUDIT_REPORT.md</div>
+        <div class="doc-desc">Statistical null-hypothesis self-audit, curation-bias verification, and reproducible <code>secp256k1</code> control scripts.</div>
+      </a>
+      <a class="doc-item" href="viewer.html?doc=specs%2Fk_to_base58check_spec.md">
+        <div class="doc-path">specs/k_to_base58check_spec.md</div>
+        <div class="doc-desc">Bit-level spec: <code>K &rarr; SHA-256 &rarr; RIPEMD-160 &rarr; HASH256 &rarr; Base58Check</code> with verified vectors.</div>
+      </a>
+      <a class="doc-item" href="viewer.html?doc=specs%2Fwif_base58check_spec.md">
+        <div class="doc-path">specs/wif_base58check_spec.md</div>
+        <div class="doc-desc">Wallet Import Format radix boundaries, <code>K/L</code> crossover, and Bitcoin Core&rsquo;s 4-gate decoder.</div>
+      </a>
+      <a class="doc-item" href="viewer.html?doc=specs%2Fsha256_pubkey_diffusion_analysis.md">
+        <div class="doc-path">specs/sha256_pubkey_diffusion_analysis.md</div>
+        <div class="doc-desc">Verified Round 0&ndash;15 Hamming-distance diffusion of compressed vs. uncompressed Generator <code>G</code>.</div>
+      </a>
+      <a class="doc-item" href="viewer.html?doc=specs%2Fsecp256k1_parameter_notes.md">
+        <div class="doc-path">specs/secp256k1_parameter_notes.md</div>
+        <div class="doc-desc">Halved generator <code>G/2</code> (prior art credited), Solinas reduction, and GLV dual-rail orbit + verification script.</div>
+      </a>
+      <a class="doc-item" href="viewer.html?doc=specs%2Fpositional_determinism_256bit.md">
+        <div class="doc-path">specs/positional_determinism_256bit.md</div>
+        <div class="doc-desc">256-bit register reference across base-2, base-16, and base-256 vs. decimal carry coupling.</div>
+      </a>
+      <a class="doc-item" href="viewer.html?doc=docs%2Fcreative_tooling_overview.md">
+        <div class="doc-path">docs/creative_tooling_overview.md</div>
+        <div class="doc-desc">Chronological DSP &amp; visual design lineage from Hex Matrix &rarr; Bit Machine &rarr; BitWave &rarr; showcase tools.</div>
+      </a>
+    </div>
+
+    <div class="section-kicker">Personal Viewpoints &amp; Open Questions (Non-Proof Perspective)</div>
+    <a class="perspective-hero" href="viewer.html?doc=docs%2Fpersonal_viewpoints_and_open_questions.md">
+      <img class="perspective-thumb" src="docs/assets/p2pkh_harmonic_waveguide.jpg" alt="P2PKH Harmonic Waveguide and Clef-Parity Signal Chain" />
+      <div class="perspective-copy">
+        <div class="card-top">
+          <span class="tag tag-indigo">Personal Lens &middot; Open Questions</span>
+          <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">docs/</span>
+        </div>
+        <h2>Harmonic Intuition, the 3/4 Absence in Gx &amp; Signal-Chain Modulation</h2>
+        <p>
+          A candid companion note restoring the personal DSP and musical sensibilities behind this inquiry&mdash;from the
+          clef-parity curve bifurcation and <code>3/4</code> nibble absence in compressed <code>Gx</code> to the
+          <code>1B/2B</code> zero-word corridors, <code>BE &rarr; LE</code> retrograde flip, and shared <code>{2,3,5,7}</code>
+          prime-radical constants between SHA-256 and RIPEMD-160.
+        </p>
+        <p style="font-size: 12px; color: var(--text-muted);">
+          Explicitly framed for consideration rather than proof, fact-checked against the audited specs, and paired with open questions.
+        </p>
+        <div class="card-cta" style="margin-top: auto;">
+          <span>Read Personal Viewpoints &amp; Open Questions</span>
+          <span>Open &rarr;</span>
+        </div>
+      </div>
+    </a>
+
+    <div class="section-kicker">Interactive Visual Essays (Halved Generator G/2 &mdash; Prior Art Credited)</div>
+    <div class="grid-tools">
+      <a class="card" href="docs/notes/generator-note.html">
+        <div class="card-top">
+          <span class="tag tag-green">Controlled Essay</span>
+          <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">docs/notes/</span>
+        </div>
+        <h2>153 Shared Bits in SEC 2 Koblitz Halved Generators</h2>
+        <p>
+          Controlled comparison of <code>(G/2).x</code> across <code>secp160k1</code>, <code>secp192k1</code>,
+          <code>secp224k1</code>, and <code>secp256k1</code> vs. pseudorandom <code>secp*r1</code> siblings
+          (crediting the 2013&ndash;2014 Maxwell/Wuille discovery).
+        </p>
+        <div class="card-cta">
+          <span>Read Visual Essay</span>
+          <span>Open &rarr;</span>
+        </div>
+      </a>
+
+      <a class="card" href="docs/notes/heads.html">
+        <div class="card-top">
+          <span class="tag tag-green">Control Comparison</span>
+          <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">docs/notes/</span>
+        </div>
+        <h2>What the Heads Are Made Of</h2>
+        <p>
+          Bit-aligned visual bands and 6-bit sliding-window density waves comparing the leading bits of the four
+          Koblitz halved generators against matched random controls.
+        </p>
+        <div class="card-cta">
+          <span>Inspect Wave Comparison</span>
+          <span>Open &rarr;</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-kicker">Historical Design Archive (Pre-Audit Origin Prototype)</div>
+    <div class="grid-tools">
+      <a class="card" href="tools/dual-rail-matrix/index.html" style="opacity: 0.92;">
+        <div class="card-top">
+          <span class="tag tag-amber">Archived UI Prototype &middot; Pre-Bit Machine</span>
+          <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">tools/dual-rail-matrix/</span>
+        </div>
+        <h2>Dual-Rail Hex Matrix Explorer</h2>
+        <p>
+          Preserved solely as historical design provenance pre-dating <em>The Bit Machine</em>: stacks <code>Qx</code> over
+          <code>Qy</code> across 64 nibbles. Retains early exploratory DSP labels that were subsequently null-tested and pruned
+          in <code>audit/POST_AUDIT_REPORT.md</code>.
+        </p>
+        <div class="card-cta">
+          <span>Inspect Archived Prototype</span>
+          <span>Open &rarr;</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-inner">
+      <div>
+        <strong>CrossRefSECP Open Research Resource</strong> by Trevor &middot; P2PKH Block Anatomy extensions built atop open-source
+        <a href="https://github.com/dmarman/sha256algorithm" target="_blank" rel="noreferrer">dmarman/sha256algorithm</a>
+        by <a href="https://twitter.com/manceraio" target="_blank" rel="noreferrer">@manceraio</a>
+        (modified; upstream author is not affiliated with or endorsing these extensions).
+      </div>
+      <div><a href="viewer.html?doc=NOTICE.md">NOTICE.md</a> &middot; <a href="viewer.html?doc=README.md">README.md</a></div>
+    </div>
+  </footer>
+</body>
+</html>

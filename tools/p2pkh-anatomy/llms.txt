@@ -1,0 +1,39 @@
+# P2PKH & SHA-256 Block Anatomy (Bundled Static Build)
+
+> Self-contained static build bundled inside the `CrossRefSECP` open research & visualization resource.
+> Compares compressed (`02/03 ‖ x`, 33 B, 1 block) vs. uncompressed (`04 ‖ x ‖ y`, 65 B, 2 blocks)
+> `secp256k1` public-key serializations byte-by-byte through FIPS 180-4 SHA-256 padding, compression,
+> RIPEMD-160 (`HASH160`), and Base58Check encoding, alongside the upstream `sha256algorithm.com` step
+> visualizer by `@manceraio` (`dmarman/sha256algorithm`) and the integrated `Curve -> Base58` tab.
+
+## Launching Locally
+
+Serve the `CrossRefSECP` repository root:
+
+```text
+python -m http.server 8008
+```
+
+Then open `http://localhost:8008/tools/p2pkh-anatomy/index.html` (or launch from `http://localhost:8008/`).
+
+## In-Browser Interfaces & Bundled Static Artifacts
+
+- Deep links: `./index.html?tab=compare|checksum|curve|tool|agent&c=<compressedHex>&u=<uncompressedHex>&k=<privateKey>&clock=<int>`
+- Browser bridge: `window.sha256lab` (`getState()`, `getManifest()`, `tools()`, `call(name, args)`, `setState(patch)`, `setTab`, `setClock`, `step(delta)`, `reset()`, `getDeeplink()`, `subscribe(fn)`).
+- Headless state mirror: `<pre id="agent-state">` + `document.body[data-agent-ready="true"]`.
+- Bundled JSON manifest & example envelopes: `./agent/manifest.json` and `./agent/examples/`.
+- Integrated Curve -> Base58 panel: `./curve-learner/index.html`.
+- Companion bit-level protocol specs in this repository:
+  - `../../specs/k_to_base58check_spec.md`
+  - `../../specs/wif_base58check_spec.md`
+  - `../../specs/sha256_pubkey_diffusion_analysis.md`
+
+## Canonical Reference Vector (`k = 1`, Generator `G`)
+
+- Compressed (`02 || Gx`): SHA-256 `0f715baf5d4c2ed329785cef29e562f73488c8a2bb9dbc5700b361d54b9b0554`, HASH160 `751e76e8199196d454941c45d1b3a323f1433bd6`, P2PKH `1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH`, 1 block, `L64 = 0x0000000000000108`.
+- Uncompressed (`04 || Gx || Gy`): SHA-256 `50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0`, HASH160 `91b24bf9f5288532960ac687abb035127b1d28a5`, P2PKH `1EHNa6Q4Jz2uvNExL497mE43ikXhwF6kZm`, 2 blocks, `L64 = 0x0000000000000208`.
+- WIF (`k = 1`, mainnet): compressed `KwDiBf89QgGbjEhKnhXJuH7LrciVrZi3qYjgd9M7rFU73sVHnoWn`, uncompressed `5HpHagT65TZzG1PH3CSu63k8DbpvD8s5ip4nEB3kEsreAnchuDf`.
+
+## Attribution
+
+Built atop open-source [`dmarman/sha256algorithm`](https://github.com/dmarman/sha256algorithm) by `@manceraio`. Upstream copyright notices remain intact; the upstream author is not affiliated with or endorsing these downstream extensions.

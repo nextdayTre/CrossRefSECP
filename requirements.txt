@@ -1,0 +1,2 @@
+# Minimal runtime dependency for standalone audit/verify_catalog_stats.py and audit/check_selection_bias.py
+cryptography>=41.0.0
