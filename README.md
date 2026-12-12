@@ -27,7 +27,7 @@ This repository examines that **interdependence across layers**—from multi-tri
      ```
      Then open **`http://localhost:8008/`** in your browser *(do not open `index.html` directly over `file://`, as browsers block local Markdown `fetch()` calls)* to launch both flagship interactive instruments, the built-in Markdown/KaTeX document reader (`viewer.html`), and the visual essays from one dark-telemetry hub:
    * **SECP256K1 Keystone Graph + 256-Bit Register Toggleboard** (`visualizer/`) — hover the central `SECP256K1` monolith (click **Pin**) to open the clickable register adapted from *The Bit Machine*, or try **`ETH ↔ ZEC`** and **`NONCE DELTA`**.
-   * **P2PKH & SHA-256 Block Anatomy** (`tools/p2pkh-anatomy/`) — inspect 1-block compressed vs. 2-block uncompressed padding, `RIPEMD-160` endianness, `Curve → Base58` dual-rail dial, and step straight into `W16–W63` expansion *(built atop open-source `dmarman/sha256algorithm` by `@manceraio`, attributed in the global footer)*.
+   * **P2PKH & SHA-256 Block Anatomy** (`tools/p2pkh-anatomy/`) — inspect 1-block compressed vs. 2-block uncompressed padding, `RIPEMD-160` endianness, `Curve → Base58` dual-rail dial, and step straight into `W16–W63` expansion *(built atop the public educational SHA-256 visualizer `sha256algorithm.com` / `dmarman/sha256algorithm` by `@manceraio`, attributed in the global footer)*.
    * **153 Shared Bits Visual Essays** (`docs/notes/generator-note.html` & `heads.html`) — controlled comparison crediting the 2013–2014 Maxwell/Wuille prior discovery.
    * **Historical Design Archive** (`tools/dual-rail-matrix/`) — preserved pre-audit origin prototype (`Qx` over `Qy`).
 2. **Read the Ecosystem Report:**  

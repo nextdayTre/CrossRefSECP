@@ -521,8 +521,9 @@
     // TRON (0x41 + Keccak20 -> Base58Check)
     const trxAddr = base58Check(concatBytes(new Uint8Array([0x41]), kec20));
 
-    // Zcash transparent P2PKH (0x1C 0xB8 + HASH160(compressed))
+    // Zcash transparent P2PKH (0x1C 0xB8 + HASH160(pubkey))
     const zecAddr = base58Check(concatBytes(new Uint8Array([0x1c, 0xb8]), h160c));
+    const zecAddr_u = base58Check(concatBytes(new Uint8Array([0x1c, 0xb8]), h160u));
 
     // Cosmos Hub (Bech32 'cosmos' + HASH160(compressed))
     const atomAddr = bech32Encode('cosmos', convertBits(h160c, 8, 5, true));
@@ -549,6 +550,7 @@
         hype: evmAddr,
         trx: trxAddr,
         zec: zecAddr,
+        zec_uncompressed: zecAddr_u,
         atom: atomAddr,
         xrp: xrpAddr,
         nostr: nostrNpub,

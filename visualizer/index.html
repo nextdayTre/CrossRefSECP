@@ -32,6 +32,11 @@
           <button class="seg-btn" data-mode="equal" title="Equal node proportions">Equal</button>
         </div>
 
+        <div class="segmented" role="group" aria-label="Public key serialization format">
+          <button class="seg-btn active" data-pubfmt="compressed" title="Compressed 33-byte SEC1 pubkey (02/03 || X)">Comp</button>
+          <button class="seg-btn" data-pubfmt="uncompressed" title="Uncompressed 65-byte SEC1 pubkey (04 || X || Y)">Uncomp</button>
+        </div>
+
         <button id="btn-compare-eth-zec" class="hud-pill accent-pill" title="Spotlight the same 256-bit key K on Ethereum and Zcash simultaneously">
           ETH ↔ ZEC
         </button>
@@ -99,6 +104,7 @@
               <span class="reg-popcount" id="reg-popcount">2 / 256 ON</span>
             </div>
             <div class="reg-actions">
+              <button class="reg-btn fmt-btn" id="btn-pubfmt-board" title="Toggle Compressed (33 B, 02/03) vs Uncompressed (65 B, 04) pubkey serialization">Comp</button>
               <button class="reg-btn" data-action="k1" title="Generator G (K = 1)">1</button>
               <button class="reg-btn" data-action="k3" title="K = 3">3</button>
               <button class="reg-btn" data-action="dec1" title="Decrement K by 1">-1</button>

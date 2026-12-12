@@ -30,6 +30,7 @@
     playing: false,
     playTimer: null,
     mode: 'cap', // 'cap' | 'vol' | 'equal'
+    pubkeyFormat: 'compressed', // 'compressed' | 'uncompressed'
     activeTab: 'details', // 'details' | 'delta'
     deltaMode: 'shared', // 'shared' | 'rfc6979'
     deltaNonce: Crypto.randomScalar256(),
@@ -72,6 +73,7 @@
     readoutDec: document.getElementById('readout-dec'),
     bitHoverInfo: document.getElementById('bit-hover-info'),
     btnPin: document.getElementById('btn-pin-board'),
+    btnPubFmtBoard: document.getElementById('btn-pubfmt-board'),
     tabDetails: document.getElementById('tab-details'),
     tabDelta: document.getElementById('tab-delta'),
     detailsBody: document.getElementById('details-body'),
@@ -636,11 +638,37 @@
     });
   }
 
+  function getAddressForNode(id, fmt = state.pubkeyFormat) {
+    if (!state.derived) return '';
+    if (fmt === 'uncompressed') {
+      if (id === 'btc') return state.derived.addresses.btc_uncompressed;
+      if (id === 'zec') return state.derived.addresses.zec_uncompressed;
+    }
+    return state.derived.addresses[id];
+  }
+
+  function setPubkeyFormat(fmt) {
+    if (fmt !== 'compressed' && fmt !== 'uncompressed') return;
+    if (fmt === state.pubkeyFormat) return;
+    state.pubkeyFormat = fmt;
+    document.querySelectorAll('.seg-btn[data-pubfmt]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.pubfmt === fmt);
+    });
+    if (dom.btnPubFmtBoard) {
+      const isUncomp = fmt === 'uncompressed';
+      dom.btnPubFmtBoard.textContent = isUncomp ? 'Uncomp' : 'Comp';
+      dom.btnPubFmtBoard.classList.toggle('is-uncomp', isUncomp);
+    }
+    updateNodeAddresses(true);
+    renderDetailsPanel();
+    emitKeyPulses(['btc', 'zec']);
+  }
+
   function updateNodeAddresses(flash = false) {
     if (!state.derived) return;
     NODES.forEach((n) => {
       const ref = svgRefs.nodes[n.id];
-      const addr = state.derived.addresses[n.id];
+      const addr = getAddressForNode(n.id);
       ref.addrText.textContent = truncateAddr(addr, 6, 4);
 
       if (flash && state.proportions?.byId[n.id]?.active) {
@@ -1117,8 +1145,8 @@
     const nA = NODES.find((n) => n.id === idA);
     const nB = NODES.find((n) => n.id === idB);
 
-    const txA = Crypto.hashTxForChain(idA, `${nA.symbol}:tx:${state.deltaTxSeq}:${state.derived.addresses[idA]}`);
-    const txB = Crypto.hashTxForChain(idB, `${nB.symbol}:tx:${state.deltaTxSeq}:${state.derived.addresses[idB]}`);
+    const txA = Crypto.hashTxForChain(idA, `${nA.symbol}:tx:${state.deltaTxSeq}:${getAddressForNode(idA)}`);
+    const txB = Crypto.hashTxForChain(idB, `${nB.symbol}:tx:${state.deltaTxSeq}:${getAddressForNode(idB)}`);
 
     const nonceA = state.deltaMode === 'shared'
       ? state.deltaNonce
@@ -1304,8 +1332,8 @@
       const nB = NODES.find((n) => n.id === idB);
       const pA = prop.byId[idA];
       const pB = prop.byId[idB];
-      const addrA = d.addresses[idA];
-      const addrB = d.addresses[idB];
+      const addrA = getAddressForNode(idA);
+      const addrB = getAddressForNode(idB);
       const bothLive = pA.active && pB.active;
 
       dom.tabDetails.textContent = `${nA.symbol} ↔ ${nB.symbol}`;
@@ -1359,7 +1387,16 @@
       const id = state.selectedIds[0];
       const n = NODES.find((x) => x.id === id);
       const p = prop.byId[id];
-      const addr = d.addresses[id];
+      const addr = getAddressForNode(id);
+      const isUncomp = state.pubkeyFormat === 'uncompressed';
+      const supportsUncompP2PKH = id === 'btc' || id === 'zec';
+      const altFmt = isUncomp ? 'compressed' : 'uncompressed';
+      const altAddr = supportsUncompP2PKH ? getAddressForNode(id, altFmt) : null;
+      const fmtNote = supportsUncompP2PKH
+        ? (isUncomp ? 'Uncompressed P2PKH (65 B · 04 || X || Y)' : 'Compressed P2PKH (33 B · 02/03 || X)')
+        : (id === 'eth' || id === 'bnb' || id === 'hype' || id === 'trx')
+          ? `${n.pubkeyType} (64 B X‖Y invariant)`
+          : `${n.pubkeyType} (compressed/x-only spec)`;
       const chgClass = p.change24h >= 0 ? 'pos' : 'neg';
       const chgStr = p.change24h === 0 && !prop.isLive
         ? 'Launch year'
@@ -1408,11 +1445,18 @@
 
         <div class="d-section">
           <div class="d-addr-caption">
-            <span>DERIVED WALLET FOR CURRENT K</span>
+            <span>DERIVED WALLET FOR CURRENT K${supportsUncompP2PKH ? (isUncomp ? ' · UNCOMP' : ' · COMP') : ''}</span>
             <span class="d-copy-hint">click to copy</span>
           </div>
-          <div class="d-addr-box" data-copy="${addr}" data-label="${n.symbol} address">${addr}</div>
-          <div class="d-row" style="margin-top:2px"><span class="d-label">ENCODING</span><span class="d-val" style="font-size:10px;color:#94a3b8">${n.pubkeyType}</span></div>
+          <div class="d-addr-box" data-copy="${addr}" data-label="${n.symbol} ${supportsUncompP2PKH ? state.pubkeyFormat + ' ' : ''}address">${addr}</div>
+          ${altAddr ? `
+            <div class="d-addr-caption" style="margin-top:6px">
+              <span>${isUncomp ? 'COMPRESSED P2PKH (02/03)' : 'UNCOMPRESSED P2PKH (04)'}</span>
+              <span class="d-copy-hint">click to copy</span>
+            </div>
+            <div class="d-addr-box" style="opacity:0.82" data-copy="${altAddr}" data-label="${n.symbol} ${altFmt} address">${altAddr}</div>
+          ` : ''}
+          <div class="d-row" style="margin-top:4px"><span class="d-label">ENCODING</span><span class="d-val" style="font-size:10px;color:#94a3b8">${fmtNote}</span></div>
         </div>
 
         ${activePeers.length > 0 ? `
@@ -1466,9 +1510,15 @@
       </div>
 
       <div class="d-section">
-        <div class="d-label">SIMULTANEOUS POINT Q = K·G</div>
-        <div class="d-coord-box" data-copy="${d.pubCompressedHex}" data-label="Compressed pubkey" style="cursor:pointer" title="Click to copy compressed public key">
-          <b>PUB</b> ${d.pubCompressedHex}
+        <div class="d-addr-caption">
+          <span>SIMULTANEOUS POINT Q = K·G</span>
+          <span class="d-copy-hint">click to copy</span>
+        </div>
+        <div class="d-coord-box ${state.pubkeyFormat === 'compressed' ? 'is-active' : ''}" data-copy="${d.pubCompressedHex}" data-label="Compressed pubkey (33 B)" style="cursor:pointer" title="Click to copy compressed 33-byte public key (02/03 || X)">
+          <b>COMP (33B)</b> ${d.pubCompressedHex}
+        </div>
+        <div class="d-coord-box ${state.pubkeyFormat === 'uncompressed' ? 'is-active' : ''}" data-copy="${d.pubUncompressedHex}" data-label="Uncompressed pubkey (65 B)" style="cursor:pointer;margin-top:5px" title="Click to copy uncompressed 65-byte public key (04 || X || Y)">
+          <b>UNCOMP (65B)</b> ${d.pubUncompressedHex}
         </div>
       </div>
 
@@ -1572,6 +1622,19 @@
         }
       });
     });
+
+    document.querySelectorAll('.seg-btn[data-pubfmt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setPubkeyFormat(btn.dataset.pubfmt);
+      });
+    });
+
+    if (dom.btnPubFmtBoard) {
+      dom.btnPubFmtBoard.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setPubkeyFormat(state.pubkeyFormat === 'compressed' ? 'uncompressed' : 'compressed');
+      });
+    }
 
     dom.btnCompareEthZec.addEventListener('click', () => {
       const already = state.selectedIds.length === 2 &&

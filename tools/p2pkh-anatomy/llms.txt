@@ -36,4 +36,4 @@ Then open `http://localhost:8008/tools/p2pkh-anatomy/index.html` (or launch from
 
 ## Attribution
 
-Built atop open-source [`dmarman/sha256algorithm`](https://github.com/dmarman/sha256algorithm) by `@manceraio`. Upstream copyright notices remain intact; the upstream author is not affiliated with or endorsing these downstream extensions.
+Built atop the public educational SHA-256 visualizer [`sha256algorithm.com`](https://sha256algorithm.com) ([`dmarman/sha256algorithm`](https://github.com/dmarman/sha256algorithm)) by `@manceraio` (an educational step visualizer, not a cryptographic library). Bundled UI dependency license notices remain intact in `static/js/main.e823e430.js.LICENSE.txt`; the upstream author is not affiliated with or endorsing these downstream extensions.
